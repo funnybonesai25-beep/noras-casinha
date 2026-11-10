@@ -3249,6 +3249,27 @@
       const tierLabels = { "3bhk": "Full 3-BHK Floor", "2bhk": "2-BHK Main Wing", "1bhk": "1-BHK Attached Wing" };
       const msg = `Hi Nora's Casinha! I'm ${name} (${phone}). I'd like to check availability & tariff for the ${tierLabels[currentTier]} from ${ci} to ${co} using Direct Guest Voucher code NORACASINHA10.`;
       const waUrl = `https://wa.me/919475233731?text=${encodeURIComponent(msg)}`;
+
+      // Non-blocking lead capture & Gemini concierge dispatch to Railway worker
+      try {
+        const workerApi = window.NORA_WORKER_URL || "https://api.noracasinha.com";
+        fetch(`${workerApi}/api/inquiry`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            guest_name: name,
+            guest_phone: phone,
+            requested_unit: currentTier === "3bhk" ? "full_3bhk" : (currentTier === "2bhk" ? "wing_2bhk" : "wing_1bhk"),
+            check_in: ci,
+            check_out: co,
+            num_guests: currentTier === "3bhk" ? 6 : (currentTier === "2bhk" ? 4 : 2),
+            voucher_code: "NORACASINHA10"
+          })
+        }).catch(() => {});
+      } catch (err) {
+        // Fail-silent so WhatsApp launch is never blocked
+      }
+
       closeBookingModal();
       window.open(waUrl, "_blank", "noopener,noreferrer");
       showToast(`Opening WhatsApp chat with +91 9475233731 for ${name}!`);
