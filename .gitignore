@@ -1,0 +1,26 @@
+# Dependencies & Virtual Environments
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+node_modules/
+
+# Secrets & Environment Variables
+.env
+.env.*
+!.env.example
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local Logs & Scratch
+*.log
+scratch/
+screenshots/
