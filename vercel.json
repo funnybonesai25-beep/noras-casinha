@@ -20,6 +20,10 @@
     {
       "source": "/studio",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/ical/:unit",
+      "destination": "/api/ical?unit=:unit"
     }
   ],
   "headers": [

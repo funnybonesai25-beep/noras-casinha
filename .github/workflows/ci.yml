@@ -33,3 +33,4 @@ jobs:
       - name: Run Calendar Sync, RFC 5545 iCal & Parent-Child Rule Tests
         run: |
           python -m unittest tests/test_ical_sync.py
+

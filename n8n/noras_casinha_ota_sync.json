@@ -1,0 +1,246 @@
+{
+  "name": "Nora's Casinha — 180s OTA Calendar Sync Engine",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 3
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-trigger",
+      "name": "Every 3 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "supabase_url",
+              "value": "={{ $env.SUPABASE_URL || 'https://your-project.supabase.co' }}"
+            },
+            {
+              "name": "supabase_key",
+              "value": "={{ $env.SUPABASE_KEY || 'your-service-role-key' }}"
+            },
+            {
+              "name": "airbnb_3bhk_url",
+              "value": "={{ $env.AIRBNB_3BHK_ICAL_URL || '' }}"
+            },
+            {
+              "name": "agoda_3bhk_url",
+              "value": "={{ $env.AGODA_3BHK_ICAL_URL || '' }}"
+            },
+            {
+              "name": "wandrtravel_2bhk_url",
+              "value": "={{ $env.WANDRTRAVEL_2BHK_ICAL_URL || '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-set-credentials",
+      "name": "Set Environment Variables",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.airbnb_3bhk_url }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "node-fetch-airbnb",
+      "name": "Fetch Airbnb 3 BHK",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        180
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Set Environment Variables').item.json.agoda_3bhk_url }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "node-fetch-agoda",
+      "name": "Fetch Agoda 3 BHK",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        340
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Set Environment Variables').item.json.wandrtravel_2bhk_url }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "node-fetch-wandrtravel",
+      "name": "Fetch WandrTravel 2 BHK",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        500
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// ==========================================================================\n// PARSE RFC 5545 iCAL FEEDS INTO STRUCTURED BOOKING RECORDS\n// ==========================================================================\nfunction parseIcsText(icsText, unit, source) {\n  if (!icsText || typeof icsText !== 'string' || !icsText.includes('BEGIN:VEVENT')) {\n    return [];\n  }\n\n  const bookings = [];\n  const eventBlocks = icsText.split('BEGIN:VEVENT');\n\n  for (let i = 1; i < eventBlocks.length; i++) {\n    const block = eventBlocks[i].split('END:VEVENT')[0];\n    let uid = null;\n    let dtstart = null;\n    let dtend = null;\n    let summary = 'OTA Reservation';\n\n    const lines = block.split(/\\r?\\n/);\n    for (const line of lines) {\n      if (line.startsWith('UID:')) uid = line.substring(4).trim();\n      if (line.startsWith('SUMMARY:')) summary = line.substring(8).trim();\n      if (line.startsWith('DTSTART')) {\n        const parts = line.split(':');\n        if (parts.length > 1) dtstart = parts[1].trim().slice(0, 8);\n      }\n      if (line.startsWith('DTEND')) {\n        const parts = line.split(':');\n        if (parts.length > 1) dtend = parts[1].trim().slice(0, 8);\n      }\n    }\n\n    if (uid && dtstart && dtend) {\n      const checkIn = `${dtstart.slice(0, 4)}-${dtstart.slice(4, 6)}-${dtstart.slice(6, 8)}`;\n      const checkOut = `${dtend.slice(0, 4)}-${dtend.slice(4, 6)}-${dtend.slice(6, 8)}`;\n      \n      bookings.push({\n        unit: unit,\n        check_in: checkIn,\n        check_out: checkOut,\n        guest_name: `${source.toUpperCase()} Guest`,\n        source: source,\n        external_uid: uid,\n        status: 'confirmed',\n        notes: summary\n      });\n    }\n  }\n\n  return bookings;\n}\n\nconst allParsed = [];\n\ntry {\n  const airbnbRaw = $('Fetch Airbnb 3 BHK').first()?.json?.data || $('Fetch Airbnb 3 BHK').first()?.json || '';\n  if (typeof airbnbRaw === 'string') {\n    allParsed.push(...parseIcsText(airbnbRaw, 'full_3bhk', 'airbnb'));\n  }\n} catch (e) {}\n\ntry {\n  const agodaRaw = $('Fetch Agoda 3 BHK').first()?.json?.data || $('Fetch Agoda 3 BHK').first()?.json || '';\n  if (typeof agodaRaw === 'string') {\n    allParsed.push(...parseIcsText(agodaRaw, 'full_3bhk', 'agoda'));\n  }\n} catch (e) {}\n\ntry {\n  const wandrRaw = $('Fetch WandrTravel 2 BHK').first()?.json?.data || $('Fetch WandrTravel 2 BHK').first()?.json || '';\n  if (typeof wandrRaw === 'string') {\n    allParsed.push(...parseIcsText(wandrRaw, 'wing_2bhk', 'wandrtravel'));\n  }\n} catch (e) {}\n\n// Return formatted items for Supabase batch upsert\nif (allParsed.length === 0) {\n  return [{ json: { has_updates: false, message: 'No active OTA reservations found or feeds empty.' } }];\n}\n\nreturn allParsed.map(b => ({ json: b }));"
+      },
+      "id": "node-parse-ical",
+      "name": "Parse iCal Events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Set Environment Variables').first().json.supabase_url.replace(/\\/$/, '') }}/rest/v1/bookings?on_conflict=external_uid",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Set Environment Variables').first().json.supabase_key }}"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Set Environment Variables').first().json.supabase_key }}"
+            },
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates,return=minimal"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "node-supabase-upsert",
+      "name": "Upsert to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "Every 3 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Set Environment Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Environment Variables": {
+      "main": [
+        [
+          {
+            "node": "Fetch Airbnb 3 BHK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Agoda 3 BHK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch WandrTravel 2 BHK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Airbnb 3 BHK": {
+      "main": [
+        [
+          {
+            "node": "Parse iCal Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Agoda 3 BHK": {
+      "main": [
+        [
+          {
+            "node": "Parse iCal Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch WandrTravel 2 BHK": {
+      "main": [
+        [
+          {
+            "node": "Parse iCal Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse iCal Events": {
+      "main": [
+        [
+          {
+            "node": "Upsert to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
