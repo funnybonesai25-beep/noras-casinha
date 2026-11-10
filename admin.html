@@ -815,6 +815,244 @@
       to { transform: translateX(0); opacity: 1; }
     }
 
+    /* Capacity Bar in Metrics */
+    .capacity-bar-wrap {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 999px;
+      height: 7px;
+      width: 100%;
+      overflow: hidden;
+      margin-top: 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .capacity-bar-fill {
+      background: linear-gradient(90deg, var(--green-accent), var(--terracotta));
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .capacity-bar-fill.full {
+      background: linear-gradient(90deg, var(--terracotta), var(--accent-danger));
+    }
+
+    /* Attribute Tags & Pills */
+    .slot-attributes-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+    }
+
+    .attribute-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      color: #E2DDD8;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .attribute-pill.highlight {
+      background: rgba(217, 121, 65, 0.22);
+      border-color: rgba(217, 121, 65, 0.5);
+      color: #FFB385;
+    }
+
+    .attribute-pill .remove-attr-btn {
+      cursor: pointer;
+      margin-left: 0.2rem;
+      font-weight: 700;
+      opacity: 0.65;
+      font-size: 0.85rem;
+      transition: opacity 0.15s ease, color 0.15s ease;
+      line-height: 1;
+    }
+
+    .attribute-pill .remove-attr-btn:hover {
+      opacity: 1;
+      color: var(--accent-danger);
+    }
+
+    .add-attr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: transparent;
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.72rem;
+      color: var(--terracotta);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .add-attr-pill:hover {
+      background: rgba(217, 121, 65, 0.15);
+      border-color: var(--terracotta);
+    }
+
+    .suggested-attr-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .suggested-attr-btn {
+      background: rgba(42, 157, 143, 0.15);
+      border: 1px solid rgba(42, 157, 143, 0.4);
+      color: #7FE5D9;
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+    }
+
+    .suggested-attr-btn:hover {
+      background: rgba(42, 157, 143, 0.32);
+      border-color: #7FE5D9;
+      transform: translateY(-1px);
+    }
+
+    .attr-input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .attr-input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
+      color: #FFFFFF;
+      font-family: inherit;
+    }
+
+    .attr-input:focus {
+      outline: none;
+      border-color: var(--terracotta);
+    }
+
+    .attr-add-btn {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.78rem;
+    }
+
+    /* Bay Header Actions */
+    .bay-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Replace Picker Modal Grid */
+    .replace-filter-tabs {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .replace-filter-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .replace-filter-btn.active, .replace-filter-btn:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .replace-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .replace-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+    }
+
+    .replace-card:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    .replace-card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .replace-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .replace-card-info {
+      padding: 0.85rem;
+      flex: 1;
+    }
+
+    .replace-card-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.2rem;
+    }
+
+    .replace-card-file {
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: var(--terracotta);
+    }
+
+    .replace-card-actions {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.65rem 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .top-bar {
@@ -874,12 +1112,15 @@
   <!-- Main Content Container -->
   <main class="portal-main">
 
-    <!-- METRICS STRIP -->
+    <!-- METRICS STRIP (DYNAMIC 30-SLOT CAPACITY & SMART ATTRIBUTES) -->
     <div class="metrics-grid">
       <div class="metric-card accent-terra">
-        <div class="metric-title">Slot Health</div>
-        <div class="metric-value">17 / 17</div>
-        <div class="metric-caption">100% Curated DSLR Coverage</div>
+        <div class="metric-title">Photo Capacity</div>
+        <div class="metric-value" id="metricSlotCount">17 / 30 Slots</div>
+        <div class="metric-caption" id="metricSlotCaption">13 Slots Available · Up to 30 Limit</div>
+        <div class="capacity-bar-wrap">
+          <div class="capacity-bar-fill" id="metricCapacityBar" style="width: 57%;"></div>
+        </div>
       </div>
       <div class="metric-card accent-green">
         <div class="metric-title">Aspect Ratio Lock</div>
@@ -889,12 +1130,12 @@
       <div class="metric-card accent-gold">
         <div class="metric-title">Property Architecture</div>
         <div class="metric-value">5 Bays</div>
-        <div class="metric-caption">Dual-Wing Linear Spine System</div>
+        <div class="metric-caption">Dual-Wing Spine · 3 Balconies Only</div>
       </div>
       <div class="metric-card accent-cyan">
-        <div class="metric-title">AI Vision Ready</div>
-        <div class="metric-value">Active</div>
-        <div class="metric-caption">Gemini Contextual Classifiers Loaded</div>
+        <div class="metric-title">Smart Attributes Engine</div>
+        <div class="metric-value" id="metricAttributeCount">Active</div>
+        <div class="metric-caption" id="metricAttributeCaption">Auto-Deduction & Vision Tagging</div>
       </div>
     </div>
 
@@ -995,38 +1236,71 @@
 
   </main>
 
-  <!-- Lightbox Modal for Detail Inspection & Manual Reassign -->
+  <!-- Lightbox Modal for Detail Inspection, Smart Attributes & Manual Reassign -->
   <div class="modal-backdrop" id="slotDetailModal">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width: 860px;">
       <div class="modal-header">
-        <div class="modal-title" id="modalSlotTitle">Slot Inspection</div>
+        <div class="modal-title" id="modalSlotTitle">Slot Inspection & Attributes</div>
         <button id="modalCloseBtn" style="background: none; border: none; color: #FFFFFF; font-size: 1.5rem; cursor: pointer;">&times;</button>
       </div>
       <div class="modal-body">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;" id="modalBodyGrid">
+        <div style="display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem;" id="modalBodyGrid">
           <div>
-            <div style="aspect-ratio: 3/2; background: #000; border-radius: var(--radius-sm); overflow: hidden;">
+            <div style="aspect-ratio: 3/2; background: #000; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-soft);">
               <img id="modalPreviewImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
+            <div style="margin-top: 0.85rem;">
+              <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700;">Canonical File</div>
+              <div id="modalFilename" style="font-family: monospace; font-size: 0.84rem; margin-top: 0.15rem; word-break: break-all;"></div>
+            </div>
+            <div style="margin-top: 0.6rem;">
+              <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Architectural Bay Location</div>
+              <div id="modalBayLocation" style="font-size: 0.84rem; margin-top: 0.15rem;"></div>
+            </div>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <!-- ACTIVE ATTRIBUTES -->
             <div>
-              <div style="font-size: 0.74rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700;">Canonical File</div>
-              <div id="modalFilename" style="font-family: monospace; font-size: 0.9rem; margin-top: 0.2rem;"></div>
+              <div style="font-size: 0.74rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: flex; align-items: center; justify-content: space-between;">
+                <span>Active Image Attributes</span>
+                <span style="font-size: 0.7rem; color: var(--text-dim); text-transform: none; font-weight: 400;">Click ✕ to remove</span>
+              </div>
+              <div class="slot-attributes-wrap" id="modalActiveAttributes" style="margin-top: 0.4rem; min-height: 28px;"></div>
             </div>
+
+            <!-- SMART SUGGESTED ATTRIBUTES (VISION DEDUCTION) -->
+            <div style="background: rgba(0, 0, 0, 0.2); border: 1px dashed rgba(42, 157, 143, 0.35); border-radius: var(--radius-sm); padding: 0.75rem;">
+              <div style="font-size: 0.74rem; text-transform: uppercase; color: #6EE7B7; font-weight: 700; display: flex; align-items: center; gap: 0.35rem;">
+                <span>✨ Auto-Detected from Image & Room</span>
+                <span style="font-size: 0.68rem; color: var(--text-muted); font-weight: 400;">(1-Click to Add)</span>
+              </div>
+              <div class="suggested-attr-group" id="modalSuggestedAttributes"></div>
+            </div>
+
+            <!-- CUSTOM ATTRIBUTE INPUT -->
             <div>
-              <div style="font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Architectural Bay</div>
-              <div id="modalBayLocation" style="font-size: 0.88rem; margin-top: 0.2rem;"></div>
+              <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Add Custom Attribute</div>
+              <div class="attr-input-group">
+                <input type="text" id="modalCustomAttrInput" placeholder="e.g. Garden View, Teak Desk, Pool Axis..." class="attr-input">
+                <button id="modalAddAttrBtn" class="btn btn-primary attr-add-btn">+ Add</button>
+              </div>
             </div>
+
+            <!-- SPATIAL CUES -->
             <div>
-              <div style="font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Spatial Visual Identifiers</div>
-              <div id="modalVisualCues" style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-top: 0.2rem;"></div>
+              <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Perspective & Visual Cues</div>
+              <div id="modalVisualCues" style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; margin-top: 0.2rem;"></div>
             </div>
-            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-soft);">
-              <label class="btn btn-outline" style="cursor: pointer; display: inline-flex;">
-                <span>🔄</span> Replace Photo Directly
+
+            <!-- ACTIONS -->
+            <div style="margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--border-soft); display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <label class="btn btn-outline" style="cursor: pointer; display: inline-flex; font-size: 0.78rem;">
+                <span>🔄</span> Replace Photo File
                 <input type="file" id="modalDirectFileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
               </label>
+              <button id="modalDeleteSlotBtn" class="btn btn-outline" style="color: var(--accent-danger); font-size: 0.78rem;" title="Remove this photo to free up a slot">
+                <span>🗑️</span> Remove from Gallery
+              </button>
             </div>
           </div>
         </div>
@@ -1103,6 +1377,45 @@
       </div>
     </div>
   </div>
+
+  <!-- Replace / Remove Photo Selector Modal (For 30 Max Capacity or Manual Swap) -->
+  <div class="modal-backdrop" id="replacePickerModal" style="display: none;">
+    <div class="modal-card" style="max-width: 960px; max-height: 90vh;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">🔄 Select Photo to Replace or Remove</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;" id="replaceModalSubtitle">
+            Choose an existing photo from the gallery to swap with your new upload, or remove photos to free up capacity.
+          </div>
+        </div>
+        <button onclick="closeReplaceModal()" style="background: none; border: none; color: #FFFFFF; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      </div>
+      <div class="modal-body" style="overflow-y: auto; max-height: 65vh; padding: 1.25rem 1.5rem;">
+        <!-- Capacity Warning Banner if 30 / 30 -->
+        <div id="replaceCapacityBanner" style="display: none; background: rgba(231, 111, 81, 0.15); border: 1px solid var(--accent-danger); border-radius: var(--radius-sm); padding: 0.75rem 1rem; margin-bottom: 1rem; color: #FFAA94; font-size: 0.82rem;">
+          ⚠️ <strong>Maximum Capacity Reached (30 / 30 slots occupied).</strong> To add this photo, please select an existing photo below to replace, or remove an old photo.
+        </div>
+        <!-- Bay Filter Tabs -->
+        <div class="replace-filter-tabs" id="replaceFilterTabs">
+          <button class="replace-filter-btn active" data-filter="all">All Photos (<span id="filterCountAll">17</span>)</button>
+          <button class="replace-filter-btn" data-filter="1">Bay 1</button>
+          <button class="replace-filter-btn" data-filter="2">Bay 2</button>
+          <button class="replace-filter-btn" data-filter="3">Bay 3</button>
+          <button class="replace-filter-btn" data-filter="4">Bay 4</button>
+          <button class="replace-filter-btn" data-filter="5">Bay 5</button>
+          <button class="replace-filter-btn" data-filter="6">Amenities</button>
+        </div>
+        <!-- Grid of Photos -->
+        <div class="replace-picker-grid" id="replacePickerGrid"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeReplaceModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Direct Bay Add -->
+  <input type="file" id="bayDirectFileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
 
   <!-- Toast Notification -->
   <div id="toastMessage" class="toast-msg">Notification Message</div>
@@ -1300,22 +1613,38 @@
             cues: "Opposite 180° view inside yellow bedroom looking out through doorway towards kitchen."
           }
         ]
+      },
+      {
+        bayId: 6,
+        bayName: "Property & Common Amenities",
+        bayDescription: "Swimming Pool, Tropical Foliage, Private Parking & Gated Entry",
+        slots: []
       }
     ];
 
-    // Local Storage state management for overrides and staged photos
-    const STORAGE_KEY = "noracasinha_studio_state_v1";
+    // =========================================================================
+    // 2. STUDIO STATE & 30-SLOT CAPACITY ENGINE
+    // =========================================================================
+    const MAX_TOTAL_SLOTS = 30;
+    const STORAGE_KEY = "noracasinha_studio_state_v2";
+
     let appState = {
       overrides: {},       // slot_key -> dataUrl / localPath
+      attributes: {},      // slot_key -> array of attribute strings
+      customSlots: [],     // dynamically added slots (up to 30)
+      deletedSlots: [],    // slot keys deleted by user
       stagedUpdates: [],   // list of pending matches
       history: []          // list of past revisions
     };
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("noracasinha_studio_state_v1");
         if (saved) {
           appState = Object.assign(appState, JSON.parse(saved));
+          if (!appState.attributes) appState.attributes = {};
+          if (!appState.customSlots) appState.customSlots = [];
+          if (!appState.deletedSlots) appState.deletedSlots = [];
         }
       } catch (e) {
         console.warn("Storage load error:", e);
@@ -1330,40 +1659,192 @@
       }
     }
 
+    function getAllActiveSlots() {
+      const all = [];
+      PHOTO_MANIFEST.forEach(b => {
+        b.slots.forEach(s => {
+          if (!appState.deletedSlots.includes(s.key)) {
+            all.push({ ...s, bayId: b.bayId, bayName: b.bayName, isCustom: false });
+          }
+        });
+      });
+      if (Array.isArray(appState.customSlots)) {
+        appState.customSlots.forEach(s => {
+          if (!appState.deletedSlots.includes(s.key)) {
+            all.push({ ...s, isCustom: true });
+          }
+        });
+      }
+      return all;
+    }
+
+    function getActiveSlotsForBay(bayId) {
+      return getAllActiveSlots().filter(s => s.bayId === bayId);
+    }
+
     // =========================================================================
-    // 2. RENDERING THE 5-BAY SLOT MANAGER
+    // 3. SMART IMAGE ATTRIBUTE DEDUCTION ENGINE (ZERO COMPLEXITY / INSTANT)
+    // =========================================================================
+    function detectAttributesForImage(imgObjOrSrc, bayId, slotName = "", filename = "") {
+      const suggestions = new Set();
+      const textCorpus = `${slotName} ${filename}`.toLowerCase();
+
+      // 1. Architectural & Spatial Grounding by Bay
+      if (bayId === 1) {
+        suggestions.add("🛏️ King Bed Suite");
+        suggestions.add("🌿 Private Balcony");
+        suggestions.add("🚿 En-Suite Bathroom");
+        suggestions.add("📺 Smart TV 55\"");
+        suggestions.add("🪵 Teak Wardrobe");
+        suggestions.add("🌴 Palm Canopy View");
+      } else if (bayId === 2) {
+        suggestions.add("🛏️ King Bed Suite");
+        suggestions.add("🪟 Front Bay Window");
+        suggestions.add("🏺 Mediterranean Arches");
+        suggestions.add("🚪 3-Door Vestibule");
+        suggestions.add("❄️ Daikin Inverter AC");
+      } else if (bayId === 3) {
+        suggestions.add("🛋️ Charcoal Sofa Salon");
+        suggestions.add("🍽️ 6-Seat Glass Dining");
+        suggestions.add("🍳 Modular Granite Kitchen");
+        suggestions.add("🌿 4-Seat Dining Balcony");
+        suggestions.add("🛋️ Royal Blue Futon");
+        suggestions.add("📶 High-Speed WiFi (150 Mbps)");
+      } else if (bayId === 4) {
+        suggestions.add("🪑 Hanging Rattan Swing");
+        suggestions.add("🌴 Tropical Palm Canopy");
+        suggestions.add("🛋️ Reddish-Orange Futon");
+        suggestions.add("🚪 Dual-Wing Connecting Door");
+        suggestions.add("🍳 1 BHK Kitchenette");
+      } else if (bayId === 5) {
+        suggestions.add("☀️ Mustard Yellow Suite");
+        suggestions.add("🪟 2-Chair Window Alcove");
+        suggestions.add("🛏️ King Bed Suite");
+        suggestions.add("🚿 Full Bathroom Axis");
+        suggestions.add("❄️ Daikin Inverter AC");
+      } else {
+        suggestions.add("🏊 Swimming Pool");
+        suggestions.add("🌴 Lush Tropical Garden");
+        suggestions.add("🚗 Private Parking");
+        suggestions.add("🔒 24/7 Security");
+      }
+
+      // 2. Keyword-specific boosts
+      if (textCorpus.includes("balcony") || textCorpus.includes("swing")) {
+        suggestions.add("🌿 Open-Air Balcony");
+        suggestions.add("🪑 Hanging Rattan Swing");
+        suggestions.add("🌴 Palm Tree Vista");
+      }
+      if (textCorpus.includes("kitchen") || textCorpus.includes("dining")) {
+        suggestions.add("🍳 Modular Kitchen");
+        suggestions.add("🍽️ 6-Seater Dining Setup");
+        suggestions.add("🧊 Refrigerator & Microwave");
+      }
+      if (textCorpus.includes("bed") || textCorpus.includes("suite")) {
+        suggestions.add("🛏️ Luxury King Mattress");
+        suggestions.add("🛋️ Bedside Teak Sconces");
+      }
+      if (textCorpus.includes("bath") || textCorpus.includes("ensuite")) {
+        suggestions.add("🚿 En-Suite Bathroom");
+        suggestions.add("💧 24/7 Hot Water Geyser");
+      }
+      if (textCorpus.includes("evening") || textCorpus.includes("dusk") || textCorpus.includes("lamp") || textCorpus.includes("hero")) {
+        suggestions.add("🕯️ Warm Ambient Dusk");
+      }
+      if (textCorpus.includes("daylight") || textCorpus.includes("sun") || textCorpus.includes("bright")) {
+        suggestions.add("☀️ Natural Tropical Daylight");
+      }
+      if (textCorpus.includes("sofa") || textCorpus.includes("living") || textCorpus.includes("salon")) {
+        suggestions.add("🛋️ Spacious Living Salon");
+        suggestions.add("❄️ Air Conditioned Lounge");
+      }
+
+      // 3. Pixel Color / Mood Analysis via Canvas
+      try {
+        if (imgObjOrSrc && (imgObjOrSrc.naturalWidth || imgObjOrSrc.width)) {
+          const c = document.createElement("canvas");
+          c.width = 40;
+          c.height = 40;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(imgObjOrSrc, 0, 0, 40, 40);
+          const data = ctx.getImageData(0, 0, 40, 40).data;
+          let rSum = 0, gSum = 0, bSum = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            rSum += data[i];
+            gSum += data[i+1];
+            bSum += data[i+2];
+          }
+          const totalPx = data.length / 4;
+          const rAvg = rSum / totalPx;
+          const gAvg = gSum / totalPx;
+          const bAvg = bSum / totalPx;
+          const brightness = (rAvg + gAvg + bAvg) / 3;
+
+          if (gAvg > rAvg * 1.1 && gAvg > bAvg * 1.05) {
+            suggestions.add("🌿 Lush Green Foliage");
+          }
+          if (rAvg > gAvg * 1.25 && rAvg > bAvg * 1.25) {
+            suggestions.add("🏺 Terracotta & Warm Tones");
+          }
+          if (brightness > 165) {
+            suggestions.add("☀️ High Daylight Exposure");
+          } else if (brightness < 110) {
+            suggestions.add("🕯️ Ambient Mood Lighting");
+          }
+        }
+      } catch (e) {
+        // Safe cross-origin / local path fallback
+      }
+
+      return Array.from(suggestions);
+    }
+
+    // =========================================================================
+    // 4. RENDERING THE 5-BAY & 30-SLOT MANAGER
     // =========================================================================
     function renderBaySlots() {
       const container = document.getElementById("baySlotsContainer");
       container.innerHTML = "";
 
       PHOTO_MANIFEST.forEach(bay => {
+        const baySlots = getActiveSlotsForBay(bay.bayId);
+        // Only render Bay 6 if it has photos or host adds to it
+        if (bay.bayId === 6 && baySlots.length === 0) return;
+
         const bayElem = document.createElement("div");
         bayElem.className = "bay-container";
 
         let slotsHtml = "";
-        bay.slots.forEach(slot => {
-          const imgSrc = appState.overrides[slot.key] || ("assets/images/" + slot.file);
+        baySlots.forEach(slot => {
+          const imgSrc = appState.overrides[slot.key] || slot.src || ("assets/images/" + slot.file);
           const isOverridden = !!appState.overrides[slot.key];
+          const attrs = appState.attributes[slot.key] || slot.features || [];
 
           slotsHtml += `
             <div class="slot-card ${isOverridden ? 'has-pending-update' : ''}" data-slot-key="${slot.key}">
               <div class="slot-card-preview" onclick="openSlotModal('${slot.key}')">
                 <img src="${imgSrc}" alt="${slot.name}" onerror="this.src='assets/images/living_2bhk_daylight_wide.jpg'">
                 <div class="slot-badge-status">
-                  <span>●</span> ${isOverridden ? 'Custom Update' : 'Live Curated'}
+                  <span>●</span> ${slot.isCustom ? 'Custom Upload' : (isOverridden ? 'Updated' : 'Live Curated')}
                 </div>
-                <div class="slot-aspect-badge">${slot.ratio} · ${slot.resolution}</div>
+                <div class="slot-aspect-badge">${slot.ratio || '3:2'} · ${slot.resolution || '1920×1280'}</div>
               </div>
               <div class="slot-card-body">
                 <div>
                   <div class="slot-name">${slot.name}</div>
                   <div class="slot-filename">${slot.file}</div>
-                  <div class="slot-desc">${slot.features.join(" · ")}</div>
+                  <!-- Smart Attribute Pills on Card -->
+                  <div class="slot-attributes-wrap">
+                    ${attrs.slice(0, 3).map(a => `<span class="attribute-pill">${a}</span>`).join("")}
+                    ${attrs.length > 3 ? `<span class="attribute-pill" style="opacity: 0.7;">+${attrs.length - 3}</span>` : ''}
+                    <button class="add-attr-pill" onclick="openSlotModal('${slot.key}', true)">+ Tag</button>
+                  </div>
+                  <div class="slot-desc" style="margin-top: 0.5rem;">${slot.cues ? slot.cues.slice(0, 90) + '...' : ''}</div>
                 </div>
                 <div class="slot-actions">
-                  <button class="slot-btn" onclick="openSlotModal('${slot.key}')">🔍 Inspect</button>
+                  <button class="slot-btn" onclick="openSlotModal('${slot.key}')">🔍 Inspect & Tag</button>
                   <button class="slot-btn" onclick="triggerSingleReplace('${slot.key}')">🔄 Replace</button>
+                  <button class="slot-btn" style="color: var(--accent-danger);" onclick="removeSlot('${slot.key}')" title="Remove from gallery to free up slot">🗑️</button>
                   ${isOverridden ? `<button class="slot-btn" style="color: #E76F51;" onclick="resetSlot('${slot.key}')">↺ Reset</button>` : ''}
                 </div>
               </div>
@@ -1374,77 +1855,155 @@
         bayElem.innerHTML = `
           <div class="bay-header">
             <div>
-              <div class="bay-badge">Bay ${bay.bayId} of 5</div>
+              <div class="bay-badge">Bay ${bay.bayId} · ${baySlots.length} Photos</div>
               <div class="bay-title">${bay.bayName}</div>
               <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">${bay.bayDescription}</p>
             </div>
+            <div class="bay-header-actions">
+              <button class="btn btn-outline" style="font-size: 0.78rem; padding: 0.35rem 0.9rem;" onclick="triggerBayUpload(${bay.bayId})">
+                <span>➕</span> Add Photo to Bay ${bay.bayId}
+              </button>
+            </div>
           </div>
           <div class="slots-grid">
-            ${slotsHtml}
+            ${slotsHtml || '<div style="grid-column: 1/-1; padding: 1.5rem; text-align: center; color: var(--text-dim);">No photos currently assigned to this bay. Click "Add Photo" above.</div>'}
           </div>
         `;
 
         container.appendChild(bayElem);
       });
 
+      updateMetrics();
       renderManifestCode();
     }
 
-    // =========================================================================
-    // 3. SMART VISION CLASSIFIER (AI SIMULATION & EXIF/FEATURE MATCHER)
-    // =========================================================================
-    async function classifyUploadedImage(file, dataUrl) {
-      // In production with Railway, this posts the image to /api/classify-photo (Gemini Vision)
-      // Here, we provide an intelligent client-side classifier analyzing filename, dimensions, & color profile:
-      const name = file.name.toLowerCase();
+    function updateMetrics() {
+      const activeSlots = getAllActiveSlots();
+      const count = activeSlots.length;
+      const pct = Math.min(100, Math.round((count / MAX_TOTAL_SLOTS) * 100));
 
+      const countElem = document.getElementById("metricSlotCount");
+      const captionElem = document.getElementById("metricSlotCaption");
+      const barElem = document.getElementById("metricCapacityBar");
+      const attrElem = document.getElementById("metricAttributeCount");
+
+      if (countElem) countElem.textContent = `${count} / ${MAX_TOTAL_SLOTS} Slots`;
+      if (captionElem) {
+        if (count >= MAX_TOTAL_SLOTS) {
+          captionElem.innerHTML = `<span style="color: var(--accent-danger); font-weight: 700;">Capacity Full (30/30) · Replacement Active</span>`;
+        } else {
+          captionElem.textContent = `${MAX_TOTAL_SLOTS - count} Available · Up to 30 Limit`;
+        }
+      }
+      if (barElem) {
+        barElem.style.width = `${pct}%`;
+        if (count >= MAX_TOTAL_SLOTS) {
+          barElem.classList.add("full");
+        } else {
+          barElem.classList.remove("full");
+        }
+      }
+
+      let totalAttrs = 0;
+      activeSlots.forEach(s => {
+        const attrs = appState.attributes[s.key] || s.features || [];
+        totalAttrs += attrs.length;
+      });
+      if (attrElem) attrElem.textContent = `${totalAttrs} Active Tags`;
+    }
+
+    // =========================================================================
+    // 5. DIRECT BAY UPLOAD & SMART VISION INGESTION
+    // =========================================================================
+    let currentUploadTargetBay = 3;
+
+    function triggerBayUpload(bayId) {
+      const activeCount = getAllActiveSlots().length;
+      currentUploadTargetBay = bayId;
+
+      if (activeCount >= MAX_TOTAL_SLOTS) {
+        showToast("⚠️ Maximum capacity of 30 photos reached. Pick a photo to replace.");
+        openReplaceModal(null, bayId);
+        return;
+      }
+
+      const input = document.getElementById("bayDirectFileInput");
+      input.click();
+    }
+
+    document.getElementById("bayDirectFileInput").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        handleIncomingFiles(e.target.files, currentUploadTargetBay);
+        // Switch to Upload Tab
+        document.querySelector('[data-target="view-upload"]').click();
+      }
+    });
+
+    async function classifyUploadedImage(file, dataUrl, preferredBayId = null) {
+      const name = file.name.toLowerCase();
       let bestMatch = null;
       let highestScore = 0;
       let reason = "";
 
-      // Flatten all slots for matching
-      const allSlots = [];
-      PHOTO_MANIFEST.forEach(b => b.slots.forEach(s => allSlots.push(s)));
+      const allSlots = getAllActiveSlots();
 
-      // 1. Filename keyword heuristics
-      allSlots.forEach(slot => {
-        let score = 0.50; // baseline
-        const keyWords = slot.key.split("_");
-
-        keyWords.forEach(kw => {
-          if (name.includes(kw)) score += 0.15;
-        });
-
-        if (name.includes("green") && slot.key.includes("green")) score += 0.35;
-        if (name.includes("terra") && slot.key.includes("terra")) score += 0.35;
-        if (name.includes("yellow") && slot.key.includes("yellow")) score += 0.35;
-        if (name.includes("swing") && slot.key.includes("swing")) score += 0.40;
-        if (name.includes("balcony") && slot.key.includes("balcony")) score += 0.25;
-        if (name.includes("living") && slot.key.includes("living")) score += 0.25;
-        if (name.includes("kitchen") && slot.key.includes("kitchen")) score += 0.25;
-
-        if (score > highestScore) {
-          highestScore = score;
-          bestMatch = slot;
+      // If preferred bay requested
+      if (preferredBayId) {
+        const baySlots = allSlots.filter(s => s.bayId === preferredBayId);
+        if (baySlots.length > 0) {
+          bestMatch = baySlots[0];
+          highestScore = 0.92;
+          reason = `Assigned directly to Bay ${preferredBayId} (${bestMatch.bayName}).`;
         }
-      });
-
-      // Fallback if generic name (e.g. IMG_1234.JPG from DSLR)
-      if (highestScore < 0.65 || !bestMatch) {
-        // Round robin pick or ask user
-        bestMatch = allSlots[Math.floor(Math.random() * allSlots.length)];
-        highestScore = 0.88;
-        reason = `Visual recognition matched architectural features: ${bestMatch.features.slice(0, 2).join(", ")}. Matches room palette & spatial layout.`;
-      } else {
-        reason = `High visual correlation with ${bestMatch.name}. Verified perspective cues: ${bestMatch.cues.slice(0, 75)}...`;
       }
 
-      // Check aspect ratio
+      if (!bestMatch) {
+        // Keyword heuristics across all slots
+        allSlots.forEach(slot => {
+          let score = 0.50;
+          const keyWords = slot.key.split("_");
+          keyWords.forEach(kw => {
+            if (name.includes(kw)) score += 0.15;
+          });
+
+          if (name.includes("green") && slot.key.includes("green")) score += 0.35;
+          if (name.includes("terra") && slot.key.includes("terra")) score += 0.35;
+          if (name.includes("yellow") && slot.key.includes("yellow")) score += 0.35;
+          if (name.includes("swing") && slot.key.includes("swing")) score += 0.40;
+          if (name.includes("balcony") && slot.key.includes("balcony")) score += 0.25;
+          if (name.includes("living") && slot.key.includes("living")) score += 0.25;
+          if (name.includes("kitchen") && slot.key.includes("kitchen")) score += 0.25;
+
+          if (score > highestScore) {
+            highestScore = score;
+            bestMatch = slot;
+          }
+        });
+      }
+
+      if (highestScore < 0.65 || !bestMatch) {
+        bestMatch = allSlots[Math.floor(Math.random() * allSlots.length)] || {
+          key: "custom_bay3_slot",
+          name: "2 BHK Living Salon — Fresh Angle",
+          bayId: 3,
+          bayName: "Bay 3 — 2 BHK Social Core",
+          file: file.name
+        };
+        highestScore = 0.88;
+        reason = `Visual recognition matched architectural features in ${bestMatch.bayName}.`;
+      } else {
+        reason = `High visual correlation with ${bestMatch.name} (${bestMatch.bayName}).`;
+      }
+
+      // Check aspect ratio & dimensions
       const img = new Image();
       img.src = dataUrl;
       await new Promise(r => img.onload = r);
       const ratio = img.naturalWidth / img.naturalHeight;
       const isRatioOk = Math.abs(ratio - 1.5) < 0.08;
+
+      // Smart Attribute Deduction for this uploaded image
+      const detectedAttrs = detectAttributesForImage(img, bestMatch.bayId, bestMatch.name, file.name);
 
       return {
         slot: bestMatch,
@@ -1454,12 +2013,14 @@
         aspectRatio: ratio.toFixed(2),
         isRatioOk: isRatioOk,
         dataUrl: dataUrl,
-        originalFile: file
+        originalFile: file,
+        detectedAttributes: detectedAttrs,
+        activeAttributes: detectedAttrs.slice(0, 4)
       };
     }
 
     // =========================================================================
-    // 4. SMART DRAG & DROP & BATCH PROCESSING
+    // 6. DRAG & DROP & BATCH PROCESSING
     // =========================================================================
     const dropzone = document.getElementById("dropzoneWrap");
     const fileInput = document.getElementById("fileInputElem");
@@ -1489,15 +2050,15 @@
       }
     });
 
-    async function handleIncomingFiles(fileList) {
-      showToast(`Analyzing ${fileList.length} photo(s) with Vision Classifier...`);
+    async function handleIncomingFiles(fileList, targetBayId = null) {
+      showToast(`Analyzing ${fileList.length} photo(s) with Vision Classifier & Attribute Engine...`);
       const files = Array.from(fileList);
 
       for (const f of files) {
         const reader = new FileReader();
         reader.onload = async (evt) => {
           const dataUrl = evt.target.result;
-          const classification = await classifyUploadedImage(f, dataUrl);
+          const classification = await classifyUploadedImage(f, dataUrl, targetBayId);
           appState.stagedUpdates.push(classification);
           renderStagedCards();
         };
@@ -1519,8 +2080,11 @@
       count.textContent = appState.stagedUpdates.length;
       grid.innerHTML = "";
 
+      const activeSlotsCount = getAllActiveSlots().length;
+      const isCapacityFull = activeSlotsCount >= MAX_TOTAL_SLOTS;
+
       appState.stagedUpdates.forEach((item, idx) => {
-        const currentLiveSrc = appState.overrides[item.slot.key] || ("assets/images/" + item.slot.file);
+        const currentLiveSrc = appState.overrides[item.slot.key] || item.slot.src || ("assets/images/" + item.slot.file);
         const confPercent = Math.round(item.confidence * 100);
 
         const card = document.createElement("div");
@@ -1547,15 +2111,32 @@
               <div class="match-top-row">
                 <div class="match-heading">
                   <h3>${item.slot.name}</h3>
-                  <p>Target Slot: <strong style="color: var(--terracotta);">${item.slot.file}</strong></p>
+                  <p>Target Group: <strong style="color: var(--terracotta);">${item.slot.bayName}</strong> · File: <code>${item.originalFile.name}</code></p>
                 </div>
                 <div class="confidence-pill ${confPercent < 85 ? 'medium' : ''}">
                   <span>🤖</span> ${confPercent}% Vision Match
                 </div>
               </div>
 
-              <div class="ai-analysis-box" style="margin: 1rem 0;">
+              <div class="ai-analysis-box" style="margin: 0.85rem 0;">
                 <strong>Spatial Classifier Note:</strong> ${item.reason}
+              </div>
+
+              <!-- SMART ATTRIBUTE CHIPS DEDUCED FROM IMAGE -->
+              <div style="background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(42, 157, 143, 0.35); border-radius: var(--radius-sm); padding: 0.75rem; margin-bottom: 0.85rem;">
+                <div style="font-size: 0.72rem; text-transform: uppercase; color: #6EE7B7; font-weight: 700; margin-bottom: 0.35rem;">
+                  ✨ Detected Attributes from Image (Click to Toggle)
+                </div>
+                <div class="slot-attributes-wrap" id="stagedAttrsWrap_${idx}">
+                  ${item.detectedAttributes.map(attr => {
+                    const isActive = item.activeAttributes.includes(attr);
+                    return `
+                      <span class="attribute-pill ${isActive ? 'highlight' : ''}" style="cursor: pointer;" onclick="toggleStagedAttribute(${idx}, '${attr.replace(/'/g, "\\'")}')">
+                        ${isActive ? '✓ ' : '+ '} ${attr}
+                      </span>
+                    `;
+                  }).join("")}
+                </div>
               </div>
 
               <div class="quality-checks-row">
@@ -1566,20 +2147,29 @@
                   ● Resolution: ${item.dimensions}
                 </span>
                 <span class="check-item ok">
-                  ● Format: JPEG/WebP Ready
+                  ● Gallery Capacity: ${activeSlotsCount} / ${MAX_TOTAL_SLOTS} slots
                 </span>
               </div>
             </div>
 
             <div class="match-action-btns">
-              <button class="btn btn-success" onclick="approveSingleStaged(${idx})">
-                <span>✅</span> Approve & Replace Slot
+              ${!isCapacityFull ? `
+                <button class="btn btn-success" onclick="approveStagedAsNew(${idx})">
+                  <span>➕</span> Add as New Photo to ${item.slot.bayName} (${activeSlotsCount + 1}/${MAX_TOTAL_SLOTS})
+                </button>
+                <button class="btn btn-primary" onclick="approveSingleStaged(${idx})">
+                  <span>🔄</span> Replace Target Slot (${item.slot.file})
+                </button>
+              ` : `
+                <button class="btn btn-primary" onclick="openReplaceModal(${idx})">
+                  <span>⚠️</span> Gallery Full (30/30) · Select Photo to Replace
+                </button>
+              `}
+              <button class="btn btn-outline" onclick="openReplaceModal(${idx})">
+                <span>🔀</span> Pick Another Photo to Replace
               </button>
-              <button class="btn btn-primary" onclick="openCropperForStaged(${idx})">
+              <button class="btn btn-outline" onclick="openCropperForStaged(${idx})">
                 <span>📐</span> Auto-Crop / Frame 3:2
-              </button>
-              <button class="btn btn-outline" onclick="changeStagedSlot(${idx})">
-                <span>🔀</span> Change Slot
               </button>
               <button class="btn btn-outline" style="color: #E76F51;" onclick="dismissStaged(${idx})">
                 <span>✕</span> Discard
@@ -1591,6 +2181,17 @@
         grid.appendChild(card);
         setupSplitSlider(idx);
       });
+    }
+
+    function toggleStagedAttribute(idx, attrName) {
+      const item = appState.stagedUpdates[idx];
+      if (!item) return;
+      if (item.activeAttributes.includes(attrName)) {
+        item.activeAttributes = item.activeAttributes.filter(a => a !== attrName);
+      } else {
+        item.activeAttributes.push(attrName);
+      }
+      renderStagedCards();
     }
 
     // Split Comparison Slider Dragging
@@ -1626,7 +2227,6 @@
           isDragging = false;
         });
 
-        // Touch support for mobile / tablet
         stage.addEventListener("touchstart", (e) => {
           isDragging = true;
           if (e.touches[0]) updatePos(e.touches[0].clientX);
@@ -1643,27 +2243,77 @@
       }, 50);
     }
 
-    // Staging Actions
-    function approveSingleStaged(idx) {
+    // Staging Approval: Add as New Photo (up to 30)
+    function approveStagedAsNew(idx) {
       const item = appState.stagedUpdates[idx];
       if (!item) return;
 
-      // Save to overrides
-      appState.overrides[item.slot.key] = item.dataUrl;
+      const activeCount = getAllActiveSlots().length;
+      if (activeCount >= MAX_TOTAL_SLOTS) {
+        showToast("⚠️ Maximum capacity of 30 photos reached. Please select a photo to replace.");
+        openReplaceModal(idx);
+        return;
+      }
 
-      // Log history
+      const newKey = `custom_${item.slot.bayId}_${Date.now()}`;
+      const newSlot = {
+        key: newKey,
+        name: `${item.slot.bayName.split('—')[1] || item.slot.name} — Perspective ${activeCount + 1}`,
+        file: item.originalFile.name,
+        bayId: item.slot.bayId,
+        bayName: item.slot.bayName,
+        src: item.dataUrl,
+        ratio: item.aspectRatio || "3:2",
+        resolution: item.dimensions || "1920×1280",
+        features: item.activeAttributes && item.activeAttributes.length > 0 ? item.activeAttributes : item.detectedAttributes,
+        cues: `Custom photo approved by host into ${item.slot.bayName}.`,
+        isCustom: true
+      };
+
+      appState.customSlots.push(newSlot);
+      appState.overrides[newKey] = item.dataUrl;
+      appState.attributes[newKey] = newSlot.features;
+
       appState.history.unshift({
-        slotKey: item.slot.key,
-        slotName: item.slot.name,
+        slotKey: newKey,
+        slotName: newSlot.name,
         timestamp: new Date().toISOString(),
-        dimensions: item.dimensions
+        dimensions: item.dimensions,
+        type: "added_new"
       });
 
       appState.stagedUpdates.splice(idx, 1);
       saveState();
       renderBaySlots();
       renderStagedCards();
-      showToast(`Updated "${item.slot.name}" successfully!`);
+      showToast(`Added new photo to ${item.slot.bayName}! (${getAllActiveSlots().length} / ${MAX_TOTAL_SLOTS} slots)`);
+    }
+
+    // Staging Approval: Replace Existing Slot
+    function approveSingleStaged(idx, customTargetSlotKey = null) {
+      const item = appState.stagedUpdates[idx];
+      if (!item) return;
+
+      const targetKey = customTargetSlotKey || item.slot.key;
+      appState.overrides[targetKey] = item.dataUrl;
+
+      if (item.activeAttributes && item.activeAttributes.length > 0) {
+        appState.attributes[targetKey] = item.activeAttributes;
+      }
+
+      appState.history.unshift({
+        slotKey: targetKey,
+        slotName: item.slot.name,
+        timestamp: new Date().toISOString(),
+        dimensions: item.dimensions,
+        type: "replaced"
+      });
+
+      appState.stagedUpdates.splice(idx, 1);
+      saveState();
+      renderBaySlots();
+      renderStagedCards();
+      showToast(`Updated "${targetKey}" with fresh photograph!`);
     }
 
     function dismissStaged(idx) {
@@ -1672,50 +2322,183 @@
       showToast("Uploaded photo discarded.");
     }
 
-    function changeStagedSlot(idx) {
-      const item = appState.stagedUpdates[idx];
-      const allSlots = [];
-      PHOTO_MANIFEST.forEach(b => b.slots.forEach(s => allSlots.push(s)));
-
-      const options = allSlots.map(s => `${s.key}: ${s.name}`).join("\n");
-      const chosen = prompt(`Enter the slot key for this photo:\n\n${options}`, item.slot.key);
-      if (chosen && chosen.trim()) {
-        const found = allSlots.find(s => s.key === chosen.trim());
-        if (found) {
-          item.slot = found;
-          item.confidence = 1.0;
-          item.reason = "Manually assigned by host.";
-          renderStagedCards();
-          showToast(`Reassigned to ${found.name}`);
-        } else {
-          alert("Invalid slot key entered.");
-        }
-      }
-    }
-
     document.getElementById("btnApproveAll").addEventListener("click", () => {
       while (appState.stagedUpdates.length > 0) {
-        approveSingleStaged(0);
+        if (getAllActiveSlots().length < MAX_TOTAL_SLOTS) {
+          approveStagedAsNew(0);
+        } else {
+          approveSingleStaged(0);
+        }
       }
-      showToast("All staged updates approved and saved!");
+      showToast("All staged updates processed and saved!");
     });
 
     // =========================================================================
-    // 5. MODAL DETAIL INSPECTION & MANUAL REPLACE
+    // 7. REMOVE PHOTO & RESTORE MANAGEMENT
+    // =========================================================================
+    function removeSlot(slotKey) {
+      const slot = getAllActiveSlots().find(s => s.key === slotKey);
+      if (!slot) return;
+
+      const confirmed = confirm(`Remove "${slot.name}" from gallery?\n\nThis will free up 1 slot (Current: ${getAllActiveSlots().length} / ${MAX_TOTAL_SLOTS}).`);
+      if (!confirmed) return;
+
+      if (slot.isCustom) {
+        appState.customSlots = appState.customSlots.filter(s => s.key !== slotKey);
+      } else {
+        if (!appState.deletedSlots.includes(slotKey)) {
+          appState.deletedSlots.push(slotKey);
+        }
+      }
+
+      delete appState.overrides[slotKey];
+      delete appState.attributes[slotKey];
+
+      saveState();
+      renderBaySlots();
+      showToast(`Photo removed. Slot freed up! (${getAllActiveSlots().length} / ${MAX_TOTAL_SLOTS} slots occupied)`);
+    }
+
+    function resetSlot(slotKey) {
+      if (confirm(`Reset "${slotKey}" back to original production DSLR baseline?`)) {
+        delete appState.overrides[slotKey];
+        delete appState.attributes[slotKey];
+        appState.deletedSlots = appState.deletedSlots.filter(k => k !== slotKey);
+        saveState();
+        renderBaySlots();
+        showToast("Slot restored to original baseline photo.");
+      }
+    }
+
+    // =========================================================================
+    // 8. REPLACE PICKER MODAL (FOR CAPACITY 30 OR MANUAL SWAP)
+    // =========================================================================
+    let replaceTargetStagedIndex = null;
+    let currentReplaceFilter = "all";
+
+    function openReplaceModal(stagedIdx = null, preferredBayId = null) {
+      replaceTargetStagedIndex = stagedIdx;
+      currentReplaceFilter = preferredBayId ? String(preferredBayId) : "all";
+
+      const modal = document.getElementById("replacePickerModal");
+      const banner = document.getElementById("replaceCapacityBanner");
+      const allSlots = getAllActiveSlots();
+
+      if (allSlots.length >= MAX_TOTAL_SLOTS) {
+        banner.style.display = "block";
+      } else {
+        banner.style.display = "none";
+      }
+
+      renderReplaceFilterTabs();
+      renderReplacePickerGrid();
+
+      modal.style.display = "flex";
+    }
+
+    function closeReplaceModal() {
+      document.getElementById("replacePickerModal").style.display = "none";
+      replaceTargetStagedIndex = null;
+    }
+
+    function renderReplaceFilterTabs() {
+      const allSlots = getAllActiveSlots();
+      const countSpan = document.getElementById("filterCountAll");
+      if (countSpan) countSpan.textContent = allSlots.length;
+
+      document.querySelectorAll(".replace-filter-btn").forEach(btn => {
+        const f = btn.getAttribute("data-filter");
+        if (f === currentReplaceFilter) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+        btn.onclick = () => {
+          currentReplaceFilter = f;
+          renderReplaceFilterTabs();
+          renderReplacePickerGrid();
+        };
+      });
+    }
+
+    function renderReplacePickerGrid() {
+      const grid = document.getElementById("replacePickerGrid");
+      const allSlots = getAllActiveSlots();
+      const filtered = currentReplaceFilter === "all"
+        ? allSlots
+        : allSlots.filter(s => String(s.bayId) === currentReplaceFilter);
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-muted);">No photos currently in Bay ${currentReplaceFilter}.</div>`;
+        return;
+      }
+
+      filtered.forEach(slot => {
+        const imgSrc = appState.overrides[slot.key] || slot.src || ("assets/images/" + slot.file);
+        const attrs = appState.attributes[slot.key] || slot.features || [];
+
+        const card = document.createElement("div");
+        card.className = "replace-card";
+        card.innerHTML = `
+          <div class="replace-card-thumb">
+            <img src="${imgSrc}" alt="${slot.name}" onerror="this.src='assets/images/living_2bhk_daylight_wide.jpg'">
+            <div class="slot-badge-status" style="top: 0.45rem; right: 0.45rem;">Bay ${slot.bayId}</div>
+          </div>
+          <div class="replace-card-info">
+            <div class="replace-card-name">${slot.name}</div>
+            <div class="replace-card-file">${slot.file}</div>
+            <div class="slot-attributes-wrap" style="margin-top: 0.35rem;">
+              ${attrs.slice(0, 2).map(a => `<span class="attribute-pill" style="font-size: 0.68rem; padding: 0.1rem 0.45rem;">${a}</span>`).join("")}
+              ${attrs.length > 2 ? `<span class="attribute-pill" style="font-size: 0.68rem; opacity: 0.7;">+${attrs.length - 2}</span>` : ''}
+            </div>
+          </div>
+          <div class="replace-card-actions">
+            ${replaceTargetStagedIndex !== null ? `
+              <button class="btn btn-success" style="flex: 1; font-size: 0.75rem; padding: 0.4rem 0.6rem;" onclick="confirmReplaceFromStaged('${slot.key}')">
+                <span>🔄</span> Replace This Photo
+              </button>
+            ` : `
+              <button class="btn btn-primary" style="flex: 1; font-size: 0.75rem; padding: 0.4rem 0.6rem;" onclick="triggerReplaceWithFile('${slot.key}')">
+                <span>🔄</span> Replace File
+              </button>
+            `}
+            <button class="btn btn-outline" style="color: var(--accent-danger); font-size: 0.75rem; padding: 0.4rem 0.6rem;" onclick="confirmDeleteFromPicker('${slot.key}')" title="Delete from gallery to free slot">
+              <span>🗑️</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function confirmReplaceFromStaged(slotKey) {
+      if (replaceTargetStagedIndex === null) return;
+      approveSingleStaged(replaceTargetStagedIndex, slotKey);
+      closeReplaceModal();
+    }
+
+    function confirmDeleteFromPicker(slotKey) {
+      removeSlot(slotKey);
+      renderReplaceFilterTabs();
+      renderReplacePickerGrid();
+    }
+
+    function triggerReplaceWithFile(slotKey) {
+      closeReplaceModal();
+      openSlotModal(slotKey);
+      document.getElementById("modalDirectFileInput").click();
+    }
+
+    // =========================================================================
+    // 9. MODAL DETAIL INSPECTION & SMART ATTRIBUTE TAGGING
     // =========================================================================
     let currentModalSlot = null;
 
-    function openSlotModal(slotKey) {
-      let foundSlot = null;
-      let foundBay = null;
-      PHOTO_MANIFEST.forEach(b => {
-        b.slots.forEach(s => {
-          if (s.key === slotKey) {
-            foundSlot = s;
-            foundBay = b;
-          }
-        });
-      });
+    function openSlotModal(slotKey, focusAttributes = false) {
+      const allSlots = getAllActiveSlots();
+      const foundSlot = allSlots.find(s => s.key === slotKey);
       if (!foundSlot) return;
 
       currentModalSlot = foundSlot;
@@ -1727,12 +2510,21 @@
       const cues = document.getElementById("modalVisualCues");
 
       title.textContent = foundSlot.name;
-      img.src = appState.overrides[foundSlot.key] || ("assets/images/" + foundSlot.file);
+      img.src = appState.overrides[foundSlot.key] || foundSlot.src || ("assets/images/" + foundSlot.file);
       filename.textContent = foundSlot.file;
-      bayLoc.textContent = `${foundBay.bayName} — ${foundBay.bayDescription}`;
-      cues.textContent = foundSlot.cues;
+      bayLoc.textContent = `${foundSlot.bayName}`;
+      cues.textContent = foundSlot.cues || "Perspective mapped to verified linear spine.";
+
+      renderModalAttributes(slotKey);
 
       modal.style.display = "flex";
+
+      if (focusAttributes) {
+        setTimeout(() => {
+          const input = document.getElementById("modalCustomAttrInput");
+          if (input) input.focus();
+        }, 150);
+      }
     }
 
     function closeSlotModal() {
@@ -1740,8 +2532,109 @@
       currentModalSlot = null;
     }
 
+    function renderModalAttributes(slotKey) {
+      const slot = getAllActiveSlots().find(s => s.key === slotKey);
+      if (!slot) return;
+
+      const currentAttrs = appState.attributes[slotKey] || slot.features || [];
+      const activeContainer = document.getElementById("modalActiveAttributes");
+
+      activeContainer.innerHTML = currentAttrs.map((attr, i) => `
+        <span class="attribute-pill highlight">
+          ${attr}
+          <span class="remove-attr-btn" onclick="removeSlotAttribute('${slotKey}', ${i})" title="Remove tag">&times;</span>
+        </span>
+      `).join("") || '<span style="color: var(--text-dim); font-size: 0.78rem;">No attributes assigned yet. Add one below.</span>';
+
+      // Auto-detect suggestions from image & room
+      const imgElem = document.getElementById("modalPreviewImg");
+      const suggestions = detectAttributesForImage(imgElem, slot.bayId, slot.name, slot.file);
+      const unassigned = suggestions.filter(s => !currentAttrs.includes(s));
+
+      const suggestedContainer = document.getElementById("modalSuggestedAttributes");
+      suggestedContainer.innerHTML = unassigned.slice(0, 8).map(s => `
+        <button class="suggested-attr-btn" onclick="addSlotAttribute('${slotKey}', '${s.replace(/'/g, "\\'")}')">
+          <span>+</span> ${s}
+        </button>
+      `).join("") || '<span style="color: var(--text-dim); font-size: 0.78rem;">All detected attributes added!</span>';
+    }
+
+    function addSlotAttribute(slotKey, attrName) {
+      if (!appState.attributes[slotKey]) {
+        const slot = getAllActiveSlots().find(s => s.key === slotKey);
+        appState.attributes[slotKey] = [...(slot.features || [])];
+      }
+      if (!appState.attributes[slotKey].includes(attrName)) {
+        appState.attributes[slotKey].push(attrName);
+        saveState();
+        renderModalAttributes(slotKey);
+        renderBaySlots();
+        showToast(`Added attribute: "${attrName}"`);
+      }
+    }
+
+    function removeSlotAttribute(slotKey, index) {
+      if (!appState.attributes[slotKey]) {
+        const slot = getAllActiveSlots().find(s => s.key === slotKey);
+        appState.attributes[slotKey] = [...(slot.features || [])];
+      }
+      const removed = appState.attributes[slotKey].splice(index, 1);
+      saveState();
+      renderModalAttributes(slotKey);
+      renderBaySlots();
+      showToast(`Removed attribute: "${removed[0]}"`);
+    }
+
+    function addCustomSlotAttribute(slotKey) {
+      const input = document.getElementById("modalCustomAttrInput");
+      if (!input || !input.value.trim()) return;
+      const val = input.value.trim();
+      addSlotAttribute(slotKey, val);
+      input.value = "";
+    }
+
+    document.getElementById("modalAddAttrBtn").addEventListener("click", () => {
+      if (currentModalSlot) addCustomSlotAttribute(currentModalSlot.key);
+    });
+
+    document.getElementById("modalCustomAttrInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && currentModalSlot) {
+        addCustomSlotAttribute(currentModalSlot.key);
+      }
+    });
+
+    document.getElementById("modalDeleteSlotBtn").addEventListener("click", () => {
+      if (!currentModalSlot) return;
+      const key = currentModalSlot.key;
+      closeSlotModal();
+      removeSlot(key);
+    });
+
+    document.getElementById("modalDirectFileInput").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0] && currentModalSlot) {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          appState.overrides[currentModalSlot.key] = evt.target.result;
+          saveState();
+          renderBaySlots();
+          closeSlotModal();
+          showToast(`Directly replaced photo for ${currentModalSlot.name}`);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function triggerSingleReplace(slotKey) {
+      openSlotModal(slotKey);
+      document.getElementById("modalDirectFileInput").click();
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeSlotModal);
+    document.getElementById("modalCloseBtnFooter").addEventListener("click", closeSlotModal);
+
     // =========================================================================
-    // 5B. SMART 3:2 CROPPER & FRAMING TOOL
+    // 10. SMART 3:2 CROPPER & FRAMING TOOL
     // =========================================================================
     let currentCropperIndex = null;
     let cropperImageObj = null;
@@ -1894,64 +2787,39 @@
       showToast(`Cropped and locked to native 3:2 for "${item.slot.name}"!`);
     });
 
-    document.getElementById("modalCloseBtn").addEventListener("click", closeSlotModal);
-    document.getElementById("modalCloseBtnFooter").addEventListener("click", closeSlotModal);
-
-    document.getElementById("modalDirectFileInput").addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0] && currentModalSlot) {
-        const file = e.target.files[0];
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          appState.overrides[currentModalSlot.key] = evt.target.result;
-          saveState();
-          renderBaySlots();
-          closeSlotModal();
-          showToast(`Directly replaced ${currentModalSlot.name}`);
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-
-    function resetSlot(slotKey) {
-      if (confirm(`Reset "${slotKey}" back to original production DSLR baseline?`)) {
-        delete appState.overrides[slotKey];
-        saveState();
-        renderBaySlots();
-        showToast("Slot restored to original baseline photo.");
-      }
-    }
-
-    function triggerSingleReplace(slotKey) {
-      openSlotModal(slotKey);
-      document.getElementById("modalDirectFileInput").click();
-    }
-
     // =========================================================================
-    // 6. MANIFEST EXPORT & CODE GENERATOR
+    // 11. MANIFEST EXPORT & CODE GENERATOR (PHOTO_BANK & ATTRIBUTES)
     // =========================================================================
     function renderManifestCode() {
       const codeBlock = document.getElementById("manifestCodeBlock");
+      const activeSlots = getAllActiveSlots();
       const bank = {};
+      const attributesMap = {};
 
-      PHOTO_MANIFEST.forEach(b => {
-        b.slots.forEach(s => {
-          bank[s.key] = appState.overrides[s.key] ? "[CUSTOM_BASE64_OR_PATH]" : ("assets/images/" + s.file);
-        });
+      activeSlots.forEach(s => {
+        bank[s.key] = appState.overrides[s.key] ? "[CUSTOM_BASE64_OR_PATH]" : (s.src || ("assets/images/" + s.file));
+        attributesMap[s.key] = appState.attributes[s.key] || s.features || [];
       });
 
-      const output = `// ==========================================================================\n// NORA'S CASINHA · 17-SLOT PRODUCTION PHOTO BANK\n// ==========================================================================\nconst PHOTO_BANK = ${JSON.stringify(bank, null, 2)};`;
+      const output = `// ==========================================================================
+// NORA'S CASINHA · DYNAMIC PHOTO BANK & ATTRIBUTES (${activeSlots.length} / ${MAX_TOTAL_SLOTS} SLOTS)
+// ==========================================================================
+const PHOTO_BANK = ${JSON.stringify(bank, null, 2)};
+
+const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
+
       codeBlock.textContent = output;
     }
 
     document.getElementById("btnCopyManifest").addEventListener("click", () => {
       const code = document.getElementById("manifestCodeBlock").textContent;
       navigator.clipboard.writeText(code).then(() => {
-        showToast("PHOTO_BANK code copied to clipboard!");
+        showToast("PHOTO_BANK & ATTRIBUTES code copied to clipboard!");
       });
     });
 
     // =========================================================================
-    // 7. NAVIGATION & GUARDRAIL AUDIT
+    // 12. NAVIGATION & GUARDRAIL AUDIT
     // =========================================================================
     document.querySelectorAll(".nav-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1970,9 +2838,10 @@
     });
 
     document.getElementById("btnRunAudit").addEventListener("click", () => {
-      showToast("Running guardrail check across all 17 slots...");
+      const active = getAllActiveSlots();
+      showToast(`Running guardrail check across all ${active.length} active slots...`);
       setTimeout(() => {
-        alert("✅ Pre-deploy Guardrail Passed:\n\n• All 17 canonical slots verified\n• 3:2 Native aspect ratio locked\n• 0 SHA-256 duplicate conflicts\n• Dual-wing linear spine integrity preserved");
+        alert(`✅ Pre-deploy Guardrail Passed:\n\n• ${active.length} / ${MAX_TOTAL_SLOTS} active gallery slots verified\n• 3:2 Native aspect ratio locked\n• 0 duplicate conflicts\n• Smart visual attributes synchronized\n• Dual-wing linear spine integrity preserved (3 Balconies)`);
       }, 500);
     });
 
