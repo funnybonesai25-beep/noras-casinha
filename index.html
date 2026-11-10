@@ -1156,19 +1156,37 @@
       display: none;
     }
 
+    /* ==========================================================================
+       RESPONSIVE & MOBILE-FIRST LUXURY HOSPITALITY ADAPTATION
+       ========================================================================== */
+    .tier-label-short {
+      display: none;
+    }
+    .mobile-nav-cta {
+      display: none;
+    }
+    .mobile-spec-chips {
+      display: none;
+    }
+    .mobile-swipe-hint {
+      display: none;
+    }
+    .mobile-bottom-bar {
+      display: none;
+    }
+
     @media (max-width: 960px) {
       .top-nav {
         padding: 0.65rem 1rem;
-        justify-content: center;
+        justify-content: space-between;
       }
       .brand-logo-img {
-        height: 56px;
+        height: 52px;
       }
       .cover-logo {
-        height: 122px;
-        margin-top: -2.8rem;
+        height: 110px;
+        margin-top: -2.6rem;
       }
-      .plate-pair,
       .interactive-stage-grid,
       .editorial-cards-grid,
       .voucher-dashed-card {
@@ -1191,32 +1209,339 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .brand-logo-img {
-        height: 48px;
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 78px; /* Room for sticky bottom conversion bar */
       }
-      .cover-logo {
-        height: 104px;
-        margin-top: -2.2rem;
+
+      /* 1. ULTRA-SLEEK 1-ROW MOBILE NAVIGATION */
+      .top-nav {
+        padding: 0.45rem 0.85rem !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.45rem !important;
+        height: 56px !important;
+        background: rgba(43, 37, 34, 0.95) !important;
+      }
+      [data-theme="linen"] .top-nav {
+        background: rgba(247, 243, 235, 0.96) !important;
+      }
+      .brand-logo-img {
+        height: 38px !important;
+        width: auto !important;
       }
       .tier-selector {
-        width: 100%;
-        overflow-x: auto;
-        justify-content: flex-start;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        padding: 0.18rem !important;
+        gap: 0.15rem !important;
+        background: rgba(0, 0, 0, 0.28) !important;
+        border-radius: 999px !important;
+        width: auto !important;
+      }
+      [data-theme="linen"] .tier-selector {
+        background: rgba(63, 78, 30, 0.1) !important;
+      }
+      .tier-btn {
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        padding: 0.32rem 0.65rem !important;
+        border-radius: 999px !important;
+        white-space: nowrap !important;
+      }
+      .tier-label-full {
+        display: none !important;
+      }
+      .tier-label-short {
+        display: inline !important;
+      }
+      .nav-controls {
+        display: none !important; /* Move secondary tools out of sticky bar */
+      }
+      .mobile-nav-cta {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.25rem !important;
+        background: var(--accent-primary) !important;
+        color: #FFFFFF !important;
+        border-radius: 999px !important;
+        padding: 0.36rem 0.72rem !important;
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        box-shadow: 0 2px 8px rgba(217, 121, 65, 0.4) !important;
+      }
+
+      /* 2. REFINED EDITORIAL COVER HERO */
+      .magazine-cover {
+        margin: 0.65rem 0.65rem 1.85rem !important;
+        border-radius: 18px !important;
+        overflow: hidden !important;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.3) !important;
+      }
+      .cover-image-container {
+        aspect-ratio: 16 / 10 !important;
+      }
+      .cover-typography {
+        padding: 0.2rem 1.15rem 1.65rem !important;
+      }
+      .cover-logo {
+        height: 78px !important;
+        margin: -2.3rem auto 0.4rem !important;
+      }
+      .cover-main-title {
+        font-size: 1.65rem !important;
+        line-height: 1.15 !important;
+        margin-bottom: 0.15rem !important;
+        letter-spacing: 0.01em !important;
+      }
+      .cover-script-location {
+        font-size: 1.05rem !important;
+        margin: 0.15rem 0 0.45rem !important;
+      }
+      .cover-highlight-tag {
+        font-size: 0.92rem !important;
+        line-height: 1.25 !important;
+      }
+      .cover-sub-distance {
+        font-size: 0.8rem !important;
+        margin-top: 0.1rem !important;
+      }
+      .cover-quick-bar {
+        display: none !important; /* Hide giant text wall */
+      }
+      .mobile-spec-chips {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.4rem !important;
+        flex-wrap: wrap !important;
+        margin-top: 0.85rem !important;
+        padding-top: 0.75rem !important;
+        border-top: 1px solid rgba(58, 53, 50, 0.12) !important;
+      }
+      .spec-chip {
+        background: rgba(217, 121, 65, 0.12) !important;
+        color: #C86D3B !important;
+        font-size: 0.72rem !important;
+        font-weight: 700 !important;
+        padding: 0.28rem 0.6rem !important;
+        border-radius: 999px !important;
+      }
+
+      /* 3. HORIZONTAL SWIPEABLE PHOTO CAROUSELS (ELIMINATES 80% OF DOOM-SCROLL!) */
+      .spread-stack {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 0.75rem !important;
+        padding: 0.35rem 1rem 0.85rem 1rem !important;
+        margin: 0 -1.25rem !important;
+        scrollbar-width: none !important;
+      }
+      .spread-stack::-webkit-scrollbar {
+        display: none !important;
+      }
+      .plate-pair {
+        display: contents !important;
+      }
+      .plate-full,
+      .plate-card {
+        flex: 0 0 85vw !important;
+        max-width: 85vw !important;
+        aspect-ratio: 3 / 2 !important;
+        max-height: none !important;
+        scroll-snap-align: center !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3) !important;
+        position: relative !important;
       }
       .plate-caption-pill {
-        font-size: 0.68rem;
-        padding: 0.26rem 0.62rem;
-        bottom: 8px;
-        left: 8px;
-        right: 8px;
-        white-space: normal;
+        position: absolute !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        right: auto !important;
+        max-width: 80% !important;
+        font-size: 0.7rem !important;
+        padding: 0.3rem 0.6rem !important;
+        border-radius: 6px !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        background: rgba(0, 0, 0, 0.75) !important;
+        backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(255,255,255,0.15) !important;
+      }
+      .mobile-swipe-hint {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.35rem !important;
+        font-size: 0.72rem !important;
+        color: var(--text-muted) !important;
+        margin-bottom: 0.4rem !important;
+        opacity: 0.85 !important;
+      }
+
+      .editorial-chapter {
+        margin-bottom: 2rem !important;
+        padding: 0 1rem !important;
+      }
+      .flanking-header {
+        gap: 0.75rem !important;
+        margin-bottom: 0.3rem !important;
+      }
+      .flanking-title {
+        font-size: 1.6rem !important;
+      }
+      .chapter-subtitle {
+        font-size: 0.78rem !important;
+        margin-bottom: 0.75rem !important;
+        line-height: 1.35 !important;
+        padding: 0 0.5rem !important;
+      }
+
+      /* 4. BLUEPRINT & CAD SHOWCASE ON MOBILE */
+      .blueprint-showcase {
+        margin: 0 0.65rem 2.25rem !important;
+        padding: 1.25rem 0.85rem !important;
+        border-radius: 18px !important;
+      }
+      .blueprint-showcase .cad-svg {
+        display: none !important; /* Hide tiny illegible CAD lines on small touchscreens */
+      }
+      .blueprint-showcase .blueprint-top-row {
+        display: none !important;
+      }
+      .blueprint-frame {
+        padding: 0.65rem !important;
+        border-radius: 12px !important;
+        background: transparent !important;
+        border: none !important;
+      }
+      .interactive-stage-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.85rem !important;
+      }
+      .stage-preview-frame {
+        aspect-ratio: 3 / 2 !important;
+        border-radius: 12px !important;
+        max-height: 240px !important;
+      }
+      .bay-nav-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 0.35rem !important;
+        overflow-x: auto !important;
+        padding-bottom: 0.5rem !important;
+        margin-bottom: 0.75rem !important;
+        scrollbar-width: none !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      .bay-nav-btn {
+        flex: 0 0 auto !important;
+        padding: 0.42rem 0.85rem !important;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        border-radius: 999px !important;
+        white-space: nowrap !important;
+      }
+
+      /* 5. VOUCHER & HOUSE RULES CARDS */
+      .editorial-cards-grid {
+        padding: 0 0.65rem !important;
+        margin-bottom: 2.25rem !important;
+        gap: 1.25rem !important;
       }
       .paper-card {
-        padding: 1.5rem 1.25rem;
+        padding: 1.25rem 1rem !important;
+        border-radius: 14px !important;
+      }
+      .voucher-section {
+        padding: 0 0.65rem !important;
+        margin-bottom: 2.25rem !important;
       }
       .voucher-dashed-card {
-        padding: 1.35rem 1.15rem;
+        padding: 1.35rem 1rem !important;
+        border-radius: 16px !important;
+      }
+      .voucher-title {
+        font-size: 1.7rem !important;
+      }
+      .voucher-code-pill {
+        font-size: 1.25rem !important;
+        padding: 0.5rem 1rem !important;
+        letter-spacing: 0.08em !important;
+      }
+      .qr-frame {
+        width: 130px !important;
+        height: 130px !important;
+        margin: 0.4rem auto !important;
+      }
+
+      /* 6. STICKY MOBILE BOTTOM CONVERSION BAR */
+      .mobile-bottom-bar {
+        display: flex !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 9999 !important;
+        background: rgba(43, 37, 34, 0.96) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border-top: 1px solid var(--border-subtle) !important;
+        padding: 0.6rem 1rem !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.75rem !important;
+        box-shadow: 0 -8px 24px rgba(0,0,0,0.35) !important;
+      }
+      [data-theme="linen"] .mobile-bottom-bar {
+        background: rgba(247, 243, 235, 0.97) !important;
+        border-top-color: rgba(63, 78, 30, 0.2) !important;
+      }
+      .mobile-bar-info {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.05rem !important;
+      }
+      .mobile-bar-tag {
+        font-size: 0.68rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.06em !important;
+        color: var(--accent-primary) !important;
+        font-weight: 700 !important;
+      }
+      .mobile-bar-code {
+        font-size: 0.76rem !important;
+        font-weight: 600 !important;
+        color: var(--text-primary) !important;
+      }
+      .mobile-bar-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
+        background: #25D366 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 999px !important;
+        padding: 0.52rem 1.05rem !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+        text-decoration: none !important;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35) !important;
+        transition: transform 0.15s ease !important;
+      }
+      .mobile-bar-btn:active {
+        transform: scale(0.96) !important;
       }
     }
   </style>
@@ -1233,15 +1558,23 @@
 
     <div class="tier-selector" id="tierSelector" role="tablist" aria-label="Suite Configuration">
       <button class="tier-btn active" id="btn-3bhk" onclick="selectTier('3bhk')">
-        Full 3 BHK Floor (Up to 9 Guests)
+        <span class="tier-label-full">Full 3 BHK Floor (Up to 9 Guests)</span>
+        <span class="tier-label-short">3 BHK</span>
       </button>
       <button class="tier-btn" id="btn-2bhk" onclick="selectTier('2bhk')">
-        2 BHK Wing (Up to 6 Guests)
+        <span class="tier-label-full">2 BHK Wing (Up to 6 Guests)</span>
+        <span class="tier-label-short">2 BHK</span>
       </button>
       <button class="tier-btn" id="btn-1bhk" onclick="selectTier('1bhk')">
-        1 BHK Wing (Up to 3 Guests)
+        <span class="tier-label-full">1 BHK Wing (Up to 3 Guests)</span>
+        <span class="tier-label-short">1 BHK</span>
       </button>
     </div>
+
+    <!-- Quick Mobile Action -->
+    <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)" target="_blank" rel="noopener" class="mobile-nav-cta">
+      💬 10% Off
+    </a>
 
     <div class="nav-controls">
       <div class="theme-switcher" aria-label="Lookbook Color Palette">
@@ -1288,6 +1621,15 @@
         <span><strong>2 Modular Kitchens &amp; Twin 6-Seat Dining</strong></span>
         <span>•</span>
         <span><strong>Direct WhatsApp Concierge: +91 9475233731</strong></span>
+      </div>
+
+      <!-- Modern Luxury Spec Chips for Mobile -->
+      <div class="mobile-spec-chips">
+        <span class="spec-chip">👥 Up to 9 Guests</span>
+        <span class="spec-chip">🛏️ 3 King Suites</span>
+        <span class="spec-chip">🌿 4 Balconies</span>
+        <span class="spec-chip">🍳 2 Kitchens</span>
+        <span class="spec-chip" style="background: rgba(37, 211, 102, 0.15); color: #128C7E;">🏷️ 10% Off Direct</span>
       </div>
     </div>
   </section>
@@ -2081,6 +2423,19 @@
         </button>
       </form>
     </div>
+  </div>
+
+  <!-- ========================================================================
+       STICKY MOBILE BOTTOM BAR (1-TAP DIRECT BOOKING CONVERSION)
+       ======================================================================== -->
+  <div class="mobile-bottom-bar" id="mobileStickyBar">
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-tag">Direct Privilege</span>
+      <span class="mobile-bar-code">Code: <strong>NORACASINHA10</strong> (10% Off)</span>
+    </div>
+    <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)" target="_blank" rel="noopener" class="mobile-bar-btn">
+      💬 WhatsApp Host
+    </a>
   </div>
 
   <div class="toast-banner" id="toast"><span id="toastMessage">Updated view</span></div>
