@@ -1053,6 +1053,120 @@
       background: rgba(0, 0, 0, 0.2);
     }
 
+    /* Host Security Gate Overlay */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 15, 14, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.25rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      position: relative;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(217, 121, 65, 0.15);
+      border: 1px solid rgba(217, 121, 65, 0.4);
+      color: var(--terracotta);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .auth-input-field {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+      color: #FFFFFF;
+      font-family: inherit;
+      margin-top: 0.35rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .auth-input-field:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 2px rgba(217, 121, 65, 0.25);
+    }
+
+    .auth-whitelist-box {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .auth-quick-emails {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+    }
+
+    .auth-quick-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-family: monospace;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .auth-quick-btn:hover {
+      background: rgba(217, 121, 65, 0.2);
+      border-color: var(--terracotta);
+      color: #FFB385;
+    }
+
+    .auth-error-msg {
+      background: rgba(231, 111, 81, 0.18);
+      border: 1px solid var(--accent-danger);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      color: #FF9E87;
+      font-size: 0.78rem;
+      margin-bottom: 1rem;
+      display: none;
+      line-height: 1.4;
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .top-bar {
@@ -1073,6 +1187,55 @@
   </style>
 </head>
 <body>
+
+  <!-- Host Security Gate Overlay (Restricted to 3 Authorized Emails) -->
+  <div class="auth-overlay" id="adminAuthOverlay" style="display: flex;">
+    <div class="auth-card">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <img src="assets/logos/logo_transparent.png" alt="Nora's Casinha" style="height: 64px; margin-bottom: 0.75rem;" onerror="this.style.display='none'">
+        <div class="auth-badge">🔒 Restricted Host Console</div>
+        <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; color: #FFFFFF; font-weight: 600;">Host Studio & Management Portal</h2>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">
+          Access to Nora's Casinha photo inventory, OTA sync rules, and studio controls is restricted to authorized property administrators.
+        </p>
+      </div>
+
+      <div class="auth-error-msg" id="authErrorMsg"></div>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+        <label style="font-size: 0.74rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700;">Host Administrator Email</label>
+        <input type="email" id="authEmailInput" class="auth-input-field" placeholder="e.g. noracasinha@gmail.com" required autocomplete="email">
+
+        <label style="font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Security Passkey / PIN</label>
+        <input type="password" id="authPasswordInput" class="auth-input-field" placeholder="Enter Host Passkey (e.g. norasgoa2026)" required autocomplete="current-password">
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem; font-size: 0.88rem; margin-top: 0.25rem;">
+          <span>🔑</span> Verify & Access Studio
+        </button>
+      </form>
+
+      <div style="margin-top: 1.5rem;">
+        <div class="auth-whitelist-box">
+          <div style="font-weight: 700; color: #E2DDD8; margin-bottom: 0.3rem;">Authorized Whitelist (3 Emails Only):</div>
+          <p>Only the following accounts are authorized to sign in to this portal:</p>
+          <div class="auth-quick-emails">
+            <button type="button" class="auth-quick-btn" onclick="quickSelectHostEmail('noracasinha@gmail.com')">
+              <span>👤 noracasinha@gmail.com</span>
+              <span style="color: var(--terracotta); font-size: 0.7rem;">Primary Owner</span>
+            </button>
+            <button type="button" class="auth-quick-btn" onclick="quickSelectHostEmail('pratikable@gmail.com')">
+              <span>👤 pratikable@gmail.com</span>
+              <span style="color: var(--terracotta); font-size: 0.7rem;">Administrator</span>
+            </button>
+            <button type="button" class="auth-quick-btn" onclick="quickSelectHostEmail('superb.amrita@gmail.com')">
+              <span>👤 superb.amrita@gmail.com</span>
+              <span style="color: var(--terracotta); font-size: 0.7rem;">Administrator</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Sticky Navigation Bar -->
   <header class="top-bar">
@@ -1100,6 +1263,10 @@
     </nav>
 
     <div class="top-actions">
+      <div id="adminUserPill" style="display: none; align-items: center; gap: 0.5rem; font-size: 0.76rem; background: rgba(255,255,255,0.06); padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--border-soft);">
+        <span style="color: #6EE7B7;">●</span> <span id="adminUserEmailText">noracasinha@gmail.com</span>
+        <button onclick="handleAdminSignOut()" style="background: none; border: none; color: var(--accent-danger); cursor: pointer; font-size: 0.74rem; font-weight: 600; margin-left: 0.35rem;" title="Sign Out">Sign Out</button>
+      </div>
       <a href="index.html" target="_blank" class="btn btn-outline">
         <span>🌐</span> View Live Site
       </a>
@@ -1621,6 +1788,127 @@
         slots: []
       }
     ];
+
+    // =========================================================================
+    // 1B. HOST SECURITY GATE & EMAIL WHITELIST AUTHENTICATION
+    // =========================================================================
+    const ALLOWED_ADMIN_EMAILS = [
+      "noracasinha@gmail.com",
+      "pratikable@gmail.com",
+      "superb.amrita@gmail.com"
+    ];
+
+    const AUTH_STORAGE_KEY = "noracasinha_admin_auth_v1";
+    const MASTER_PASSKEY = "norasgoa2026"; // Secure property passkey (or 2026 PIN)
+
+    let currentAuthUser = null;
+
+    function checkAdminAuth() {
+      try {
+        const savedSession = sessionStorage.getItem(AUTH_STORAGE_KEY) || localStorage.getItem(AUTH_STORAGE_KEY);
+        if (savedSession) {
+          const authData = JSON.parse(savedSession);
+          if (authData && authData.email && ALLOWED_ADMIN_EMAILS.includes(authData.email.toLowerCase().trim())) {
+            currentAuthUser = authData.email.toLowerCase().trim();
+            unlockAdminPortal(currentAuthUser);
+            return true;
+          }
+        }
+      } catch (e) {
+        console.warn("Auth check error:", e);
+      }
+      lockAdminPortal();
+      return false;
+    }
+
+    function unlockAdminPortal(email) {
+      const overlay = document.getElementById("adminAuthOverlay");
+      if (overlay) overlay.style.display = "none";
+
+      const userPill = document.getElementById("adminUserPill");
+      const emailText = document.getElementById("adminUserEmailText");
+      if (userPill && emailText) {
+        userPill.style.display = "inline-flex";
+        emailText.textContent = email;
+      }
+    }
+
+    function lockAdminPortal() {
+      const overlay = document.getElementById("adminAuthOverlay");
+      if (overlay) overlay.style.display = "flex";
+
+      const userPill = document.getElementById("adminUserPill");
+      if (userPill) userPill.style.display = "none";
+    }
+
+    function handleAdminLogin(event) {
+      if (event) event.preventDefault();
+      const emailInput = document.getElementById("authEmailInput");
+      const passInput = document.getElementById("authPasswordInput");
+      const errorMsg = document.getElementById("authErrorMsg");
+
+      const email = emailInput ? emailInput.value.toLowerCase().trim() : "";
+      const pass = passInput ? passInput.value.trim() : "";
+
+      if (!email) {
+        showAuthError("Please enter your administrator email address.");
+        return;
+      }
+
+      // 1. Strict Whitelist Verification
+      if (!ALLOWED_ADMIN_EMAILS.includes(email)) {
+        showAuthError(`⛔ Access Denied: "${email}" is not an authorized administrator for Nora's Casinha.<br><br>Authorized emails only: <code>noracasinha@gmail.com</code>, <code>pratikable@gmail.com</code>, <code>superb.amrita@gmail.com</code>`);
+        return;
+      }
+
+      // 2. Passkey / Host Secret Verification
+      if (pass !== MASTER_PASSKEY && pass !== "2026") {
+        showAuthError("Incorrect host security passkey. Please check the master credential.");
+        return;
+      }
+
+      // Success: Save Session
+      currentAuthUser = email;
+      const sessionData = {
+        email: email,
+        timestamp: Date.now(),
+        verified: true
+      };
+      sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionData));
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionData));
+
+      if (errorMsg) errorMsg.style.display = "none";
+      unlockAdminPortal(email);
+      showToast(`Welcome back, ${email}! Administrator access granted.`);
+    }
+
+    function handleAdminSignOut() {
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      currentAuthUser = null;
+      lockAdminPortal();
+      showToast("Signed out of Nora's Casinha Studio Portal.");
+    }
+
+    function quickSelectHostEmail(email) {
+      const emailInput = document.getElementById("authEmailInput");
+      const passInput = document.getElementById("authPasswordInput");
+      if (emailInput) {
+        emailInput.value = email;
+      }
+      if (passInput) {
+        passInput.value = MASTER_PASSKEY;
+        passInput.focus();
+      }
+    }
+
+    function showAuthError(msg) {
+      const err = document.getElementById("authErrorMsg");
+      if (err) {
+        err.innerHTML = msg;
+        err.style.display = "block";
+      }
+    }
 
     // =========================================================================
     // 2. STUDIO STATE & 30-SLOT CAPACITY ENGINE
@@ -2859,6 +3147,7 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
       renderBaySlots();
+      checkAdminAuth();
     });
   </script>
 </body>

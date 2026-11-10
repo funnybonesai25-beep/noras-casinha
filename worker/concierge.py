@@ -155,7 +155,7 @@ Format your response as valid JSON:
         suggested_nightly_rate: Optional[float]
     ) -> Dict[str, Any]:
         unit_names = {
-            "full_3bhk": "Full 3 BHK Residence (all 5 bays unlocked, 4 balconies, twin kitchens)",
+            "full_3bhk": "Full 3 BHK Residence (all 5 bays unlocked, 3 private balconies, twin kitchens)",
             "wing_2bhk": "2 BHK Main Wing (Forest Green & Terracotta suites + gathering balcony)",
             "wing_1bhk": "1 BHK Attached Wing (Mustard Yellow suite & Hanging Rattan Swing Balcony)"
         }

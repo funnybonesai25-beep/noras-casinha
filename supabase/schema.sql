@@ -294,3 +294,48 @@ ON calendar_days FOR ALL
 TO service_role
 USING (true)
 WITH CHECK (true);
+
+-- 8. HOST ADMINISTRATOR WHITELIST TABLE & RLS
+CREATE TABLE IF NOT EXISTS admin_whitelist (
+  email       TEXT PRIMARY KEY,
+  role        TEXT NOT NULL DEFAULT 'admin',
+  full_name   TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE admin_whitelist ENABLE ROW LEVEL SECURITY;
+
+-- Insert the 3 authorized host administrator emails
+INSERT INTO admin_whitelist (email, role, full_name) VALUES
+  ('noracasinha@gmail.com', 'owner', 'Nora Casinha Primary Host'),
+  ('pratikable@gmail.com', 'admin', 'Pratik Able'),
+  ('superb.amrita@gmail.com', 'admin', 'Amrita')
+ON CONFLICT (email) DO NOTHING;
+
+-- Public can check if an email is whitelisted
+CREATE POLICY "Public check admin whitelist"
+ON admin_whitelist FOR SELECT
+TO anon, authenticated
+USING (true);
+
+-- Whitelisted admins have full CRUD permissions on bookings and inquiries
+CREATE POLICY "Whitelisted admin full access on bookings"
+ON bookings FOR ALL
+TO authenticated
+USING (
+  auth.jwt() ->> 'email' IN (SELECT email FROM admin_whitelist)
+)
+WITH CHECK (
+  auth.jwt() ->> 'email' IN (SELECT email FROM admin_whitelist)
+);
+
+CREATE POLICY "Whitelisted admin full access on inquiries"
+ON inquiries FOR ALL
+TO authenticated
+USING (
+  auth.jwt() ->> 'email' IN (SELECT email FROM admin_whitelist)
+)
+WITH CHECK (
+  auth.jwt() ->> 'email' IN (SELECT email FROM admin_whitelist)
+);
+
