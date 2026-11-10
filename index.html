@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dusk">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nora's Casinha · Candolim, Goa — Luxury 3 BHK Lookbook & Interactive 5-Bay Tour</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <style>
     /* ==========================================================================
        2 LUXURY HOSPITALITY PALETTES (Inspired by Reference Lookbook & Official Logo)
        1. Warm Dusk / Mocha Taupe Mat (Default — Matches Reference PDF #524842 Gallery Mat)
        2. Sunlit Linen (Airy Warm Ivory #F7F3EB + Olive-Forest #3F4E1E + Terracotta #C26D43)
        ========================================================================== */
-    :root, [data-theme="dusk"] {
+    :root,
+    [data-theme="dusk"] {
       --bg-primary: #524842;
       --bg-secondary: #463D38;
       --bg-elevated: #FAF7F2;
@@ -80,7 +84,10 @@
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .serif-display {
+    h1,
+    h2,
+    h3,
+    .serif-display {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -155,7 +162,7 @@
     .tier-btn.active {
       background: var(--accent-primary);
       color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
     }
 
     .nav-controls {
@@ -197,7 +204,7 @@
     .theme-btn.active {
       background: var(--bg-elevated);
       color: var(--text-on-paper);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
     .swatch-dot {
@@ -270,12 +277,10 @@
     .cover-mist-fade {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.0) 68%,
-        rgba(255, 255, 255, 0.65) 88%,
-        #FFFFFF 99%
-      );
+      background: linear-gradient(to bottom,
+          rgba(255, 255, 255, 0.0) 68%,
+          rgba(255, 255, 255, 0.65) 88%,
+          #FFFFFF 99%);
       pointer-events: none;
     }
 
@@ -938,7 +943,7 @@
       border: 2px solid rgba(63, 78, 30, 0.22);
       border-radius: 14px;
       padding: 0.45rem;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
       display: inline-block;
       transition: transform 0.2s ease;
     }
@@ -996,7 +1001,7 @@
       max-width: 440px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     /* ==========================================================================
@@ -1041,7 +1046,7 @@
       max-height: 74vh;
       object-fit: contain;
       border-radius: 6px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       transition: opacity 0.2s ease;
     }
 
@@ -1052,8 +1057,8 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
       font-size: 1.2rem;
       cursor: pointer;
@@ -1069,8 +1074,13 @@
       transform: translateY(-50%) scale(1.08);
     }
 
-    .cinema-arrow.prev { left: 12px; }
-    .cinema-arrow.next { right: 12px; }
+    .cinema-arrow.prev {
+      left: 12px;
+    }
+
+    .cinema-arrow.next {
+      right: 12px;
+    }
 
     .cinema-bottom-bar {
       display: flex;
@@ -1093,7 +1103,7 @@
       height: 48px;
       border-radius: 4px;
       overflow: hidden;
-      border: 2px solid rgba(255,255,255,0.22);
+      border: 2px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
       flex-shrink: 0;
       opacity: 0.6;
@@ -1152,7 +1162,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       box-shadow: var(--shadow-elevated);
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       display: none;
     }
 
@@ -1162,15 +1172,19 @@
     .tier-label-short {
       display: none;
     }
+
     .mobile-nav-cta {
       display: none;
     }
+
     .mobile-spec-chips {
       display: none;
     }
+
     .mobile-swipe-hint {
       display: none;
     }
+
     .mobile-bottom-bar {
       display: none;
     }
@@ -1180,18 +1194,22 @@
         padding: 0.65rem 1rem;
         justify-content: space-between;
       }
+
       .brand-logo-img {
         height: 52px;
       }
+
       .cover-logo {
         height: 110px;
         margin-top: -2.6rem;
       }
+
       .interactive-stage-grid,
       .editorial-cards-grid,
       .voucher-dashed-card {
         grid-template-columns: 1fr;
       }
+
       .voucher-code-col {
         border-left: none;
         border-right: none;
@@ -1199,10 +1217,12 @@
         border-bottom: 1.5px dashed rgba(200, 109, 59, 0.35);
         padding: 1.25rem 0;
       }
+
       .amenities-icon-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.85rem 1rem;
       }
+
       .flanking-title {
         white-space: normal;
         text-align: center;
@@ -1211,7 +1231,8 @@
 
     @media (max-width: 768px) {
       body {
-        padding-bottom: 78px; /* Room for sticky bottom conversion bar */
+        padding-bottom: 78px;
+        /* Room for sticky bottom conversion bar */
       }
 
       /* 1. ULTRA-SLEEK 1-ROW MOBILE NAVIGATION */
@@ -1226,13 +1247,16 @@
         height: 56px !important;
         background: rgba(43, 37, 34, 0.95) !important;
       }
+
       [data-theme="linen"] .top-nav {
         background: rgba(247, 243, 235, 0.96) !important;
       }
+
       .brand-logo-img {
         height: 38px !important;
         width: auto !important;
       }
+
       .tier-selector {
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -1242,9 +1266,11 @@
         border-radius: 999px !important;
         width: auto !important;
       }
+
       [data-theme="linen"] .tier-selector {
         background: rgba(63, 78, 30, 0.1) !important;
       }
+
       .tier-btn {
         font-size: 0.72rem !important;
         font-weight: 700 !important;
@@ -1252,15 +1278,20 @@
         border-radius: 999px !important;
         white-space: nowrap !important;
       }
+
       .tier-label-full {
         display: none !important;
       }
+
       .tier-label-short {
         display: inline !important;
       }
+
       .nav-controls {
-        display: none !important; /* Move secondary tools out of sticky bar */
+        display: none !important;
+        /* Move secondary tools out of sticky bar */
       }
+
       .mobile-nav-cta {
         display: inline-flex !important;
         align-items: center !important;
@@ -1281,39 +1312,48 @@
         margin: 0.65rem 0.65rem 1.85rem !important;
         border-radius: 18px !important;
         overflow: hidden !important;
-        box-shadow: 0 12px 34px rgba(0,0,0,0.3) !important;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3) !important;
       }
+
       .cover-image-container {
         aspect-ratio: 16 / 10 !important;
       }
+
       .cover-typography {
         padding: 0.2rem 1.15rem 1.65rem !important;
       }
+
       .cover-logo {
         height: 78px !important;
         margin: -2.3rem auto 0.4rem !important;
       }
+
       .cover-main-title {
         font-size: 1.65rem !important;
         line-height: 1.15 !important;
         margin-bottom: 0.15rem !important;
         letter-spacing: 0.01em !important;
       }
+
       .cover-script-location {
         font-size: 1.05rem !important;
         margin: 0.15rem 0 0.45rem !important;
       }
+
       .cover-highlight-tag {
-        font-size: 0.92rem !important;
+        font-size: 0.88rem !important;
         line-height: 1.25 !important;
       }
+
       .cover-sub-distance {
-        font-size: 0.8rem !important;
-        margin-top: 0.1rem !important;
+        display: none !important; /* Hide redundant line on mobile */
       }
+
       .cover-quick-bar {
-        display: none !important; /* Hide giant text wall */
+        display: none !important;
+        /* Hide giant text wall */
       }
+
       .mobile-spec-chips {
         display: flex !important;
         align-items: center !important;
@@ -1324,6 +1364,7 @@
         padding-top: 0.75rem !important;
         border-top: 1px solid rgba(58, 53, 50, 0.12) !important;
       }
+
       .spec-chip {
         background: rgba(217, 121, 65, 0.12) !important;
         color: #C86D3B !important;
@@ -1345,12 +1386,15 @@
         margin: 0 -1.25rem !important;
         scrollbar-width: none !important;
       }
+
       .spread-stack::-webkit-scrollbar {
         display: none !important;
       }
+
       .plate-pair {
         display: contents !important;
       }
+
       .plate-full,
       .plate-card {
         flex: 0 0 85vw !important;
@@ -1360,24 +1404,28 @@
         scroll-snap-align: center !important;
         border-radius: 14px !important;
         overflow: hidden !important;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.3) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
         position: relative !important;
       }
+
       .plate-caption-pill {
         position: absolute !important;
-        bottom: 10px !important;
-        left: 10px !important;
+        bottom: 8px !important;
+        left: 8px !important;
         right: auto !important;
-        max-width: 80% !important;
-        font-size: 0.7rem !important;
-        padding: 0.3rem 0.6rem !important;
-        border-radius: 6px !important;
-        line-height: 1.25 !important;
-        white-space: normal !important;
-        background: rgba(0, 0, 0, 0.75) !important;
-        backdrop-filter: blur(8px) !important;
-        border: 1px solid rgba(255,255,255,0.15) !important;
+        max-width: 82% !important;
+        font-size: 0.68rem !important;
+        padding: 0.22rem 0.55rem !important;
+        border-radius: 4px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        background: rgba(0, 0, 0, 0.72) !important;
+        backdrop-filter: blur(6px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
       }
+
       .mobile-swipe-hint {
         display: flex !important;
         align-items: center !important;
@@ -1390,21 +1438,21 @@
       }
 
       .editorial-chapter {
-        margin-bottom: 2rem !important;
+        margin-bottom: 1.75rem !important;
         padding: 0 1rem !important;
       }
+
       .flanking-header {
         gap: 0.75rem !important;
-        margin-bottom: 0.3rem !important;
+        margin-bottom: 0.5rem !important;
       }
+
       .flanking-title {
-        font-size: 1.6rem !important;
+        font-size: 1.55rem !important;
       }
+
       .chapter-subtitle {
-        font-size: 0.78rem !important;
-        margin-bottom: 0.75rem !important;
-        line-height: 1.35 !important;
-        padding: 0 0.5rem !important;
+        display: none !important; /* Hide verbose architectural jargon on mobile */
       }
 
       /* 4. BLUEPRINT & CAD SHOWCASE ON MOBILE */
@@ -1413,27 +1461,34 @@
         padding: 1.25rem 0.85rem !important;
         border-radius: 18px !important;
       }
+
       .blueprint-showcase .cad-svg {
-        display: none !important; /* Hide tiny illegible CAD lines on small touchscreens */
+        display: none !important;
+        /* Hide tiny illegible CAD lines on small touchscreens */
       }
+
       .blueprint-showcase .blueprint-top-row {
         display: none !important;
       }
+
       .blueprint-frame {
         padding: 0.65rem !important;
         border-radius: 12px !important;
         background: transparent !important;
         border: none !important;
       }
+
       .interactive-stage-grid {
         grid-template-columns: 1fr !important;
         gap: 0.85rem !important;
       }
+
       .stage-preview-frame {
         aspect-ratio: 3 / 2 !important;
         border-radius: 12px !important;
         max-height: 240px !important;
       }
+
       .bay-nav-tabs {
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -1444,6 +1499,7 @@
         scrollbar-width: none !important;
         -webkit-overflow-scrolling: touch !important;
       }
+
       .bay-nav-btn {
         flex: 0 0 auto !important;
         padding: 0.42rem 0.85rem !important;
@@ -1453,32 +1509,65 @@
         white-space: nowrap !important;
       }
 
-      /* 5. VOUCHER & HOUSE RULES CARDS */
+      /* 5. COMPACT LUXURY AMENITIES GRID ON MOBILE */
+      .amenities-poster {
+        margin: 0 0.65rem 2.25rem !important;
+        border-radius: 18px !important;
+        overflow: hidden !important;
+      }
+      .amenities-content {
+        padding: 1.5rem 1rem !important;
+      }
+      .amenities-icon-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.25rem 0.5rem !important;
+      }
+      .amenity-icon-item svg {
+        width: 32px !important;
+        height: 32px !important;
+        margin-bottom: 0.35rem !important;
+      }
+      .amenity-icon-label {
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+      }
+      .amenity-icon-sub {
+        display: none !important; /* Hide long subtitle descriptions on mobile */
+      }
+
+      /* 6. VOUCHER & HOUSE RULES CARDS */
       .editorial-cards-grid {
         padding: 0 0.65rem !important;
         margin-bottom: 2.25rem !important;
         gap: 1.25rem !important;
       }
+
       .paper-card {
         padding: 1.25rem 1rem !important;
         border-radius: 14px !important;
       }
+
       .voucher-section {
         padding: 0 0.65rem !important;
         margin-bottom: 2.25rem !important;
       }
+
       .voucher-dashed-card {
         padding: 1.35rem 1rem !important;
         border-radius: 16px !important;
       }
+
       .voucher-title {
         font-size: 1.7rem !important;
       }
+
       .voucher-code-pill {
         font-size: 1.25rem !important;
         padding: 0.5rem 1rem !important;
         letter-spacing: 0.08em !important;
       }
+
       .qr-frame {
         width: 130px !important;
         height: 130px !important;
@@ -1501,17 +1590,20 @@
         align-items: center !important;
         justify-content: space-between !important;
         gap: 0.75rem !important;
-        box-shadow: 0 -8px 24px rgba(0,0,0,0.35) !important;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35) !important;
       }
+
       [data-theme="linen"] .mobile-bottom-bar {
         background: rgba(247, 243, 235, 0.97) !important;
         border-top-color: rgba(63, 78, 30, 0.2) !important;
       }
+
       .mobile-bar-info {
         display: flex !important;
         flex-direction: column !important;
         gap: 0.05rem !important;
       }
+
       .mobile-bar-tag {
         font-size: 0.68rem !important;
         text-transform: uppercase !important;
@@ -1519,11 +1611,13 @@
         color: var(--accent-primary) !important;
         font-weight: 700 !important;
       }
+
       .mobile-bar-code {
         font-size: 0.76rem !important;
         font-weight: 600 !important;
         color: var(--text-primary) !important;
       }
+
       .mobile-bar-btn {
         display: inline-flex !important;
         align-items: center !important;
@@ -1540,12 +1634,14 @@
         box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35) !important;
         transition: transform 0.15s ease !important;
       }
+
       .mobile-bar-btn:active {
         transform: scale(0.96) !important;
       }
     }
   </style>
 </head>
+
 <body>
 
   <!-- ========================================================================
@@ -1572,13 +1668,15 @@
     </div>
 
     <!-- Quick Mobile Action -->
-    <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)" target="_blank" rel="noopener" class="mobile-nav-cta">
+    <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)"
+      target="_blank" rel="noopener" class="mobile-nav-cta">
       💬 10% Off
     </a>
 
     <div class="nav-controls">
       <div class="theme-switcher" aria-label="Lookbook Color Palette">
-        <button class="theme-btn active" id="theme-dusk" onclick="setTheme('dusk')" title="Warm Dusk Gallery Mat (Matches Reference PDF)">
+        <button class="theme-btn active" id="theme-dusk" onclick="setTheme('dusk')"
+          title="Warm Dusk Gallery Mat (Matches Reference PDF)">
           <span class="swatch-dot" style="background: #524842; border: 1px solid #D97941;"></span>
           Warm Dusk
         </button>
@@ -1609,11 +1707,12 @@
     <div class="cover-typography">
       <img id="coverLogoImg" class="cover-logo" src="" alt="Nora's Casinha — A Little Home in Goa" />
       <h1 class="cover-main-title">
-        Spacious 3 BHK Residence<br/>with Twin Living Halls &amp; 3 Balconies
+        Spacious 3 BHK Residence<br />with Twin Living Halls &amp; 3 Balconies
       </h1>
       <div class="cover-script-location">in Candolim Area, North Goa</div>
       <div class="cover-highlight-tag" id="tierPriceDisplay">Palm &amp; Courtyard View · Bespoke Tariff on Request</div>
-      <div class="cover-sub-distance" id="tierFeatures">Minutes drive to Candolim Beach · Flexible 1-BHK, 2-BHK, or Full 3-BHK Floor</div>
+      <div class="cover-sub-distance" id="tierFeatures">Minutes drive to Candolim Beach · Flexible 1-BHK, 2-BHK, or Full
+        3-BHK Floor</div>
 
       <div class="cover-quick-bar">
         <span><strong>3 Color-Themed AC Suites</strong> (Forest Green, Terracotta &amp; Mustard Yellow)</span>
@@ -1627,7 +1726,7 @@
       <div class="mobile-spec-chips">
         <span class="spec-chip">👥 Up to 9 Guests</span>
         <span class="spec-chip">🛏️ 3 King Suites</span>
-        <span class="spec-chip">🌿 4 Balconies</span>
+        <span class="spec-chip">🌿 3 Balconies</span>
         <span class="spec-chip">🍳 2 Kitchens</span>
         <span class="spec-chip" style="background: rgba(37, 211, 102, 0.15); color: #128C7E;">🏷️ 10% Off Direct</span>
       </div>
@@ -1644,16 +1743,19 @@
       <div class="flanking-line"></div>
     </div>
     <p class="chapter-subtitle">
-      Click any bay on the blueprint to preview its angles right here—or scroll down through the full-size room lookbook below.
+      Click any bay on the blueprint to preview its angles right here—or scroll down through the full-size room lookbook
+      below.
     </p>
 
     <div class="blueprint-frame">
       <div class="blueprint-top-row">
-        <div style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary);">
+        <div
+          style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary);">
           5-Bay Linear Spine · Front Facade Balconies (Top) &amp; Rear Service Spine (Bottom)
         </div>
         <div style="font-size: 0.78rem; color: var(--text-secondary);" id="interconnectStatusBadge">
-          Interconnecting Door between 2 BHK &amp; 1 BHK: <strong style="color: var(--accent-primary);">OPEN (Full 3 BHK Flow)</strong>
+          Interconnecting Door between 2 BHK &amp; 1 BHK: <strong style="color: var(--accent-primary);">OPEN (Full 3 BHK
+            Flow)</strong>
         </div>
       </div>
 
@@ -1669,53 +1771,76 @@
         <g id="map-zone-2bhk">
           <!-- BAY 1: Forest Green Master Suite + Front Balcony + Rear En-Suite Bath -->
           <g id="map-bed2" class="map-room" onclick="selectBlueprintRoom(2, '#chapter-green')">
-            <rect x="18" y="14" width="167" height="34" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.5" stroke-dasharray="4 2"/>
-            <text x="101" y="35" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">Private Balcony</text>
+            <rect x="18" y="14" width="167" height="34" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)"
+              stroke-width="1.5" stroke-dasharray="4 2" />
+            <text x="101" y="35" font-size="9.5" font-weight="600" text-anchor="middle"
+              fill="var(--text-secondary)">Private Balcony</text>
 
-            <rect class="main-zone-rect" x="18" y="48" width="167" height="148" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.8"/>
-            <rect x="24" y="84" width="52" height="68" fill="none" stroke="var(--cad-line)" stroke-width="1.3"/>
+            <rect class="main-zone-rect" x="18" y="48" width="167" height="148" fill="var(--cad-room-2bhk)"
+              stroke="var(--cad-line)" stroke-width="1.8" />
+            <rect x="24" y="84" width="52" height="68" fill="none" stroke="var(--cad-line)" stroke-width="1.3" />
             <text x="50" y="122" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">Bed</text>
-            <text x="126" y="112" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600" text-anchor="middle" fill="var(--text-primary)">Forest Green</text>
+            <text x="126" y="112" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600"
+              text-anchor="middle" fill="var(--text-primary)">Forest Green</text>
             <text x="126" y="128" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Master Suite</text>
 
-            <rect x="18" y="196" width="167" height="64" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.5"/>
-            <text x="101" y="232" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">En-Suite Bathroom</text>
+            <rect x="18" y="196" width="167" height="64" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)"
+              stroke-width="1.5" />
+            <text x="101" y="232" font-size="9.5" font-weight="600" text-anchor="middle"
+              fill="var(--text-secondary)">En-Suite Bathroom</text>
           </g>
 
           <!-- BAY 2: Terracotta Suite (Spans Full Depth to Front Window Bay) + Rear Common Bath & Utility -->
           <g id="map-bed1" class="map-room" onclick="selectBlueprintRoom(3, '#chapter-terracotta')">
-            <rect class="main-zone-rect" x="185" y="14" width="170" height="182" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.8"/>
-            <line x1="185" y1="48" x2="355" y2="48" stroke="var(--cad-line)" stroke-width="1" stroke-dasharray="3 3"/>
-            <text x="270" y="35" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Window Seating Bay</text>
+            <rect class="main-zone-rect" x="185" y="14" width="170" height="182" fill="var(--cad-room-2bhk)"
+              stroke="var(--cad-line)" stroke-width="1.8" />
+            <line x1="185" y1="48" x2="355" y2="48" stroke="var(--cad-line)" stroke-width="1" stroke-dasharray="3 3" />
+            <text x="270" y="35" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Window Seating
+              Bay</text>
 
-            <rect x="296" y="84" width="52" height="68" fill="none" stroke="var(--cad-line)" stroke-width="1.3"/>
+            <rect x="296" y="84" width="52" height="68" fill="none" stroke="var(--cad-line)" stroke-width="1.3" />
             <text x="322" y="122" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">Bed</text>
-            <text x="238" y="112" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600" text-anchor="middle" fill="var(--text-primary)">Terracotta</text>
+            <text x="238" y="112" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600"
+              text-anchor="middle" fill="var(--text-primary)">Terracotta</text>
             <text x="238" y="128" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Suite</text>
 
-            <rect x="185" y="196" width="170" height="48" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.5"/>
-            <text x="270" y="224" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">2 BHK Common Bathroom</text>
-            <rect x="285" y="244" width="70" height="28" fill="url(#cadHatch)" stroke="var(--cad-line)" stroke-width="1.4"/>
+            <rect x="185" y="196" width="170" height="48" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)"
+              stroke-width="1.5" />
+            <text x="270" y="224" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">2
+              BHK Common Bathroom</text>
+            <rect x="285" y="244" width="70" height="28" fill="url(#cadHatch)" stroke="var(--cad-line)"
+              stroke-width="1.4" />
           </g>
 
           <!-- BAY 3: 2 BHK Living + Front Balcony + Rear Kitchen & 2 BHK Entry -->
           <g id="map-hall" class="map-room" onclick="selectBlueprintRoom(0, '#chapter-living')">
-            <rect x="355" y="14" width="175" height="44" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.5" stroke-dasharray="4 2"/>
-            <text x="442" y="40" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">2 BHK Balcony (4-Seat)</text>
+            <rect x="355" y="14" width="175" height="44" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)"
+              stroke-width="1.5" stroke-dasharray="4 2" />
+            <text x="442" y="40" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">2
+              BHK Balcony (4-Seat)</text>
 
-            <rect class="main-zone-rect" x="355" y="58" width="175" height="138" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.8"/>
-            <text x="442" y="118" font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" text-anchor="middle" fill="var(--text-primary)">2 BHK Living Area</text>
-            <text x="442" y="135" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Charcoal Sofa · Blue Futon</text>
+            <rect class="main-zone-rect" x="355" y="58" width="175" height="138" fill="var(--cad-room-2bhk)"
+              stroke="var(--cad-line)" stroke-width="1.8" />
+            <text x="442" y="118" font-family="Cormorant Garamond, serif" font-size="16" font-weight="600"
+              text-anchor="middle" fill="var(--text-primary)">2 BHK Living Area</text>
+            <text x="442" y="135" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Charcoal Sofa · Blue
+              Futon</text>
           </g>
 
           <g id="map-kitchen" class="map-room" onclick="selectBlueprintRoom(1, '#chapter-kitchen')">
-            <rect class="main-zone-rect" x="355" y="196" width="112" height="76" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.6"/>
-            <text x="411" y="232" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-primary)">2 BHK Kitchen</text>
-            <text x="411" y="246" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">&amp; 6-Seat Dining</text>
+            <rect class="main-zone-rect" x="355" y="196" width="112" height="76" fill="var(--cad-room-2bhk)"
+              stroke="var(--cad-line)" stroke-width="1.6" />
+            <text x="411" y="232" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-primary)">2
+              BHK Kitchen</text>
+            <text x="411" y="246" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">&amp; 6-Seat
+              Dining</text>
 
-            <rect class="main-zone-rect" x="467" y="196" width="63" height="76" fill="var(--cad-room-2bhk)" stroke="var(--cad-line)" stroke-width="1.6"/>
-            <text x="498" y="232" font-size="9" font-weight="600" text-anchor="middle" fill="var(--text-primary)">2 BHK</text>
-            <text x="498" y="245" font-size="9" font-weight="600" text-anchor="middle" fill="var(--text-primary)">Entry</text>
+            <rect class="main-zone-rect" x="467" y="196" width="63" height="76" fill="var(--cad-room-2bhk)"
+              stroke="var(--cad-line)" stroke-width="1.6" />
+            <text x="498" y="232" font-size="9" font-weight="600" text-anchor="middle" fill="var(--text-primary)">2
+              BHK</text>
+            <text x="498" y="245" font-size="9" font-weight="600" text-anchor="middle"
+              fill="var(--text-primary)">Entry</text>
           </g>
         </g>
 
@@ -1723,45 +1848,63 @@
         <g id="map-zone-1bhk">
           <!-- BAY 4: 1 BHK Living + Swing Balcony -->
           <g id="map-1bhk" class="map-room" onclick="selectBlueprintRoom(4, '#chapter-interconnect')">
-            <rect x="530" y="14" width="168" height="44" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)" stroke-width="1.5" stroke-dasharray="4 2"/>
-            <text x="614" y="40" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">1 BHK Swing Balcony</text>
+            <rect x="530" y="14" width="168" height="44" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)"
+              stroke-width="1.5" stroke-dasharray="4 2" />
+            <text x="614" y="40" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">1
+              BHK Swing Balcony</text>
 
-            <rect class="main-zone-rect" x="530" y="58" width="168" height="138" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)" stroke-width="1.8"/>
-            <text x="614" y="118" font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" text-anchor="middle" fill="var(--text-primary)">1 BHK Living Area</text>
-            <text x="614" y="135" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Orange Futon · 3-Seat Sofa</text>
+            <rect class="main-zone-rect" x="530" y="58" width="168" height="138" fill="var(--cad-room-1bhk)"
+              stroke="var(--cad-line)" stroke-width="1.8" />
+            <text x="614" y="118" font-family="Cormorant Garamond, serif" font-size="16" font-weight="600"
+              text-anchor="middle" fill="var(--text-primary)">1 BHK Living Area</text>
+            <text x="614" y="135" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Orange Futon · 3-Seat
+              Sofa</text>
           </g>
 
           <!-- BAY 4 REAR SPINE: 1 BHK Entry & 1 BHK Kitchen + 6-Seat Dining -->
           <g id="map-kitchen-1bhk" class="map-room" onclick="selectBlueprintRoom(5, '#chapter-kitchen-1bhk')">
-            <rect class="main-zone-rect" x="530" y="196" width="63" height="76" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)" stroke-width="1.6"/>
-            <text x="561" y="232" font-size="9" font-weight="600" text-anchor="middle" fill="var(--text-primary)">1 BHK</text>
-            <text x="561" y="245" font-size="9" font-weight="600" text-anchor="middle" fill="var(--text-primary)">Entry</text>
+            <rect class="main-zone-rect" x="530" y="196" width="63" height="76" fill="var(--cad-room-1bhk)"
+              stroke="var(--cad-line)" stroke-width="1.6" />
+            <text x="561" y="232" font-size="9" font-weight="600" text-anchor="middle" fill="var(--text-primary)">1
+              BHK</text>
+            <text x="561" y="245" font-size="9" font-weight="600" text-anchor="middle"
+              fill="var(--text-primary)">Entry</text>
 
-            <rect class="main-zone-rect" x="593" y="196" width="105" height="76" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)" stroke-width="1.6"/>
-            <text x="645" y="232" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-primary)">1 BHK Kitchen</text>
-            <text x="645" y="246" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">&amp; 6-Seat Dining</text>
+            <rect class="main-zone-rect" x="593" y="196" width="105" height="76" fill="var(--cad-room-1bhk)"
+              stroke="var(--cad-line)" stroke-width="1.6" />
+            <text x="645" y="232" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-primary)">1
+              BHK Kitchen</text>
+            <text x="645" y="246" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">&amp; 6-Seat
+              Dining</text>
           </g>
 
           <!-- BAY 5: Mustard Yellow Suite (Spans Full Depth to Front Window Alcove) + Rear 1 BHK Bath & Utility -->
           <g id="map-1bhk-bed" class="map-room" onclick="selectBlueprintRoom(6, '#chapter-yellow')">
-            <rect class="main-zone-rect" x="698" y="14" width="164" height="182" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)" stroke-width="1.8"/>
-            <line x1="698" y1="48" x2="862" y2="48" stroke="var(--cad-line)" stroke-width="1" stroke-dasharray="3 3"/>
-            <text x="780" y="35" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Window Alcove &amp; Verandah</text>
+            <rect class="main-zone-rect" x="698" y="14" width="164" height="182" fill="var(--cad-room-1bhk)"
+              stroke="var(--cad-line)" stroke-width="1.8" />
+            <line x1="698" y1="48" x2="862" y2="48" stroke="var(--cad-line)" stroke-width="1" stroke-dasharray="3 3" />
+            <text x="780" y="35" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Window Alcove &amp;
+              Verandah</text>
 
-            <rect x="802" y="84" width="52" height="68" fill="none" stroke="var(--cad-line)" stroke-width="1.3"/>
+            <rect x="802" y="84" width="52" height="68" fill="none" stroke="var(--cad-line)" stroke-width="1.3" />
             <text x="828" y="122" font-size="8.5" text-anchor="middle" fill="var(--text-secondary)">Bed</text>
-            <text x="748" y="112" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600" text-anchor="middle" fill="var(--text-primary)">Mustard Yellow</text>
+            <text x="748" y="112" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600"
+              text-anchor="middle" fill="var(--text-primary)">Mustard Yellow</text>
             <text x="748" y="128" font-size="9" text-anchor="middle" fill="var(--text-secondary)">Suite (1 BHK)</text>
 
-            <rect x="698" y="196" width="96" height="48" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)" stroke-width="1.5"/>
-            <text x="746" y="224" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">1 BHK Bathroom</text>
-            <rect x="698" y="244" width="96" height="28" fill="url(#cadHatch)" stroke="var(--cad-line)" stroke-width="1.4"/>
+            <rect x="698" y="196" width="96" height="48" fill="var(--cad-room-1bhk)" stroke="var(--cad-line)"
+              stroke-width="1.5" />
+            <text x="746" y="224" font-size="9.5" font-weight="600" text-anchor="middle" fill="var(--text-secondary)">1
+              BHK Bathroom</text>
+            <rect x="698" y="244" width="96" height="28" fill="url(#cadHatch)" stroke="var(--cad-line)"
+              stroke-width="1.4" />
           </g>
         </g>
 
         <!-- Interconnecting Door between 2 BHK Living & 1 BHK Living -->
         <g onclick="selectBlueprintRoom(4, '#chapter-interconnect')" style="cursor:pointer;">
-          <rect x="506" y="148" width="48" height="26" rx="4" fill="var(--accent-primary)" stroke="#FFFFFF" stroke-width="1.5"/>
+          <rect x="506" y="148" width="48" height="26" rx="4" fill="var(--accent-primary)" stroke="#FFFFFF"
+            stroke-width="1.5" />
           <text x="530" y="165" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">⇄ DOOR</text>
         </g>
 
@@ -1782,21 +1925,26 @@
         </div>
 
         <div style="padding: 0.5rem;">
-          <div id="stageUnitPill" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-primary);">
+          <div id="stageUnitPill"
+            style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-primary);">
             BAY 3 · 2 BHK SOCIAL CORE
           </div>
           <h3 id="currentRoomBadge" class="serif-display" style="font-size: 2rem; margin: 0.25rem 0 0.5rem;">
             2 BHK Living Area
           </h3>
-          <p id="stageAngleTitle" style="font-size: 0.98rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.35rem;"></p>
-          <p id="stageAngleSubtitle" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.15rem;"></p>
+          <p id="stageAngleTitle"
+            style="font-size: 0.98rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.35rem;"></p>
+          <p id="stageAngleSubtitle" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.15rem;">
+          </p>
           <span id="stageFileCode" style="display:none;"></span>
           <div id="stageHotspotsContainer" style="display:none;"></div>
 
           <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-            <button class="action-btn outline" id="btnPrevStep" onclick="stepWalkthrough(-1)">&#8592; Prev Space</button>
+            <button class="action-btn outline" id="btnPrevStep" onclick="stepWalkthrough(-1)">&#8592; Prev
+              Space</button>
             <button class="action-btn outline" id="btnNextStep" onclick="stepWalkthrough(1)">Next Space &#8594;</button>
-            <button class="action-btn" onclick="openCinemaLightbox(currentStepIndex, currentAngleIndex)">Full Screen &#8599;</button>
+            <button class="action-btn" onclick="openCinemaLightbox(currentStepIndex, currentAngleIndex)">Full Screen
+              &#8599;</button>
           </div>
           <div id="stepDotsBar" style="display:none;"></div>
         </div>
@@ -1819,25 +1967,31 @@
         <div class="flanking-line"></div>
       </div>
       <p class="chapter-subtitle">
-        Bay 3 (2 BHK Social Core) · Charcoal "Nora's Casinha" sofa, leather beanbag lounge, full-length standing mirror &amp; royal-blue futon opening onto the palm balcony
+        Bay 3 (2 BHK Social Core) · Charcoal "Nora's Casinha" sofa, leather beanbag lounge, full-length standing mirror
+        &amp; royal-blue futon opening onto the palm balcony
       </p>
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('living_2bhk_daylight_wide')">
           <img data-photo-key="living_2bhk_daylight_wide" src="" alt="2 BHK Grand Living Salon & Balcony Doors" />
-          <span class="plate-caption-pill">2 BHK Living Salon — Charcoal Sofa, Beanbag Lounge, Open Balcony Doors &amp; Royal-Blue Futon</span>
+          <span class="plate-caption-pill">2 BHK Living Salon — Charcoal Sofa, Beanbag Lounge, Open Balcony Doors &amp;
+            Royal-Blue Futon</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
 
         <div class="plate-pair">
           <div class="plate-card" onclick="openPhotoByKey('living_2bhk_sofa_beanbags')">
-            <img data-photo-key="living_2bhk_sofa_beanbags" src="" alt="2 BHK Sofa, Chevron Cushions, Beanbags & Mirror" />
-            <span class="plate-caption-pill">Lounge Detail — Embroidered "Nora's Casinha" Cushions, Leather Beanbags on Striped Rug &amp; Standing Mirror</span>
+            <img data-photo-key="living_2bhk_sofa_beanbags" src=""
+              alt="2 BHK Sofa, Chevron Cushions, Beanbags & Mirror" />
+            <span class="plate-caption-pill">Lounge Detail — Embroidered "Nora's Casinha" Cushions, Leather Beanbags on
+              Striped Rug &amp; Standing Mirror</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
           <div class="plate-card" onclick="openPhotoByKey('living_2bhk_reverse_interconnect')">
-            <img data-photo-key="living_2bhk_reverse_interconnect" src="" alt="Reverse Axis from 2 BHK Living to 1 BHK & Yellow Foyer" />
-            <span class="plate-caption-pill">Opposite 180° Axis — Blue Futon (Left), Open Interconnecting Door to 1 BHK Lounge &amp; Warm Ochre 2 BHK Foyer (Right)</span>
+            <img data-photo-key="living_2bhk_reverse_interconnect" src=""
+              alt="Reverse Axis from 2 BHK Living to 1 BHK & Yellow Foyer" />
+            <span class="plate-caption-pill">Opposite 180° Axis — Blue Futon (Left), Open Interconnecting Door to 1 BHK
+              Lounge &amp; Warm Ochre 2 BHK Foyer (Right)</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
         </div>
@@ -1854,25 +2008,32 @@
         <div class="flanking-line"></div>
       </div>
       <p class="chapter-subtitle">
-        Bay 3 Rear Spine (2 BHK Wing) · Open-plan 6-seater glass-top dining table, full modular kitchen &amp; independent warm-ochre 2 BHK entrance foyer
+        Bay 3 Rear Spine (2 BHK Wing) · Open-plan 6-seater glass-top dining table, full modular kitchen &amp;
+        independent warm-ochre 2 BHK entrance foyer
       </p>
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('dining_kitchen_2bhk_openplan')">
-          <img data-photo-key="dining_kitchen_2bhk_openplan" src="" alt="Open-Plan 2 BHK Dining, Kitchen & Living Panorama" />
-          <span class="plate-caption-pill">Open-Plan 2 BHK Vista — 6-Seater Glass Dining &amp; Modular Kitchen (Left) Flowing Directly into the Living Salon (Right)</span>
+          <img data-photo-key="dining_kitchen_2bhk_openplan" src=""
+            alt="Open-Plan 2 BHK Dining, Kitchen & Living Panorama" />
+          <span class="plate-caption-pill">Open-Plan 2 BHK Vista — 6-Seater Glass Dining &amp; Modular Kitchen (Left)
+            Flowing Directly into the Living Salon (Right)</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
 
         <div class="plate-pair">
           <div class="plate-card" onclick="openPhotoByKey('dining_kitchen_2bhk_wide')">
-            <img data-photo-key="dining_kitchen_2bhk_wide" src="" alt="2 BHK Entrance Foyer, 6-Seater Dining & Kitchen" />
-            <span class="plate-caption-pill">Warm Ochre 2 BHK Main Entrance Foyer with Shoe Cabinet (Left) &amp; 6-Seater Dining + Kitchen (Right)</span>
+            <img data-photo-key="dining_kitchen_2bhk_wide" src=""
+              alt="2 BHK Entrance Foyer, 6-Seater Dining & Kitchen" />
+            <span class="plate-caption-pill">Warm Ochre 2 BHK Main Entrance Foyer with Shoe Cabinet (Left) &amp;
+              6-Seater Dining + Kitchen (Right)</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
           <div class="plate-card" onclick="openPhotoByKey('dining_kitchen_2bhk_closeup')">
-            <img data-photo-key="dining_kitchen_2bhk_closeup" src="" alt="2 BHK 6-Seater Glass Dining Table & Modular Kitchen" />
-            <span class="plate-caption-pill">2 BHK 6-Seater Glass Dining Table, Stainless Refrigerator, Microwave, Kettle &amp; Inner Vestibule Door</span>
+            <img data-photo-key="dining_kitchen_2bhk_closeup" src=""
+              alt="2 BHK 6-Seater Glass Dining Table & Modular Kitchen" />
+            <span class="plate-caption-pill">2 BHK 6-Seater Glass Dining Table, Stainless Refrigerator, Microwave,
+              Kettle &amp; Inner Vestibule Door</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
         </div>
@@ -1889,19 +2050,24 @@
         <div class="flanking-line"></div>
       </div>
       <p class="chapter-subtitle">
-        Bay 1 (2 BHK Outer Master) · Hand-painted circular plates, sliding teak wardrobe, attached en-suite bathroom &amp; private walk-out balcony
+        Bay 1 (2 BHK Outer Master) · Hand-painted circular plates, sliding teak wardrobe, attached en-suite bathroom
+        &amp; private walk-out balcony
       </p>
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('green_suite_ensuite_axis')">
-          <img data-photo-key="green_suite_ensuite_axis" src="" alt="Forest Green Master Suite & Attached En-Suite Bathroom Door" />
-          <span class="plate-caption-pill">Forest Green Master Suite — King Bed, 3 Hand-Painted Circular Plates, Teak Wardrobe &amp; Open En-Suite Bathroom Door (Left)</span>
+          <img data-photo-key="green_suite_ensuite_axis" src=""
+            alt="Forest Green Master Suite & Attached En-Suite Bathroom Door" />
+          <span class="plate-caption-pill">Forest Green Master Suite — King Bed, 3 Hand-Painted Circular Plates, Teak
+            Wardrobe &amp; Open En-Suite Bathroom Door (Left)</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
 
         <div class="plate-full" onclick="openPhotoByKey('green_suite_balcony_tv_axis')">
-          <img data-photo-key="green_suite_balcony_tv_axis" src="" alt="Forest Green Suite Opposite View to Balcony Door & Smart TV" />
-          <span class="plate-caption-pill">Opposite 180° Perspective — Hand-Carved Side Table, Sunlit Olive Window, Private Walk-Out Balcony Door &amp; Wall-Mounted Smart TV</span>
+          <img data-photo-key="green_suite_balcony_tv_axis" src=""
+            alt="Forest Green Suite Opposite View to Balcony Door & Smart TV" />
+          <span class="plate-caption-pill">Opposite 180° Perspective — Hand-Carved Side Table, Sunlit Olive Window,
+            Private Walk-Out Balcony Door &amp; Wall-Mounted Smart TV</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
@@ -1917,19 +2083,23 @@
         <div class="flanking-line"></div>
       </div>
       <p class="chapter-subtitle">
-        Bay 2 (2 BHK Inner Suite) · Mediterranean arch triptych, full-depth front window seating bay with maroon curtains &amp; vestibule bathroom access
+        Bay 2 (2 BHK Inner Suite) · Mediterranean arch triptych, full-depth front window seating bay with maroon
+        curtains &amp; vestibule bathroom access
       </p>
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('terra_suite_window_bay')">
           <img data-photo-key="terra_suite_window_bay" src="" alt="Terracotta Suite & Front Window Seating Bay" />
-          <span class="plate-caption-pill">Terracotta Suite — Full-Depth Front Window Seating Bay with Maroon Curtains, Blue Goan Grilles, Wardrobe &amp; King Bed</span>
+          <span class="plate-caption-pill">Terracotta Suite — Full-Depth Front Window Seating Bay with Maroon Curtains,
+            Blue Goan Grilles, Wardrobe &amp; King Bed</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
 
         <div class="plate-full" onclick="openPhotoByKey('terra_suite_vestibule_bath')">
-          <img data-photo-key="terra_suite_vestibule_bath" src="" alt="Terracotta Suite Looking Across Vestibule to Common Bath" />
-          <span class="plate-caption-pill">Opposite 180° Perspective — Looking from the Window Bay Past the King Bed into the 3-Door Vestibule &amp; 2 BHK Common Bathroom</span>
+          <img data-photo-key="terra_suite_vestibule_bath" src=""
+            alt="Terracotta Suite Looking Across Vestibule to Common Bath" />
+          <span class="plate-caption-pill">Opposite 180° Perspective — Looking from the Window Bay Past the King Bed
+            into the 3-Door Vestibule &amp; 2 BHK Common Bathroom</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
@@ -1945,25 +2115,31 @@
         <div class="flanking-line"></div>
       </div>
       <p class="chapter-subtitle">
-        Bays 3 &amp; 4 · Hanging rattan swing chair overlooking tropical palms, 1 BHK futon lounge &amp; interior interconnecting door
+        Bays 3 &amp; 4 · Hanging rattan swing chair overlooking tropical palms, 1 BHK futon lounge &amp; interior
+        interconnecting door
       </p>
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('balcony_swing_lifestyle')">
-          <img data-photo-key="balcony_swing_lifestyle" src="" alt="1 BHK Balcony with Hanging Rattan Swing Chair & Palm View" />
-          <span class="plate-caption-pill">1 BHK Front Balcony — Hanging Rattan Swing Chair with "Nora's Casinha" Cushion, Patio Armchairs &amp; Tropical Palm View</span>
+          <img data-photo-key="balcony_swing_lifestyle" src=""
+            alt="1 BHK Balcony with Hanging Rattan Swing Chair & Palm View" />
+          <span class="plate-caption-pill">1 BHK Front Balcony — Hanging Rattan Swing Chair with "Nora's Casinha"
+            Cushion, Patio Armchairs &amp; Tropical Palm View</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
 
         <div class="plate-pair">
           <div class="plate-card" onclick="openPhotoByKey('lounge_1bhk_futon')">
             <img data-photo-key="lounge_1bhk_futon" src="" alt="1 BHK Futon Lounge Opening to Swing Balcony" />
-            <span class="plate-caption-pill">1 BHK Living Lounge — Reddish-Orange Futon, Chandelier &amp; French Doors Opening to the Swing Balcony</span>
+            <span class="plate-caption-pill">1 BHK Living Lounge — Reddish-Orange Futon, Chandelier &amp; French Doors
+              Opening to the Swing Balcony</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
           <div class="plate-card" onclick="openPhotoByKey('interconnect_vista')">
-            <img data-photo-key="interconnect_vista" src="" alt="The Interconnecting Doorway Vista from 1 BHK into 2 BHK" />
-            <span class="plate-caption-pill">The Interconnecting Door — Looking from the 1 BHK Mirror &amp; Orange Futon Straight into the 2 BHK Salon</span>
+            <img data-photo-key="interconnect_vista" src=""
+              alt="The Interconnecting Doorway Vista from 1 BHK into 2 BHK" />
+            <span class="plate-caption-pill">The Interconnecting Door — Looking from the 1 BHK Mirror &amp; Orange Futon
+              Straight into the 2 BHK Salon</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
         </div>
@@ -1979,13 +2155,16 @@
         <div class="flanking-line"></div>
       </div>
       <p class="chapter-subtitle">
-        Bay 4 Rear Spine (1 BHK Wing) · 3-cushion living sofa, 6-seater glass-top dining table, full modular kitchen &amp; independent 1 BHK entrance foyer
+        Bay 4 Rear Spine (1 BHK Wing) · 3-cushion living sofa, 6-seater glass-top dining table, full modular kitchen
+        &amp; independent 1 BHK entrance foyer
       </p>
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('dining_kitchen_1bhk_wide')">
-          <img data-photo-key="dining_kitchen_1bhk_wide" src="" alt="1 BHK 6-Seater Dining, Modular Kitchen & Entrance Foyer" />
-          <span class="plate-caption-pill">1 BHK Dining &amp; Kitchen — 3-Cushion Sofa (Left), 6-Seater Glass Dining Table, Full Modular Kitchen &amp; 1 BHK Entrance Foyer (Right)</span>
+          <img data-photo-key="dining_kitchen_1bhk_wide" src=""
+            alt="1 BHK 6-Seater Dining, Modular Kitchen & Entrance Foyer" />
+          <span class="plate-caption-pill">1 BHK Dining &amp; Kitchen — 3-Cushion Sofa (Left), 6-Seater Glass Dining
+            Table, Full Modular Kitchen &amp; 1 BHK Entrance Foyer (Right)</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
@@ -1999,19 +2178,24 @@
         <div class="flanking-line"></div>
       </div>
       <p class="chapter-subtitle">
-        Bay 5 (1 BHK Private Suite) · Coastal blue triptych, sunlit 2-chair window seating alcove, covered verandah door &amp; direct kitchen-bath access
+        Bay 5 (1 BHK Private Suite) · Coastal blue triptych, sunlit 2-chair window seating alcove, covered verandah door
+        &amp; direct kitchen-bath access
       </p>
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('yellow_suite_window_alcove')">
-          <img data-photo-key="yellow_suite_window_alcove" src="" alt="Mustard Yellow Suite Panorama & Window Seating Alcove" />
-          <span class="plate-caption-pill">Mustard Yellow Suite — Sunlit 2-Chair Front Window Seating Alcove, Covered Verandah Door, Wardrobe &amp; King Bed</span>
+          <img data-photo-key="yellow_suite_window_alcove" src=""
+            alt="Mustard Yellow Suite Panorama & Window Seating Alcove" />
+          <span class="plate-caption-pill">Mustard Yellow Suite — Sunlit 2-Chair Front Window Seating Alcove, Covered
+            Verandah Door, Wardrobe &amp; King Bed</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
 
         <div class="plate-full" onclick="openPhotoByKey('yellow_suite_kitchen_door')">
-          <img data-photo-key="yellow_suite_kitchen_door" src="" alt="Mustard Yellow Suite Opposite View to 1 BHK Kitchen" />
-          <span class="plate-caption-pill">Opposite 180° Perspective — Hand-Carved Goan Side Table &amp; King Bed Looking Straight Out into the 1 BHK Kitchen &amp; Dining</span>
+          <img data-photo-key="yellow_suite_kitchen_door" src=""
+            alt="Mustard Yellow Suite Opposite View to 1 BHK Kitchen" />
+          <span class="plate-caption-pill">Opposite 180° Perspective — Hand-Carved Goan Side Table &amp; King Bed
+            Looking Straight Out into the 1 BHK Kitchen &amp; Dining</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
@@ -2035,10 +2219,10 @@
         <div class="amenities-icon-grid">
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <path d="M8 36v16M56 36v16M8 44h48M12 36h40a4 4 0 0 1 4 4v4H8v-4a4 4 0 0 1 4-4z"/>
-              <path d="M14 36V22a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v14"/>
-              <rect x="18" y="26" width="12" height="6" rx="2"/>
-              <rect x="34" y="26" width="12" height="6" rx="2"/>
+              <path d="M8 36v16M56 36v16M8 44h48M12 36h40a4 4 0 0 1 4 4v4H8v-4a4 4 0 0 1 4-4z" />
+              <path d="M14 36V22a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v14" />
+              <rect x="18" y="26" width="12" height="6" rx="2" />
+              <rect x="34" y="26" width="12" height="6" rx="2" />
             </svg>
             <div class="amenity-icon-label">3 AC Bedrooms</div>
             <div class="amenity-icon-sub">Green, Terracotta &amp; Mustard Suites</div>
@@ -2047,16 +2231,16 @@
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
               <!-- Hanging Rattan Swing Chair + Balcony Railing + Sun/Palm Line Art -->
-              <line x1="24" y1="6" x2="24" y2="16"/>
-              <ellipse cx="24" cy="28" rx="11" ry="13"/>
-              <path d="M15 31c4 3 14 3 18 0"/>
-              <line x1="8" y1="44" x2="56" y2="44"/>
-              <line x1="8" y1="56" x2="56" y2="56"/>
-              <line x1="14" y1="44" x2="14" y2="56"/>
-              <line x1="26" y1="44" x2="26" y2="56"/>
-              <line x1="38" y1="44" x2="38" y2="56"/>
-              <line x1="50" y1="44" x2="50" y2="56"/>
-              <circle cx="48" cy="18" r="5"/>
+              <line x1="24" y1="6" x2="24" y2="16" />
+              <ellipse cx="24" cy="28" rx="11" ry="13" />
+              <path d="M15 31c4 3 14 3 18 0" />
+              <line x1="8" y1="44" x2="56" y2="44" />
+              <line x1="8" y1="56" x2="56" y2="56" />
+              <line x1="14" y1="44" x2="14" y2="56" />
+              <line x1="26" y1="44" x2="26" y2="56" />
+              <line x1="38" y1="44" x2="38" y2="56" />
+              <line x1="50" y1="44" x2="50" y2="56" />
+              <circle cx="48" cy="18" r="5" />
             </svg>
             <div class="amenity-icon-label">3 Spacious Balconies</div>
             <div class="amenity-icon-sub">For Gathering, Time Spent &amp; Relaxation</div>
@@ -2064,10 +2248,12 @@
 
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <rect x="12" y="12" width="40" height="40" rx="4"/>
-              <line x1="12" y1="28" x2="52" y2="28"/>
-              <line x1="32" y1="28" x2="32" y2="52"/>
-              <circle cx="22" cy="20" r="2.5"/><circle cx="32" cy="20" r="2.5"/><circle cx="42" cy="20" r="2.5"/>
+              <rect x="12" y="12" width="40" height="40" rx="4" />
+              <line x1="12" y1="28" x2="52" y2="28" />
+              <line x1="32" y1="28" x2="32" y2="52" />
+              <circle cx="22" cy="20" r="2.5" />
+              <circle cx="32" cy="20" r="2.5" />
+              <circle cx="42" cy="20" r="2.5" />
             </svg>
             <div class="amenity-icon-label">2 Full Kitchens</div>
             <div class="amenity-icon-sub">Fridge, Microwave, RO &amp; Cookware</div>
@@ -2075,8 +2261,8 @@
 
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <path d="M10 32h44v8a14 14 0 0 1-14 14H24A14 14 0 0 1 10 40v-8z"/>
-              <path d="M16 32V16a6 6 0 0 1 12 0v2M22 54l-4 6M42 54l4 6"/>
+              <path d="M10 32h44v8a14 14 0 0 1-14 14H24A14 14 0 0 1 10 40v-8z" />
+              <path d="M16 32V16a6 6 0 0 1 12 0v2M22 54l-4 6M42 54l4 6" />
             </svg>
             <div class="amenity-icon-label">3 Bathrooms</div>
             <div class="amenity-icon-sub">Geyser Hot Water &amp; Fresh Towels</div>
@@ -2084,9 +2270,9 @@
 
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <rect x="8" y="14" width="48" height="32" rx="3"/>
-              <line x1="22" y1="52" x2="42" y2="52"/>
-              <line x1="32" y1="46" x2="32" y2="52"/>
+              <rect x="8" y="14" width="48" height="32" rx="3" />
+              <line x1="22" y1="52" x2="42" y2="52" />
+              <line x1="32" y1="46" x2="32" y2="52" />
             </svg>
             <div class="amenity-icon-label">Televisions</div>
             <div class="amenity-icon-sub">Wall-Mounted Smart TVs</div>
@@ -2094,9 +2280,11 @@
 
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <path d="M10 38l5-12h26l5 12v12H10V38z"/>
-              <circle cx="18" cy="44" r="3"/><circle cx="38" cy="44" r="3"/>
-              <circle cx="50" cy="18" r="8"/><path d="M50 26v24"/>
+              <path d="M10 38l5-12h26l5 12v12H10V38z" />
+              <circle cx="18" cy="44" r="3" />
+              <circle cx="38" cy="44" r="3" />
+              <circle cx="50" cy="18" r="8" />
+              <path d="M50 26v24" />
             </svg>
             <div class="amenity-icon-label">Parking</div>
             <div class="amenity-icon-sub">On-Premise Gated Complex</div>
@@ -2104,9 +2292,10 @@
 
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <rect x="12" y="18" width="40" height="34" rx="4"/>
-              <path d="M34 26l-8 10h10l-6 10"/>
-              <line x1="20" y1="14" x2="28" y2="14"/><line x1="36" y1="14" x2="44" y2="14"/>
+              <rect x="12" y="18" width="40" height="34" rx="4" />
+              <path d="M34 26l-8 10h10l-6 10" />
+              <line x1="20" y1="14" x2="28" y2="14" />
+              <line x1="36" y1="14" x2="44" y2="14" />
             </svg>
             <div class="amenity-icon-label">Power Backup</div>
             <div class="amenity-icon-sub">Inverter Backup for Lights &amp; Wi-Fi</div>
@@ -2114,10 +2303,10 @@
 
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <path d="M12 26a28 28 0 0 1 40 0"/>
-              <path d="M19 34a18 18 0 0 1 26 0"/>
-              <path d="M26 42a8 8 0 0 1 12 0"/>
-              <circle cx="32" cy="49" r="2.5" fill="#FFFFFF"/>
+              <path d="M12 26a28 28 0 0 1 40 0" />
+              <path d="M19 34a18 18 0 0 1 26 0" />
+              <path d="M26 42a8 8 0 0 1 12 0" />
+              <circle cx="32" cy="49" r="2.5" fill="#FFFFFF" />
             </svg>
             <div class="amenity-icon-label">Free High-Speed Wi-Fi</div>
             <div class="amenity-icon-sub">Workcation &amp; Streaming Ready</div>
@@ -2125,9 +2314,9 @@
 
           <div class="amenity-icon-item">
             <svg viewBox="0 0 64 64">
-              <path d="M18 32h22l-3 20H21l-3-20z"/>
-              <path d="M48 12v40M42 52h12"/>
-              <path d="M20 26a8 8 0 0 1 16 0"/>
+              <path d="M18 32h22l-3 20H21l-3-20z" />
+              <path d="M48 12v40M42 52h12" />
+              <path d="M20 26a8 8 0 0 1 16 0" />
             </svg>
             <div class="amenity-icon-label">Housekeeping</div>
             <div class="amenity-icon-sub">Fresh Linen &amp; Caretaker Support</div>
@@ -2135,12 +2324,16 @@
         </div>
 
         <!-- Featured Line-Art Callout Banner Inside Amenities Poster -->
-        <div style="max-width: 820px; margin: 2.1rem auto 0; padding: 1.05rem 1.5rem; border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 14px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(6px); text-align: center;">
-          <div class="serif-display" style="font-size: 1.45rem; font-weight: 600; color: #FFFFFF; letter-spacing: 0.02em; margin-bottom: 0.2rem;">
+        <div
+          style="max-width: 820px; margin: 2.1rem auto 0; padding: 1.05rem 1.5rem; border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 14px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(6px); text-align: center;">
+          <div class="serif-display"
+            style="font-size: 1.45rem; font-weight: 600; color: #FFFFFF; letter-spacing: 0.02em; margin-bottom: 0.2rem;">
             Spacious Balconies for Gathering, Time Spent &amp; Unhurried Relaxation
           </div>
           <div style="font-size: 0.84rem; color: rgba(255, 255, 255, 0.86); line-height: 1.5;">
-            Three open-air balconies across the front facade—featuring the hanging rattan swing chair, 4-seater outdoor gathering patio, and palm-view seating—crafted for morning coffee, group conversations, and evening unwinding.
+            Three open-air balconies across the front facade—featuring the hanging rattan swing chair, 4-seater outdoor
+            gathering patio, and palm-view seating—crafted for morning coffee, group conversations, and evening
+            unwinding.
           </div>
         </div>
       </div>
@@ -2199,29 +2392,35 @@
 
         <div class="rule-item">
           <div class="rule-heading">Check-In &amp; Check-Out Timings</div>
-          <div class="rule-text">Check-in: <strong>2:00 PM</strong> · Check-out: <strong>11:00 AM</strong> (Early check-in or late check-out subject to availability).</div>
+          <div class="rule-text">Check-in: <strong>2:00 PM</strong> · Check-out: <strong>11:00 AM</strong> (Early
+            check-in or late check-out subject to availability).</div>
         </div>
 
         <div class="rule-item">
           <div class="rule-heading">Flexible Wing Occupancy &amp; Privacy</div>
           <div class="rule-text">
-            Nora's Casinha can be reserved as a <strong>Full 3 BHK Floor (up to 9 guests)</strong> with the interior connecting door unlocked, or individually as the <strong>2 BHK Main Wing (up to 6 guests)</strong> or <strong>1 BHK Wing (up to 3 guests)</strong> with private entrances and the connecting door securely locked.
+            Nora's Casinha can be reserved as a <strong>Full 3 BHK Floor (up to 9 guests)</strong> with the interior
+            connecting door unlocked, or individually as the <strong>2 BHK Main Wing (up to 6 guests)</strong> or
+            <strong>1 BHK Wing (up to 3 guests)</strong> with private entrances and the connecting door securely locked.
           </div>
         </div>
 
         <div class="rule-item">
           <div class="rule-heading">Bespoke Seasonal Tariff</div>
-          <div class="rule-text">Rates vary dynamically by season, dates, guest count, and suite configuration. Contact us directly via WhatsApp or Email for your tailored quote.</div>
+          <div class="rule-text">Rates vary dynamically by season, dates, guest count, and suite configuration. Contact
+            us directly via WhatsApp or Email for your tailored quote.</div>
         </div>
 
         <div class="rule-item">
           <div class="rule-heading">Quiet Hours &amp; Smoking</div>
-          <div class="rule-text">Please respect neighbourhood quiet hours after <strong>10:00 PM</strong>. Smoking indoors is strictly prohibited—please use the open balconies.</div>
+          <div class="rule-text">Please respect neighbourhood quiet hours after <strong>10:00 PM</strong>. Smoking
+            indoors is strictly prohibited—please use the open balconies.</div>
         </div>
 
         <div class="rule-item" style="margin-bottom: 0;">
           <div class="rule-heading">Linen, Housekeeping &amp; Power Backup</div>
-          <div class="rule-text">Fresh professionally laundered bed and bath linen is provided. Inverter backup supports lights, fans, and high-speed Wi-Fi during brief grid outages.</div>
+          <div class="rule-text">Fresh professionally laundered bed and bath linen is provided. Inverter backup supports
+            lights, fans, and high-speed Wi-Fi during brief grid outages.</div>
         </div>
       </div>
     </div>
@@ -2244,20 +2443,20 @@
 
           <h2 class="voucher-headline">Make Nora's Casinha Your Next Goan Chapter</h2>
           <p class="voucher-desc">
-            Skip hotel markups. Quote this promo code for an exclusive direct booking discount across any suite configuration (1-BHK, 2-BHK, or Full 3-BHK Floor).
+            Skip hotel markups. Quote this promo code for an exclusive direct booking discount across any suite
+            configuration (1-BHK, 2-BHK, or Full 3-BHK Floor).
           </p>
 
           <div class="voucher-contact-row">
             <a class="voucher-contact-link"
-               href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)"
-               target="_blank"
-               rel="noopener noreferrer">
+              href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)"
+              target="_blank" rel="noopener noreferrer">
               <span>💬 WhatsApp:</span>
               <span class="voucher-wa-num">+919475233731</span>
             </a>
 
             <a class="voucher-contact-link"
-               href="mailto:noracasinha@gmail.com?subject=Direct%20Booking%20Inquiry%20-%20NORACASINHA10">
+              href="mailto:noracasinha@gmail.com?subject=Direct%20Booking%20Inquiry%20-%20NORACASINHA10">
               <span>✉️ Email:</span>
               <span class="voucher-email-addr">noracasinha@gmail.com</span>
             </a>
@@ -2277,10 +2476,9 @@
         <!-- Right Column: Verified Scannable WhatsApp QR Code -->
         <div class="voucher-qr-col">
           <a class="qr-frame"
-             href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)"
-             target="_blank"
-             rel="noopener noreferrer"
-             title="Scan with your phone camera or click to open WhatsApp directly">
+            href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)"
+            target="_blank" rel="noopener noreferrer"
+            title="Scan with your phone camera or click to open WhatsApp directly">
             <img id="voucherQrImg" src="" alt="Scan to WhatsApp +919475233731" />
           </a>
           <div class="qr-caption">Scan to WhatsApp</div>
@@ -2298,9 +2496,11 @@
     <div class="closing-backdrop" id="closingBackdrop">
       <div class="amenities-overlay" style="background: rgba(28, 25, 22, 0.42);"></div>
       <div class="closing-center-square">
-        <img id="closingLogoImg" src="" alt="Nora's Casinha" style="height: 118px; width: auto; margin: 0 auto 1.15rem; display: block;" />
-        <h2 class="serif-display" style="font-size: 2.55rem; line-height: 1.12; color: #3A3532; margin-bottom: 1.15rem;">
-          We look<br/>forward to<br/>hosting<br/>you!
+        <img id="closingLogoImg" src="" alt="Nora's Casinha"
+          style="height: 118px; width: auto; margin: 0 auto 1.15rem; display: block;" />
+        <h2 class="serif-display"
+          style="font-size: 2.55rem; line-height: 1.12; color: #3A3532; margin-bottom: 1.15rem;">
+          We look<br />forward to<br />hosting<br />you!
         </h2>
         <button class="action-btn" style="padding: 0.65rem 1.5rem; font-size: 0.86rem;" onclick="openBookingModal()">
           Request Dates &amp; Tariff on WhatsApp
@@ -2314,27 +2514,36 @@
        ======================================================================== -->
   <section style="max-width: 1180px; margin: 0 auto 3.5rem; padding: 0 1.25rem; display: none;" id="hostCommandCenter">
     <div class="paper-card" id="syncStatusCards">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
         <div>
-          <h3 class="serif-display" style="font-size: 1.85rem; color: #DF6D27;">Host Automation &amp; Parent–Child Sync Stack</h3>
+          <h3 class="serif-display" style="font-size: 1.85rem; color: #DF6D27;">Host Automation &amp; Parent–Child Sync
+            Stack</h3>
           <p style="font-size: 0.86rem; color: var(--text-on-paper-muted);">
-            Powered by your existing subscriptions: <strong>Hostinger + GitHub + Railway + Supabase + Gemini Pro + Antigravity</strong>.
+            Powered by your existing subscriptions: <strong>Hostinger + GitHub + Railway + Supabase + Gemini Pro +
+              Antigravity</strong>.
           </p>
         </div>
         <button class="action-btn" onclick="toggleHostSection()">Close</button>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
         <div style="background: rgba(0,0,0,0.04); padding: 1rem; border-radius: 12px;">
-          <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">1. Parent–Child Conflict Matrix</div>
-          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Full 3 BHK buyout blocks both 2 BHK &amp; 1 BHK child calendars. Any child wing booking automatically blocks the 3 BHK parent calendar while keeping the other wing open.</p>
+          <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">1. Parent–Child Conflict Matrix
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Full 3 BHK buyout blocks both 2 BHK &amp; 1
+            BHK child calendars. Any child wing booking automatically blocks the 3 BHK parent calendar while keeping the
+            other wing open.</p>
         </div>
         <div style="background: rgba(0,0,0,0.04); padding: 1rem; border-radius: 12px;">
-          <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">2. Railway + Supabase iCal Sync</div>
-          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Polls Airbnb &amp; Agoda iCal feeds every 180 seconds into Supabase PostgreSQL and publishes unified conflict-free iCal endpoints.</p>
+          <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">2. Railway + Supabase iCal Sync
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Polls Airbnb &amp; Agoda iCal feeds every 180
+            seconds into Supabase PostgreSQL and publishes unified conflict-free iCal endpoints.</p>
         </div>
         <div style="background: rgba(0,0,0,0.04); padding: 1rem; border-radius: 12px;">
           <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">3. Handholding-to-Autonomy AI</div>
-          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Gemini Pro drafts spatial guest replies for 1-tap WhatsApp approval before transitioning to full autonomy.</p>
+          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Gemini Pro drafts spatial guest replies for
+            1-tap WhatsApp approval before transitioning to full autonomy.</p>
         </div>
       </div>
     </div>
@@ -2348,7 +2557,9 @@
       <div style="display: flex; align-items: center; gap: 0.85rem;">
         <img id="cinemaLogoImg" src="" alt="Nora's Casinha" style="height: 56px; width: auto;" />
         <div>
-          <div id="cinemaRoomLabel" style="font-size: 0.74rem; font-weight: 700; color: #D97941; text-transform: uppercase; letter-spacing: 0.05em;">Nora's Casinha</div>
+          <div id="cinemaRoomLabel"
+            style="font-size: 0.74rem; font-weight: 700; color: #D97941; text-transform: uppercase; letter-spacing: 0.05em;">
+            Nora's Casinha</div>
           <div id="cinemaPhotoTitle" class="serif-display" style="font-size: 1.4rem;">Room View</div>
         </div>
       </div>
@@ -2374,51 +2585,72 @@
     <div class="modal-panel" style="max-width: 560px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
         <div>
-          <span class="voucher-olive-pill" style="font-size: 0.66rem; padding: 0.24rem 0.65rem;">PROMO CODE: NORACASINHA10 (FLAT 10% OFF)</span>
-          <h2 class="serif-display" style="font-size: 1.85rem; margin-top: 0.35rem;">Direct Availability &amp; Tariff Inquiry</h2>
+          <span class="voucher-olive-pill" style="font-size: 0.66rem; padding: 0.24rem 0.65rem;">PROMO CODE:
+            NORACASINHA10 (FLAT 10% OFF)</span>
+          <h2 class="serif-display" style="font-size: 1.85rem; margin-top: 0.35rem;">Direct Availability &amp; Tariff
+            Inquiry</h2>
         </div>
-        <button class="action-btn outline" style="color: #2B2623; border-color: rgba(0,0,0,0.2);" onclick="closeBookingModal()">&#10005;</button>
+        <button class="action-btn outline" style="color: #2B2623; border-color: rgba(0,0,0,0.2);"
+          onclick="closeBookingModal()">&#10005;</button>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 1rem; background: #F4EFE6; padding: 0.85rem 1rem; border-radius: 12px; margin-bottom: 1rem;">
-        <img id="modalQrImg" src="" alt="WhatsApp QR" style="width: 78px; height: 78px; border-radius: 8px; background: #FFF; padding: 4px;" />
+      <div
+        style="display: flex; align-items: center; gap: 1rem; background: #F4EFE6; padding: 0.85rem 1rem; border-radius: 12px; margin-bottom: 1rem;">
+        <img id="modalQrImg" src="" alt="WhatsApp QR"
+          style="width: 78px; height: 78px; border-radius: 8px; background: #FFF; padding: 4px;" />
         <div style="font-size: 0.82rem; color: #2B2623;">
           <div style="font-weight: 700; color: #3F4E1E; margin-bottom: 0.2rem;">Scan QR or Message Us Directly</div>
-          <div>💬 WhatsApp: <a href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)" target="_blank" style="color: #C86D3B; font-weight: 700; text-decoration: none;">+919475233731</a></div>
-          <div>✉️ Email: <a href="mailto:noracasinha@gmail.com" style="color: #3F4E1E; font-weight: 700; text-decoration: none;">noracasinha@gmail.com</a></div>
+          <div>💬 WhatsApp: <a
+              href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)"
+              target="_blank" style="color: #C86D3B; font-weight: 700; text-decoration: none;">+919475233731</a></div>
+          <div>✉️ Email: <a href="mailto:noracasinha@gmail.com"
+              style="color: #3F4E1E; font-weight: 700; text-decoration: none;">noracasinha@gmail.com</a></div>
         </div>
       </div>
 
-      <form id="bookingForm" onsubmit="submitDirectBooking(event)" style="display: flex; flex-direction: column; gap: 0.8rem;">
+      <form id="bookingForm" onsubmit="submitDirectBooking(event)"
+        style="display: flex; flex-direction: column; gap: 0.8rem;">
         <div>
-          <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Preferred Suite Configuration</label>
-          <select id="modalTierSelect" onchange="selectTier(this.value)" style="width: 100%; padding: 0.6rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22); background: #FFF; color: #2B2623; font-family: inherit;">
+          <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Preferred Suite
+            Configuration</label>
+          <select id="modalTierSelect" onchange="selectTier(this.value)"
+            style="width: 100%; padding: 0.6rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22); background: #FFF; color: #2B2623; font-family: inherit;">
             <option value="3bhk">Full 3-BHK Floor — All 5 Bays Unlocked (Up to 9 Guests)</option>
             <option value="2bhk">2-BHK Main Wing — Forest Green &amp; Terracotta Suites (Up to 6 Guests)</option>
-            <option value="1bhk">1-BHK Attached Wing — Mustard Yellow Suite &amp; Swing Balcony (Up to 3 Guests)</option>
+            <option value="1bhk">1-BHK Attached Wing — Mustard Yellow Suite &amp; Swing Balcony (Up to 3 Guests)
+            </option>
           </select>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
           <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Check-In Date</label>
-            <input type="date" id="checkInDate" value="2026-11-14" required style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Check-In
+              Date</label>
+            <input type="date" id="checkInDate" value="2026-11-14" required
+              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
           </div>
           <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Check-Out Date</label>
-            <input type="date" id="checkOutDate" value="2026-11-18" required style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Check-Out
+              Date</label>
+            <input type="date" id="checkOutDate" value="2026-11-18" required
+              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
           </div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
           <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Your Name</label>
-            <input type="text" id="guestName" placeholder="e.g., Aarav Mehta" required style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Your
+              Name</label>
+            <input type="text" id="guestName" placeholder="e.g., Aarav Mehta" required
+              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
           </div>
           <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">WhatsApp / Phone</label>
-            <input type="tel" id="guestPhone" placeholder="+91 98765 43210" required style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">WhatsApp /
+              Phone</label>
+            <input type="tel" id="guestPhone" placeholder="+91 98765 43210" required
+              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
           </div>
         </div>
-        <button type="submit" class="action-btn" style="justify-content: center; padding: 0.78rem; font-size: 0.9rem; margin-top: 0.25rem; background: #3F4E1E;">
+        <button type="submit" class="action-btn"
+          style="justify-content: center; padding: 0.78rem; font-size: 0.9rem; margin-top: 0.25rem; background: #3F4E1E;">
           Send Inquiry on WhatsApp (+91 9475233731) &#8599;
         </button>
       </form>
@@ -2433,7 +2665,8 @@
       <span class="mobile-bar-tag">Direct Privilege</span>
       <span class="mobile-bar-code">Code: <strong>NORACASINHA10</strong> (10% Off)</span>
     </div>
-    <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)" target="_blank" rel="noopener" class="mobile-bar-btn">
+    <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)"
+      target="_blank" rel="noopener" class="mobile-bar-btn">
       💬 WhatsApp Host
     </a>
   </div>
@@ -2465,7 +2698,7 @@
       "logo_light": "assets/logos/logo_transparent.png",
       "logo_dusk": "assets/logos/logo_dusk.png",
       "whatsapp_qr": "assets/qr/whatsapp_qr.png"
-};
+    };
 
     // ==========================================================================
     // 2. CURATED 6-CHAPTER ARCHITECTURAL WALKTHROUGH
@@ -2894,7 +3127,7 @@
 
     function copyVoucherCode() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText("NORACASINHA10").catch(() => {});
+        navigator.clipboard.writeText("NORACASINHA10").catch(() => { });
       }
       showToast("Copied promo code NORACASINHA10 (Flat 10% Off Direct Bookings)!");
     }
@@ -2989,4 +3222,5 @@
     window.addEventListener("DOMContentLoaded", initApp);
   </script>
 </body>
+
 </html>
