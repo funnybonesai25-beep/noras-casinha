@@ -15,6 +15,8 @@ import asyncio
 import logging
 from typing import Optional
 from fastapi import FastAPI, Response, BackgroundTasks, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -40,6 +42,22 @@ app.add_middleware(
 
 sync_service = CalendarSyncService()
 concierge = SpatialConcierge()
+
+# Mount static files and fallback routes if running all-in-one
+if os.path.isdir("assets"):
+    app.mount("/assets", StaticFiles(directory="assets"), name="assets")
+
+@app.get("/", response_class=FileResponse)
+def serve_index():
+    if os.path.exists("index.html"):
+        return FileResponse("index.html")
+    return Response(content='{"status":"ok","service":"Nora\'s Casinha Worker API"}', media_type="application/json")
+
+@app.get("/admin", response_class=FileResponse)
+def serve_admin():
+    if os.path.exists("admin.html"):
+        return FileResponse("admin.html")
+    raise HTTPException(status_code=404, detail="Admin panel not found")
 
 
 # ---------------------------------------------------------------------------
