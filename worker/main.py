@@ -148,3 +148,4 @@ async def ical_polling_worker():
 async def startup_event():
     # Run sync on startup in background
     asyncio.create_task(ical_polling_worker())
+
