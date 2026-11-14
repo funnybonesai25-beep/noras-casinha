@@ -8,6 +8,13 @@ const publicDir = path.join(rootDir, 'public');
 fs.mkdirSync(publicDir, { recursive: true });
 fs.copyFileSync(path.join(rootDir, 'index.html'), path.join(publicDir, 'index.html'));
 fs.copyFileSync(path.join(rootDir, 'admin.html'), path.join(publicDir, 'admin.html'));
+
+// Also copy to admin/index.html and studio/index.html
+fs.mkdirSync(path.join(publicDir, 'admin'), { recursive: true });
+fs.mkdirSync(path.join(publicDir, 'studio'), { recursive: true });
+fs.copyFileSync(path.join(rootDir, 'admin.html'), path.join(publicDir, 'admin', 'index.html'));
+fs.copyFileSync(path.join(rootDir, 'admin.html'), path.join(publicDir, 'studio', 'index.html'));
+
 const assetsSrc = path.join(rootDir, 'assets');
 const publicAssets = path.join(publicDir, 'assets');
 if (fs.existsSync(assetsSrc)) {
@@ -20,6 +27,12 @@ const staticDir = path.join(outDir, 'static');
 fs.mkdirSync(staticDir, { recursive: true });
 fs.copyFileSync(path.join(rootDir, 'index.html'), path.join(staticDir, 'index.html'));
 fs.copyFileSync(path.join(rootDir, 'admin.html'), path.join(staticDir, 'admin.html'));
+
+fs.mkdirSync(path.join(staticDir, 'admin'), { recursive: true });
+fs.mkdirSync(path.join(staticDir, 'studio'), { recursive: true });
+fs.copyFileSync(path.join(rootDir, 'admin.html'), path.join(staticDir, 'admin', 'index.html'));
+fs.copyFileSync(path.join(rootDir, 'admin.html'), path.join(staticDir, 'studio', 'index.html'));
+
 const outAssets = path.join(staticDir, 'assets');
 if (fs.existsSync(assetsSrc)) {
   fs.cpSync(assetsSrc, outAssets, { recursive: true });
@@ -35,14 +48,6 @@ const config = {
       continue: true
     },
     {
-      src: "^/admin$",
-      dest: "/admin.html"
-    },
-    {
-      src: "^/studio$",
-      dest: "/admin.html"
-    },
-    {
       handle: "filesystem"
     },
     {
@@ -53,4 +58,4 @@ const config = {
 };
 
 fs.writeFileSync(path.join(outDir, 'config.json'), JSON.stringify(config, null, 2), 'utf-8');
-console.log('✅ Nora\'s Casinha build completed: public/ and .vercel/output/static ready.');
+console.log('✅ Nora\'s Casinha build completed: public/, admin/, studio/, and .vercel/output/static ready.');
