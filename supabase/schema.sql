@@ -72,12 +72,12 @@ CREATE TABLE IF NOT EXISTS bookings (
   created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-  CONSTRAINT valid_date_range CHECK (check_out > check_in)
+  CONSTRAINT valid_date_range CHECK (check_out > check_in),
+  CONSTRAINT unique_external_uid UNIQUE (external_uid)
 );
 
 CREATE INDEX IF NOT EXISTS idx_bookings_dates ON bookings (check_in, check_out);
 CREATE INDEX IF NOT EXISTS idx_bookings_unit ON bookings (unit);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_bookings_external_uid ON bookings (external_uid) WHERE external_uid IS NOT NULL;
 
 -- 3. CALENDAR DAYS TABLE (EXPANDED DAILY AVAILABILITY MATRIX)
 CREATE TABLE IF NOT EXISTS calendar_days (
