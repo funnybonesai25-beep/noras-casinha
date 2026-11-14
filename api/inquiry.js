@@ -163,3 +163,4 @@ Keep the message under 150 words. Do not quote fake static nightly prices. Forma
     }
   });
 }
+

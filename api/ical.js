@@ -152,3 +152,4 @@ function generateIcsFeed(unitKey, unitLabel, spans) {
   lines.push("END:VCALENDAR", "");
   return lines.join("\r\n");
 }
+
