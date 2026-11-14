@@ -1,6 +1,4 @@
 worker/
-scripts/
-tests/
 Dockerfile
 Procfile
 n8n/
