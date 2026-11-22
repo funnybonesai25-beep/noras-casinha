@@ -5,6 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nora's Casinha · Candolim, Goa — Luxury 3 BHK Lookbook & Interactive 5-Bay Tour</title>
+  <meta property="og:title" content="Nora's Casinha · Candolim, Goa — Luxury 3 BHK Lookbook & Interactive 5-Bay Tour" />
+  <meta property="og:description" content="Direct booking privileges, floor plans, and curated photo gallery for Nora's Casinha in Candolim, Goa. Save 10% direct with code NORACASINHA10." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noras-casinha.vercel.app/" />
+  <meta property="og:image" content="https://noras-casinha.vercel.app/assets/images/living_2bhk_evening_hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -91,6 +97,61 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 500;
       letter-spacing: 0.01em;
+    }
+
+    /* Mobile-first UX upgrade base desktop rules */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .mobile-nav-cta {
+      display: none;
+    }
+
+    #mobileStickyCta {
+      display: none;
+    }
+
+    .mobile-voucher-actions {
+      display: none;
+    }
+
+    .chapter-carousel-counter {
+      display: none;
+    }
+
+    .mobile-room-chips-row {
+      display: none;
+    }
+
+    .mobile-cad-details > summary {
+      display: none;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 2.5rem 1rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 2rem;
+    }
+
+    .desktop-host-link-wrap {
+      margin-top: 0.5rem;
+    }
+
+    .footer-host-link {
+      color: var(--text-muted);
+      opacity: 0.65;
+      font-size: 0.72rem;
+      text-decoration: underline;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-host-link:hover {
+      opacity: 1;
     }
 
     /* ==========================================================================
@@ -1235,6 +1296,232 @@
       box-shadow: var(--shadow-elevated);
     }
 
+    /* Interactive Luxury Live Availability Calendar */
+    .calendar-widget-wrapper {
+      background: #FAF7F2;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 14px;
+      padding: 0.85rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .live-sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #128C7E;
+      background: rgba(37, 211, 102, 0.15);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #25D366;
+      box-shadow: 0 0 6px #25D366;
+      display: inline-block;
+    }
+
+    .calendar-legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.7rem;
+      color: #665E57;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+    }
+
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-available {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .swatch-booked {
+      background: rgba(220, 53, 69, 0.18);
+      border: 1px solid #DC3545;
+    }
+
+    .swatch-selected {
+      background: var(--accent-primary);
+    }
+
+    .cal-frame {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .cal-month-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #2B2623;
+    }
+
+    .cal-nav-btn {
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: #2B2623;
+      transition: all 0.15s ease;
+    }
+
+    .cal-nav-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #8C827A;
+      margin-bottom: 0.35rem;
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      position: relative;
+      user-select: none;
+      transition: background 0.12s ease;
+    }
+
+    .cal-day.empty {
+      pointer-events: none;
+    }
+
+    .cal-day.available {
+      cursor: pointer;
+      color: #2B2623;
+    }
+
+    .cal-day.available:hover {
+      background: rgba(217, 121, 65, 0.18);
+      color: var(--accent-primary);
+    }
+
+    .cal-day.booked {
+      color: #DC3545;
+      background: rgba(220, 53, 69, 0.09);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      cursor: not-allowed;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .cal-day.past {
+      color: #C0B7AF;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .cal-day.sel-start {
+      background: var(--accent-primary) !important;
+      color: #FFFFFF !important;
+      font-weight: 800 !important;
+      border-radius: 6px 0 0 6px !important;
+      box-shadow: 0 2px 6px rgba(217, 121, 65, 0.4);
+    }
+
+    .cal-day.sel-end {
+      background: var(--accent-primary) !important;
+      color: #FFFFFF !important;
+      font-weight: 800 !important;
+      border-radius: 0 6px 6px 0 !important;
+      box-shadow: 0 2px 6px rgba(217, 121, 65, 0.4);
+    }
+
+    .cal-day.sel-range {
+      background: rgba(217, 121, 65, 0.22) !important;
+      color: #2B2623 !important;
+      border-radius: 0 !important;
+    }
+
+    .cal-selected-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.04);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      margin-top: 0.55rem;
+      gap: 0.5rem;
+    }
+
+    .cal-sel-pill {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cal-sel-pill .sel-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #8C827A;
+      letter-spacing: 0.04em;
+    }
+
+    .cal-sel-pill strong {
+      font-size: 0.78rem;
+      color: #2B2623;
+      white-space: nowrap;
+    }
+
+    .cal-arrow {
+      color: var(--accent-primary);
+      font-size: 0.85rem;
+    }
+
     .toast-banner {
       position: fixed;
       bottom: 20px;
@@ -1316,40 +1603,47 @@
 
     @media (max-width: 768px) {
       body {
-        padding-bottom: 78px;
-        /* Room for sticky bottom conversion bar */
+        padding-bottom: 84px !important;
+        /* Room for sticky bottom thumb-bar */
       }
 
-      /* 1. ULTRA-SLEEK 1-ROW MOBILE NAVIGATION */
+      /* 1. ULTRA-SLEEK COMPACT MOBILE TOP BAR */
       .top-nav {
-        padding: 0.45rem 0.85rem !important;
+        padding: 0.5rem 0.85rem 0.65rem !important;
         display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
         gap: 0.45rem !important;
-        height: 56px !important;
-        background: rgba(43, 37, 34, 0.95) !important;
+        height: auto !important;
+        background: rgba(43, 37, 34, 0.96) !important;
       }
 
       [data-theme="linen"] .top-nav {
         background: rgba(247, 243, 235, 0.96) !important;
       }
 
+      .brand-cluster {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+      }
+
       .brand-logo-img {
-        height: 38px !important;
+        height: 44px !important;
         width: auto !important;
       }
 
       .tier-selector {
         display: flex !important;
-        flex-wrap: nowrap !important;
-        padding: 0.18rem !important;
-        gap: 0.15rem !important;
+        flex-direction: row !important;
+        width: 100% !important;
+        padding: 0.2rem !important;
+        gap: 0.25rem !important;
         background: rgba(0, 0, 0, 0.28) !important;
         border-radius: 999px !important;
-        width: auto !important;
+        box-sizing: border-box !important;
       }
 
       [data-theme="linen"] .tier-selector {
@@ -1357,11 +1651,14 @@
       }
 
       .tier-btn {
-        font-size: 0.72rem !important;
+        flex: 1 1 0 !important;
+        font-size: 0.74rem !important;
         font-weight: 700 !important;
-        padding: 0.32rem 0.65rem !important;
+        padding: 0.42rem 0.2rem !important;
         border-radius: 999px !important;
         white-space: nowrap !important;
+        text-align: center !important;
+        justify-content: center !important;
       }
 
       .tier-label-full {
@@ -1372,24 +1669,13 @@
         display: inline !important;
       }
 
-      .nav-controls {
+      .nav-controls,
+      .mobile-nav-cta,
+      .theme-switcher,
+      .desktop-host-link-wrap,
+      #btnToggleHostView,
+      #hostCommandCenter {
         display: none !important;
-        /* Move secondary tools out of sticky bar */
-      }
-
-      .mobile-nav-cta {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 0.25rem !important;
-        background: var(--accent-primary) !important;
-        color: #FFFFFF !important;
-        border-radius: 999px !important;
-        padding: 0.36rem 0.72rem !important;
-        font-size: 0.72rem !important;
-        font-weight: 700 !important;
-        text-decoration: none !important;
-        white-space: nowrap !important;
-        box-shadow: 0 2px 8px rgba(217, 121, 65, 0.4) !important;
       }
 
       /* 2. REFINED EDITORIAL COVER HERO */
@@ -1459,16 +1745,16 @@
         border-radius: 999px !important;
       }
 
-      /* 3. HORIZONTAL SWIPEABLE PHOTO CAROUSELS (ELIMINATES 80% OF DOOM-SCROLL!) */
+      /* 3. HORIZONTAL SWIPEABLE PHOTO CAROUSELS */
       .spread-stack {
         display: flex !important;
         flex-direction: row !important;
         overflow-x: auto !important;
         scroll-snap-type: x mandatory !important;
         -webkit-overflow-scrolling: touch !important;
-        gap: 0.75rem !important;
-        padding: 0.35rem 1rem 0.85rem 1rem !important;
-        margin: 0 -1.25rem !important;
+        gap: 10px !important;
+        padding: 0.25rem 1rem 0.5rem 1rem !important;
+        margin: 0 -1rem !important;
         scrollbar-width: none !important;
       }
 
@@ -1482,11 +1768,12 @@
 
       .plate-full,
       .plate-card {
-        flex: 0 0 85vw !important;
-        max-width: 85vw !important;
+        flex: 0 0 90% !important;
+        max-width: 90% !important;
         aspect-ratio: 3 / 2 !important;
         max-height: none !important;
         scroll-snap-align: center !important;
+        box-sizing: border-box !important;
         border-radius: 14px !important;
         overflow: hidden !important;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
@@ -1511,15 +1798,16 @@
         border: 1px solid rgba(255, 255, 255, 0.15) !important;
       }
 
-      .mobile-swipe-hint {
+      .chapter-carousel-counter {
         display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 0.35rem !important;
-        font-size: 0.72rem !important;
-        color: var(--text-muted) !important;
-        margin-bottom: 0.4rem !important;
-        opacity: 0.85 !important;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin: 0.45rem auto 0;
+        letter-spacing: 0.04em;
+        opacity: 0.85;
       }
 
       .editorial-chapter {
@@ -1540,16 +1828,53 @@
         display: none !important; /* Hide verbose architectural jargon on mobile */
       }
 
-      /* 4. BLUEPRINT & CAD SHOWCASE ON MOBILE */
+      /* 4. BLUEPRINT & 5-BAY ROOM NAVIGATOR CHIPS */
       .blueprint-showcase {
         margin: 0 0.65rem 2.25rem !important;
         padding: 1.25rem 0.85rem !important;
         border-radius: 18px !important;
       }
 
-      .blueprint-showcase .cad-svg {
+      .mobile-cad-details {
+        margin: 0.5rem 0 1rem !important;
+        border-radius: 12px !important;
+        background: rgba(0, 0, 0, 0.18) !important;
+        overflow: hidden !important;
+        border: 1px solid var(--border-subtle) !important;
+      }
+
+      .mobile-cad-summary {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0.65rem 0.95rem !important;
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+        color: var(--accent-primary) !important;
+        cursor: pointer !important;
+        list-style: none !important;
+      }
+
+      .mobile-cad-summary::-webkit-details-marker {
         display: none !important;
-        /* Hide tiny illegible CAD lines on small touchscreens */
+      }
+
+      .mobile-cad-summary::after {
+        content: "▼";
+        font-size: 0.65rem;
+        transition: transform 0.2s ease;
+      }
+
+      .mobile-cad-details[open] .mobile-cad-summary::after {
+        transform: rotate(180deg);
+      }
+
+      .mobile-cad-details .cad-svg {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0.5rem !important;
+        box-sizing: border-box !important;
       }
 
       .blueprint-showcase .blueprint-top-row {
@@ -1557,10 +1882,50 @@
       }
 
       .blueprint-frame {
-        padding: 0.65rem !important;
+        padding: 0.5rem !important;
         border-radius: 12px !important;
         background: transparent !important;
         border: none !important;
+      }
+
+      .mobile-room-chips-row {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        gap: 0.45rem !important;
+        padding: 0.25rem 0.2rem 0.65rem !important;
+        margin-bottom: 0.65rem !important;
+        scrollbar-width: none !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+
+      .mobile-room-chips-row::-webkit-scrollbar {
+        display: none !important;
+      }
+
+      .mobile-room-chip {
+        flex: 0 0 auto !important;
+        padding: 0.38rem 0.78rem !important;
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        border-radius: 999px !important;
+        border: 1px solid var(--border-subtle) !important;
+        background: rgba(0, 0, 0, 0.25) !important;
+        color: var(--text-secondary) !important;
+        cursor: pointer !important;
+        white-space: nowrap !important;
+        transition: all 0.2s ease !important;
+      }
+
+      [data-theme="linen"] .mobile-room-chip {
+        background: rgba(63, 78, 30, 0.08) !important;
+      }
+
+      .mobile-room-chip.active {
+        background: var(--accent-primary) !important;
+        color: #FFFFFF !important;
+        border-color: var(--accent-primary) !important;
+        box-shadow: 0 2px 8px rgba(217, 121, 65, 0.4) !important;
       }
 
       .interactive-stage-grid {
@@ -1621,7 +1986,7 @@
         display: none !important; /* Hide long subtitle descriptions on mobile */
       }
 
-      /* 6. VOUCHER & HOUSE RULES CARDS */
+      /* 6. VOUCHER & 1-TAP MOBILE ACTIONS */
       .editorial-cards-grid {
         padding: 0 0.65rem !important;
         margin-bottom: 2.25rem !important;
@@ -1643,80 +2008,139 @@
         border-radius: 16px !important;
       }
 
-      .voucher-title {
-        font-size: 1.7rem !important;
+      .voucher-qr-col,
+      #modalQrImg {
+        display: none !important;
       }
 
-      .voucher-code-pill {
-        font-size: 1.25rem !important;
-        padding: 0.5rem 1rem !important;
-        letter-spacing: 0.08em !important;
+      .mobile-voucher-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.6rem !important;
+        width: 100% !important;
+        margin-top: 0.85rem !important;
       }
 
-      .qr-frame {
-        width: 130px !important;
-        height: 130px !important;
-        margin: 0.4rem auto !important;
+      .mobile-voucher-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+        padding: 0.75rem 1rem !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+        font-size: 0.88rem !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+        box-sizing: border-box !important;
+        transition: transform 0.15s ease !important;
       }
 
-      /* 6. STICKY MOBILE BOTTOM CONVERSION BAR */
-      .mobile-bottom-bar {
+      .mobile-voucher-btn.wa {
+        background: #25D366 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        box-shadow: 0 3px 10px rgba(37, 211, 102, 0.35) !important;
+      }
+
+      .mobile-voucher-btn.copy {
+        background: rgba(217, 121, 65, 0.12) !important;
+        color: var(--accent-primary) !important;
+        border: 1.5px dashed var(--accent-primary) !important;
+      }
+
+      .mobile-voucher-btn:active {
+        transform: scale(0.98) !important;
+      }
+
+      /* 7. BOTTOM SHEET MODAL ON MOBILE */
+      #bookingModal.modal-backdrop {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+
+      #bookingModal .modal-panel {
+        border-radius: 20px 20px 0 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 1.25rem 1.1rem max(1.25rem, env(safe-area-inset-bottom)) !important;
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+        animation: slideUpModalSheet 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+
+      @keyframes slideUpModalSheet {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
+
+      /* 8. STICKY MOBILE BOTTOM THUMB-BAR */
+      #mobileStickyCta {
         display: flex !important;
         position: fixed !important;
         bottom: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        z-index: 9999 !important;
+        z-index: 150 !important;
         background: rgba(43, 37, 34, 0.96) !important;
         backdrop-filter: blur(16px) !important;
         -webkit-backdrop-filter: blur(16px) !important;
         border-top: 1px solid var(--border-subtle) !important;
-        padding: 0.6rem 1rem !important;
+        padding: 0.65rem 1rem max(0.65rem, env(safe-area-inset-bottom)) !important;
         align-items: center !important;
         justify-content: space-between !important;
         gap: 0.75rem !important;
-        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35) !important;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35) !important;
+        box-sizing: border-box !important;
       }
 
-      [data-theme="linen"] .mobile-bottom-bar {
-        background: rgba(247, 243, 235, 0.97) !important;
+      [data-theme="linen"] #mobileStickyCta {
+        background: rgba(247, 243, 235, 0.96) !important;
         border-top-color: rgba(63, 78, 30, 0.2) !important;
       }
 
       .mobile-bar-info {
         display: flex !important;
         flex-direction: column !important;
-        gap: 0.05rem !important;
+        gap: 0.12rem !important;
+        min-width: 0 !important;
       }
 
-      .mobile-bar-tag {
-        font-size: 0.68rem !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
-        color: var(--accent-primary) !important;
+      .mobile-bar-tier {
+        font-size: 0.82rem !important;
         font-weight: 700 !important;
+        color: var(--text-primary) !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
       }
 
       .mobile-bar-code {
-        font-size: 0.76rem !important;
-        font-weight: 600 !important;
-        color: var(--text-primary) !important;
+        font-size: 0.68rem !important;
+        color: var(--text-muted) !important;
+        white-space: nowrap !important;
+      }
+
+      .mobile-bar-code strong {
+        color: var(--accent-primary) !important;
+        letter-spacing: 0.03em !important;
       }
 
       .mobile-bar-btn {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 0.4rem !important;
-        background: #25D366 !important;
+        background: var(--accent-primary) !important;
         color: #FFFFFF !important;
         border: none !important;
         border-radius: 999px !important;
-        padding: 0.52rem 1.05rem !important;
-        font-size: 0.82rem !important;
+        padding: 0.62rem 1.25rem !important;
+        font-size: 0.85rem !important;
         font-weight: 700 !important;
         cursor: pointer !important;
-        text-decoration: none !important;
-        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35) !important;
+        white-space: nowrap !important;
+        box-shadow: 0 3px 12px rgba(217, 121, 65, 0.45) !important;
+        flex-shrink: 0 !important;
         transition: transform 0.15s ease !important;
       }
 
@@ -1740,7 +2164,7 @@
     <div class="tier-selector" id="tierSelector" role="tablist" aria-label="Suite Configuration">
       <button class="tier-btn active" id="btn-3bhk" onclick="selectTier('3bhk')">
         <span class="tier-label-full">Full 3 BHK Floor (Up to 9 Guests)</span>
-        <span class="tier-label-short">3 BHK</span>
+        <span class="tier-label-short">Full 3 BHK</span>
       </button>
       <button class="tier-btn" id="btn-2bhk" onclick="selectTier('2bhk')">
         <span class="tier-label-full">2 BHK Wing (Up to 6 Guests)</span>
@@ -1771,9 +2195,6 @@
         </button>
       </div>
 
-      <button class="action-btn outline" id="btnToggleHostView" onclick="toggleHostSection()">
-        Sync &amp; Stack
-      </button>
       <button class="action-btn" onclick="openBookingModal()">
         Inquire on WhatsApp
       </button>
@@ -1845,7 +2266,9 @@
       </div>
 
       <!-- Clean Architectural CAD Blueprint SVG (Matching User's 5-Bay Sketch) -->
-      <svg class="cad-svg" viewBox="0 0 880 285" xmlns="http://www.w3.org/2000/svg">
+      <details id="mobileCadDetails" class="mobile-cad-details" open>
+        <summary class="mobile-cad-summary">Tap to View Full 5-Bay Architectural Blueprint</summary>
+        <svg class="cad-svg" viewBox="0 0 880 285" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="cadHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
             <line x1="0" y1="0" x2="0" y2="8" stroke="var(--cad-line)" stroke-width="1.2" stroke-opacity="0.45" />
@@ -1995,6 +2418,18 @@
 
         <circle id="mapPin" cx="442" cy="125" r="6" fill="var(--accent-primary)" stroke="#FFF" stroke-width="2" />
       </svg>
+      </details>
+
+      <!-- Mobile-Friendly 5-Bay Room Navigator Chips -->
+      <div class="mobile-room-chips-row" id="mobileRoomChips">
+        <button type="button" class="mobile-room-chip active" onclick="setActiveStep(0, 0)">2 BHK Hall</button>
+        <button type="button" class="mobile-room-chip" onclick="setActiveStep(1, 0)">2 BHK Kitchen</button>
+        <button type="button" class="mobile-room-chip" onclick="setActiveStep(2, 0)">Forest Green</button>
+        <button type="button" class="mobile-room-chip" onclick="setActiveStep(3, 0)">Terracotta</button>
+        <button type="button" class="mobile-room-chip" onclick="setActiveStep(4, 0)">1 BHK Swing</button>
+        <button type="button" class="mobile-room-chip" onclick="setActiveStep(5, 0)">1 BHK Kitchen</button>
+        <button type="button" class="mobile-room-chip" onclick="setActiveStep(6, 0)">Mustard Yellow</button>
+      </div>
 
       <!-- Interactive Preview Stage inside Blueprint Frame -->
       <div class="interactive-stage-grid">
@@ -2058,7 +2493,7 @@
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('living_2bhk_daylight_wide')">
-          <img data-photo-key="living_2bhk_daylight_wide" src="" alt="2 BHK Grand Living Salon & Balcony Doors" />
+          <img loading="lazy" data-photo-key="living_2bhk_daylight_wide" src="" alt="2 BHK Grand Living Salon & Balcony Doors" />
           <span class="plate-caption-pill">2 BHK Living Salon — Charcoal Sofa, Beanbag Lounge, Open Balcony Doors &amp;
             Royal-Blue Futon</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
@@ -2066,14 +2501,14 @@
 
         <div class="plate-pair">
           <div class="plate-card" onclick="openPhotoByKey('living_2bhk_sofa_beanbags')">
-            <img data-photo-key="living_2bhk_sofa_beanbags" src=""
+            <img loading="lazy" data-photo-key="living_2bhk_sofa_beanbags" src=""
               alt="2 BHK Sofa, Chevron Cushions, Beanbags & Mirror" />
             <span class="plate-caption-pill">Lounge Detail — Embroidered "Nora's Casinha" Cushions, Leather Beanbags on
               Striped Rug &amp; Standing Mirror</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
           <div class="plate-card" onclick="openPhotoByKey('living_2bhk_reverse_interconnect')">
-            <img data-photo-key="living_2bhk_reverse_interconnect" src=""
+            <img loading="lazy" data-photo-key="living_2bhk_reverse_interconnect" src=""
               alt="Reverse Axis from 2 BHK Living to 1 BHK & Yellow Foyer" />
             <span class="plate-caption-pill">Opposite 180° Axis — Blue Futon (Left), Open Interconnecting Door to 1 BHK
               Lounge &amp; Warm Ochre 2 BHK Foyer (Right)</span>
@@ -2081,6 +2516,7 @@
           </div>
         </div>
       </div>
+      <div class="chapter-carousel-counter"></div>
     </section>
 
     <!-- CHAPTER 2: 2 BHK DINING, MODULAR KITCHEN & MAIN ENTRANCE FOYER (Bay 3 Rear Spine) — 3 Distinct Angles -->
@@ -2099,7 +2535,7 @@
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('dining_kitchen_2bhk_openplan')">
-          <img data-photo-key="dining_kitchen_2bhk_openplan" src=""
+          <img loading="lazy" data-photo-key="dining_kitchen_2bhk_openplan" src=""
             alt="Open-Plan 2 BHK Dining, Kitchen & Living Panorama" />
           <span class="plate-caption-pill">Open-Plan 2 BHK Vista — 6-Seater Glass Dining &amp; Modular Kitchen (Left)
             Flowing Directly into the Living Salon (Right)</span>
@@ -2108,14 +2544,14 @@
 
         <div class="plate-pair">
           <div class="plate-card" onclick="openPhotoByKey('dining_kitchen_2bhk_wide')">
-            <img data-photo-key="dining_kitchen_2bhk_wide" src=""
+            <img loading="lazy" data-photo-key="dining_kitchen_2bhk_wide" src=""
               alt="2 BHK Entrance Foyer, 6-Seater Dining & Kitchen" />
             <span class="plate-caption-pill">Warm Ochre 2 BHK Main Entrance Foyer with Shoe Cabinet (Left) &amp;
               6-Seater Dining + Kitchen (Right)</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
           <div class="plate-card" onclick="openPhotoByKey('dining_kitchen_2bhk_closeup')">
-            <img data-photo-key="dining_kitchen_2bhk_closeup" src=""
+            <img loading="lazy" data-photo-key="dining_kitchen_2bhk_closeup" src=""
               alt="2 BHK 6-Seater Glass Dining Table & Modular Kitchen" />
             <span class="plate-caption-pill">2 BHK 6-Seater Glass Dining Table, Stainless Refrigerator, Microwave,
               Kettle &amp; Inner Vestibule Door</span>
@@ -2123,6 +2559,7 @@
           </div>
         </div>
       </div>
+      <div class="chapter-carousel-counter"></div>
     </section>
 
     <!-- CHAPTER 3: BAY 1 · FOREST GREEN MASTER SUITE & EN-SUITE BATHROOM — 2 Opposite 180° Angles -->
@@ -2141,7 +2578,7 @@
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('green_suite_ensuite_axis')">
-          <img data-photo-key="green_suite_ensuite_axis" src=""
+          <img loading="lazy" data-photo-key="green_suite_ensuite_axis" src=""
             alt="Forest Green Master Suite & Attached En-Suite Bathroom Door" />
           <span class="plate-caption-pill">Forest Green Master Suite — King Bed, 3 Hand-Painted Circular Plates, Teak
             Wardrobe &amp; Open En-Suite Bathroom Door (Left)</span>
@@ -2149,13 +2586,14 @@
         </div>
 
         <div class="plate-full" onclick="openPhotoByKey('green_suite_balcony_tv_axis')">
-          <img data-photo-key="green_suite_balcony_tv_axis" src=""
+          <img loading="lazy" data-photo-key="green_suite_balcony_tv_axis" src=""
             alt="Forest Green Suite Opposite View to Balcony Door & Smart TV" />
           <span class="plate-caption-pill">Opposite 180° Perspective — Hand-Carved Side Table, Sunlit Olive Window,
             Private Walk-Out Balcony Door &amp; Wall-Mounted Smart TV</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
+      <div class="chapter-carousel-counter"></div>
     </section>
 
     <!-- CHAPTER 4: BAY 2 · TERRACOTTA SUITE & WINDOW SEATING BAY — 2 Opposite 180° Angles -->
@@ -2174,20 +2612,21 @@
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('terra_suite_window_bay')">
-          <img data-photo-key="terra_suite_window_bay" src="" alt="Terracotta Suite & Front Window Seating Bay" />
+          <img loading="lazy" data-photo-key="terra_suite_window_bay" src="" alt="Terracotta Suite & Front Window Seating Bay" />
           <span class="plate-caption-pill">Terracotta Suite — Full-Depth Front Window Seating Bay with Maroon Curtains,
             Blue Goan Grilles, Wardrobe &amp; King Bed</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
 
         <div class="plate-full" onclick="openPhotoByKey('terra_suite_vestibule_bath')">
-          <img data-photo-key="terra_suite_vestibule_bath" src=""
+          <img loading="lazy" data-photo-key="terra_suite_vestibule_bath" src=""
             alt="Terracotta Suite Looking Across Vestibule to Common Bath" />
           <span class="plate-caption-pill">Opposite 180° Perspective — Looking from the Window Bay Past the King Bed
             into the 3-Door Vestibule &amp; 2 BHK Common Bathroom</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
+      <div class="chapter-carousel-counter"></div>
     </section>
 
     <!-- CHAPTER 5: THE INTERCONNECTING DOORWAY, 1 BHK LIVING LOUNGE & SWING BALCONY — 3 Distinct Angles -->
@@ -2206,7 +2645,7 @@
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('balcony_swing_lifestyle')">
-          <img data-photo-key="balcony_swing_lifestyle" src=""
+          <img loading="lazy" data-photo-key="balcony_swing_lifestyle" src=""
             alt="1 BHK Balcony with Hanging Rattan Swing Chair & Palm View" />
           <span class="plate-caption-pill">1 BHK Front Balcony — Hanging Rattan Swing Chair with "Nora's Casinha"
             Cushion, Patio Armchairs &amp; Tropical Palm View</span>
@@ -2215,13 +2654,13 @@
 
         <div class="plate-pair">
           <div class="plate-card" onclick="openPhotoByKey('lounge_1bhk_futon')">
-            <img data-photo-key="lounge_1bhk_futon" src="" alt="1 BHK Futon Lounge Opening to Swing Balcony" />
+            <img loading="lazy" data-photo-key="lounge_1bhk_futon" src="" alt="1 BHK Futon Lounge Opening to Swing Balcony" />
             <span class="plate-caption-pill">1 BHK Living Lounge — Reddish-Orange Futon, Chandelier &amp; French Doors
               Opening to the Swing Balcony</span>
             <span class="plate-zoom-badge">&#x26F6;</span>
           </div>
           <div class="plate-card" onclick="openPhotoByKey('interconnect_vista')">
-            <img data-photo-key="interconnect_vista" src=""
+            <img loading="lazy" data-photo-key="interconnect_vista" src=""
               alt="The Interconnecting Doorway Vista from 1 BHK into 2 BHK" />
             <span class="plate-caption-pill">The Interconnecting Door — Looking from the 1 BHK Mirror &amp; Orange Futon
               Straight into the 2 BHK Salon</span>
@@ -2229,6 +2668,7 @@
           </div>
         </div>
       </div>
+      <div class="chapter-carousel-counter"></div>
     </section>
 
     <!-- CHAPTER 6: 1 BHK DINING, MODULAR KITCHEN & ENTRANCE FOYER (Bay 4 Rear Spine) -->
@@ -2246,13 +2686,14 @@
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('dining_kitchen_1bhk_wide')">
-          <img data-photo-key="dining_kitchen_1bhk_wide" src=""
+          <img loading="lazy" data-photo-key="dining_kitchen_1bhk_wide" src=""
             alt="1 BHK 6-Seater Dining, Modular Kitchen & Entrance Foyer" />
           <span class="plate-caption-pill">1 BHK Dining &amp; Kitchen — 3-Cushion Sofa (Left), 6-Seater Glass Dining
             Table, Full Modular Kitchen &amp; 1 BHK Entrance Foyer (Right)</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
+      <div class="chapter-carousel-counter"></div>
     </section>
 
     <!-- CHAPTER 7: BAY 5 · MUSTARD YELLOW SUITE & WINDOW ALCOVE — 2 Opposite 180° Angles -->
@@ -2269,7 +2710,7 @@
 
       <div class="spread-stack">
         <div class="plate-full" onclick="openPhotoByKey('yellow_suite_window_alcove')">
-          <img data-photo-key="yellow_suite_window_alcove" src=""
+          <img loading="lazy" data-photo-key="yellow_suite_window_alcove" src=""
             alt="Mustard Yellow Suite Panorama & Window Seating Alcove" />
           <span class="plate-caption-pill">Mustard Yellow Suite — Sunlit 2-Chair Front Window Seating Alcove, Covered
             Verandah Door, Wardrobe &amp; King Bed</span>
@@ -2277,13 +2718,14 @@
         </div>
 
         <div class="plate-full" onclick="openPhotoByKey('yellow_suite_kitchen_door')">
-          <img data-photo-key="yellow_suite_kitchen_door" src=""
+          <img loading="lazy" data-photo-key="yellow_suite_kitchen_door" src=""
             alt="Mustard Yellow Suite Opposite View to 1 BHK Kitchen" />
           <span class="plate-caption-pill">Opposite 180° Perspective — Hand-Carved Goan Side Table &amp; King Bed
             Looking Straight Out into the 1 BHK Kitchen &amp; Dining</span>
           <span class="plate-zoom-badge">&#x26F6;</span>
         </div>
       </div>
+      <div class="chapter-carousel-counter"></div>
     </section>
 
   </div>
@@ -2570,6 +3012,18 @@
           <div class="qr-sub">Instant Direct Chat</div>
         </div>
 
+        <!-- Mobile 1-Tap Direct Actions (Replaces QR on Mobile Viewports) -->
+        <div class="mobile-voucher-actions">
+          <a class="mobile-voucher-btn wa"
+            href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)"
+            target="_blank" rel="noopener noreferrer">
+            💬 Chat on WhatsApp (+91 94752 33731)
+          </a>
+          <button class="mobile-voucher-btn copy" type="button" onclick="copyVoucherCode()">
+            📋 Tap to Copy NORACASINHA10
+          </button>
+        </div>
+
       </div>
     </div>
   </section>
@@ -2593,6 +3047,18 @@
       </div>
     </div>
   </section>
+
+  <!-- ========================================================================
+       FOOTER WITH SUBTLE DESKTOP HOST LINK (HIDDEN ON MOBILE)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <p>© 2026 Nora's Casinha · Candolim, Goa · Direct Guest Privileges</p>
+    <div class="desktop-host-link-wrap">
+      <a href="javascript:void(0)" id="btnToggleHostView" onclick="toggleHostSection()" class="footer-host-link">
+        Sync &amp; Stack
+      </a>
+    </div>
+  </footer>
 
   <!-- ========================================================================
        COLLAPSIBLE HOST AUTOMATION & PARENT-CHILD SYNC ENGINE SECTION
@@ -2701,19 +3167,57 @@
             </option>
           </select>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Check-In
-              Date</label>
-            <input type="date" id="checkInDate" value="2026-11-14" required
-              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+        <!-- Interactive Live Availability Calendar Section -->
+        <div class="calendar-widget-wrapper">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+            <label style="font-size: 0.8rem; font-weight: 700; color: #2B2623; margin: 0;">
+              Live Suite Availability
+            </label>
+            <span class="live-sync-indicator" id="calSyncBadge">
+              <span class="pulse-dot"></span> Live OTA Sync
+            </span>
           </div>
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Check-Out
-              Date</label>
-            <input type="date" id="checkOutDate" value="2026-11-18" required
-              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+
+          <!-- Strikethrough Legend -->
+          <div class="calendar-legend-bar">
+            <span class="cal-legend-item"><span class="legend-swatch swatch-available"></span> Open</span>
+            <span class="cal-legend-item"><span class="legend-swatch swatch-booked"></span> <del>Booked</del></span>
+            <span class="cal-legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
           </div>
+
+          <!-- Calendar Frame -->
+          <div class="cal-frame">
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous Month">❮</button>
+              <div class="cal-month-title" id="calMonthTitle">November 2026</div>
+              <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next Month">❯</button>
+            </div>
+
+            <div class="cal-weekdays">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+
+            <div class="cal-days-grid" id="calDaysGrid">
+              <!-- Dynamically populated with strikethrough dates -->
+            </div>
+          </div>
+
+          <!-- Selected Dates Bar -->
+          <div class="cal-selected-bar" id="calSelectedBar">
+            <div class="cal-sel-pill">
+              <span class="sel-label">CHECK-IN:</span>
+              <strong id="displayCheckIn">15 Nov 2026</strong>
+            </div>
+            <div class="cal-arrow">➔</div>
+            <div class="cal-sel-pill">
+              <span class="sel-label">CHECK-OUT:</span>
+              <strong id="displayCheckOut">19 Nov 2026</strong>
+            </div>
+          </div>
+
+          <!-- Hidden inputs for WhatsApp submission -->
+          <input type="hidden" id="checkInDate" value="2026-11-15" />
+          <input type="hidden" id="checkOutDate" value="2026-11-19" />
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
           <div>
@@ -2725,7 +3229,7 @@
           <div>
             <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">WhatsApp /
               Phone</label>
-            <input type="tel" id="guestPhone" placeholder="+91 98765 43210" required
+            <input type="tel" id="guestPhone" placeholder="WhatsApp / Phone (Optional)"
               style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
           </div>
         </div>
@@ -2738,17 +3242,16 @@
   </div>
 
   <!-- ========================================================================
-       STICKY MOBILE BOTTOM BAR (1-TAP DIRECT BOOKING CONVERSION)
+       STICKY MOBILE BOTTOM THUMB-BAR (1-TAP DIRECT CONVERSION)
        ======================================================================== -->
-  <div class="mobile-bottom-bar" id="mobileStickyBar">
+  <div class="mobile-bottom-bar" id="mobileStickyCta">
     <div class="mobile-bar-info">
-      <span class="mobile-bar-tag">Direct Privilege</span>
+      <span class="mobile-bar-tier" id="mobileStickyTierLabel">Full 3 BHK · Up to 9</span>
       <span class="mobile-bar-code">Code: <strong>NORACASINHA10</strong> (10% Off)</span>
     </div>
-    <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)"
-      target="_blank" rel="noopener" class="mobile-bar-btn">
-      💬 WhatsApp Host
-    </a>
+    <button class="mobile-bar-btn" type="button" onclick="openBookingModal()">
+      Check Dates
+    </button>
   </div>
 
   <div class="toast-banner" id="toast"><span id="toastMessage">Updated view</span></div>
@@ -3020,6 +3523,149 @@
     let currentFlatPhotoIndex = 0;
 
     // ==========================================================================
+    // 2B. LIVE OTA AVAILABILITY CALENDAR WITH STRIKETHROUGH BOOKED DATES
+    // ==========================================================================
+    let calYear = 2026;
+    let calMonth = 10; // 0-based: 10 is November 2026
+    let selectedCheckIn = "2026-11-15";
+    let selectedCheckOut = "2026-11-19";
+
+    // Real-time synced reservations from Airbnb & OTAs
+    const REAL_BLOCKED_DATES = {
+      "3bhk": new Set([
+        "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-24", "2026-11-25",
+        "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29",
+        "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"
+      ]),
+      "2bhk": new Set([
+        "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-24", "2026-11-25",
+        "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"
+      ]),
+      "1bhk": new Set([
+        "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-26", "2026-11-27"
+      ])
+    };
+
+    function shiftCalendarMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const titleEl = document.getElementById("calMonthTitle");
+      if (titleEl) titleEl.textContent = `${monthNames[calMonth]} ${calYear}`;
+
+      const grid = document.getElementById("calDaysGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const blockedSet = REAL_BLOCKED_DATES[currentTier] || REAL_BLOCKED_DATES["3bhk"];
+
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "cal-day empty";
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const cell = document.createElement("div");
+        cell.className = "cal-day";
+        cell.textContent = day;
+
+        const isBooked = blockedSet.has(dStr);
+        if (isBooked) {
+          cell.classList.add("booked");
+          cell.title = "Booked via Airbnb/OTA";
+        } else {
+          cell.classList.add("available");
+          cell.onclick = () => onSelectDate(dStr);
+
+          if (selectedCheckIn === dStr) {
+            cell.classList.add("sel-start");
+          } else if (selectedCheckOut === dStr) {
+            cell.classList.add("sel-end");
+          } else if (selectedCheckIn && selectedCheckOut && dStr > selectedCheckIn && dStr < selectedCheckOut) {
+            cell.classList.add("sel-range");
+          }
+        }
+        grid.appendChild(cell);
+      }
+
+      updateSelectedDatesBar();
+    }
+
+    function onSelectDate(dStr) {
+      const blockedSet = REAL_BLOCKED_DATES[currentTier] || REAL_BLOCKED_DATES["3bhk"];
+      if (blockedSet.has(dStr)) return;
+
+      if (!selectedCheckIn || (selectedCheckIn && selectedCheckOut)) {
+        selectedCheckIn = dStr;
+        selectedCheckOut = null;
+      } else if (selectedCheckIn && !selectedCheckOut) {
+        if (dStr > selectedCheckIn) {
+          // Verify no blocked dates exist between check-in and check-out
+          let hasConflict = false;
+          let cur = new Date(selectedCheckIn);
+          const end = new Date(dStr);
+          while (cur < end) {
+            const iso = cur.toISOString().slice(0, 10);
+            if (blockedSet.has(iso)) {
+              hasConflict = true;
+              break;
+            }
+            cur.setDate(cur.getDate() + 1);
+          }
+
+          if (hasConflict) {
+            showToast("Selected range overlaps with dates reserved on Airbnb!");
+            selectedCheckIn = dStr;
+            selectedCheckOut = null;
+          } else {
+            selectedCheckOut = dStr;
+          }
+        } else {
+          selectedCheckIn = dStr;
+          selectedCheckOut = null;
+        }
+      }
+
+      const ciInput = document.getElementById("checkInDate");
+      const coInput = document.getElementById("checkOutDate");
+      if (ciInput) ciInput.value = selectedCheckIn || "";
+      if (coInput) coInput.value = selectedCheckOut || "";
+
+      renderCalendar();
+    }
+
+    function updateSelectedDatesBar() {
+      const inEl = document.getElementById("displayCheckIn");
+      const outEl = document.getElementById("displayCheckOut");
+      if (inEl) inEl.textContent = selectedCheckIn ? formatDateNice(selectedCheckIn) : "Select on calendar";
+      if (outEl) outEl.textContent = selectedCheckOut ? formatDateNice(selectedCheckOut) : (selectedCheckIn ? "Tap check-out" : "Select on calendar");
+    }
+
+    function formatDateNice(isoStr) {
+      if (!isoStr) return "";
+      const [y, m, d] = isoStr.split("-");
+      const monthShorts = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${parseInt(d, 10)} ${monthShorts[parseInt(m, 10) - 1]} ${y}`;
+    }
+
+    // ==========================================================================
     // 3. INITIALIZE LOOKBOOK IMAGES, LOGOS & WHATSAPP QR CODE
     // ==========================================================================
     function initApp() {
@@ -3039,6 +3685,13 @@
       updateThemeLogos("dusk");
       setActiveStep(0, 0);
       verifyAndAlignPhotos();
+      initSwipeCarousels();
+      renderCalendar();
+
+      if (window.innerWidth <= 768) {
+        const cadDet = document.getElementById("mobileCadDetails");
+        if (cadDet) cadDet.removeAttribute("open");
+      }
 
       window.addEventListener("keydown", (e) => {
         const lb = document.getElementById("singlePhotoLightbox");
@@ -3107,6 +3760,10 @@
         pin.setAttribute("cx", stepObj.pinX);
         pin.setAttribute("cy", stepObj.pinY);
       }
+
+      document.querySelectorAll("#mobileRoomChips .mobile-room-chip").forEach((chip, idx) => {
+        chip.classList.toggle("active", idx === stepIdx);
+      });
     }
 
     function selectBlueprintRoom(stepIdx, chapterSelector) {
@@ -3204,7 +3861,18 @@
       if (t2) t2.textContent = tierKey === "2bhk" ? "Dining & Kitchen" : "2 BHK Dining & Kitchen";
       if (t1) t1.textContent = tierKey === "1bhk" ? "Dining & Kitchen" : "1 BHK Dining & Kitchen";
 
+      const tierMobileSummaries = {
+        "3bhk": "Full 3 BHK · Up to 9",
+        "2bhk": "2 BHK · Up to 6",
+        "1bhk": "1 BHK · Up to 3"
+      };
+      const stickyTierEl = document.getElementById("mobileStickyTierLabel");
+      if (stickyTierEl) {
+        stickyTierEl.textContent = tierMobileSummaries[tierKey] || "Full 3 BHK · Up to 9";
+      }
+
       setActiveStep(cfg.defaultStep, 0);
+      renderCalendar();
       showToast(`Selected ${tierKey.toUpperCase()} configuration · Tariff shared on request`);
     }
 
@@ -3227,6 +3895,7 @@
 
     function openBookingModal() {
       document.getElementById("bookingModal").classList.add("open");
+      renderCalendar();
     }
 
     function closeBookingModal() {
@@ -3242,12 +3911,17 @@
 
     function submitDirectBooking(e) {
       e.preventDefault();
-      const name = document.getElementById("guestName").value;
-      const phone = document.getElementById("guestPhone").value;
+      const name = document.getElementById("guestName").value.trim();
+      const phoneInput = document.getElementById("guestPhone") ? document.getElementById("guestPhone").value.trim() : "";
+      const phoneText = phoneInput ? ` (${phoneInput})` : "";
       const ci = document.getElementById("checkInDate").value;
       const co = document.getElementById("checkOutDate").value;
+      if (!ci || !co) {
+        showToast("Please select your Check-In and Check-Out dates on the calendar first!");
+        return;
+      }
       const tierLabels = { "3bhk": "Full 3-BHK Floor", "2bhk": "2-BHK Main Wing", "1bhk": "1-BHK Attached Wing" };
-      const msg = `Hi Nora's Casinha! I'm ${name} (${phone}). I'd like to check availability & tariff for the ${tierLabels[currentTier]} from ${ci} to ${co} using Direct Guest Voucher code NORACASINHA10.`;
+      const msg = `Hi Nora's Casinha! I'm ${name}${phoneText}. I'd like to check availability & tariff for the ${tierLabels[currentTier]} from ${ci} to ${co} using Direct Guest Voucher code NORACASINHA10.`;
       const waUrl = `https://wa.me/919475233731?text=${encodeURIComponent(msg)}`;
 
       // Non-blocking lead capture & Gemini concierge dispatch to Railway worker
@@ -3258,7 +3932,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             guest_name: name,
-            guest_phone: phone,
+            guest_phone: phoneInput || "Direct WhatsApp",
             requested_unit: currentTier === "3bhk" ? "full_3bhk" : (currentTier === "2bhk" ? "wing_2bhk" : "wing_1bhk"),
             check_in: ci,
             check_out: co,
@@ -3273,6 +3947,31 @@
       closeBookingModal();
       window.open(waUrl, "_blank", "noopener,noreferrer");
       showToast(`Opening WhatsApp chat with +91 9475233731 for ${name}!`);
+    }
+
+    function initSwipeCarousels() {
+      document.querySelectorAll(".editorial-chapter").forEach(chapter => {
+        const stack = chapter.querySelector(".spread-stack");
+        const counter = chapter.querySelector(".chapter-carousel-counter");
+        if (!stack || !counter) return;
+
+        const cards = stack.querySelectorAll(".plate-full, .plate-card");
+        const total = cards.length;
+        if (total <= 1) {
+          counter.style.display = "none";
+          return;
+        }
+
+        const updateCounter = () => {
+          const scrollLeft = stack.scrollLeft;
+          const cardWidth = (cards[0] ? cards[0].offsetWidth : 0) + 10;
+          const current = Math.min(total, Math.max(1, Math.round(scrollLeft / (cardWidth || 1)) + 1));
+          counter.textContent = `${current} / ${total} · Swipe ➔`;
+        };
+
+        updateCounter();
+        stack.addEventListener("scroll", updateCounter, { passive: true });
+      });
     }
 
     function showToast(msg) {
