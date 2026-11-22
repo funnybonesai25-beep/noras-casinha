@@ -1965,6 +1965,7 @@
       currentAuthUser = email;
       const sessionData = {
         email: email,
+        passkey: pass,
         timestamp: Date.now(),
         verified: true
       };
@@ -3242,7 +3243,7 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
           const data = JSON.parse(saved);
           return {
             "x-admin-email": data.email || "",
-            "x-admin-passkey": MASTER_PASSKEY
+            "x-admin-passkey": data.passkey || MASTER_PASSKEY
           };
         }
       } catch (e) {}
