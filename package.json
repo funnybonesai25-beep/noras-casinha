@@ -4,5 +4,8 @@
   "private": true,
   "scripts": {
     "build": "node build.js"
+  },
+  "engines": {
+    "node": "20.x"
   }
 }

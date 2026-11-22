@@ -1,4 +1,9 @@
 worker/
+scripts/
+tests/
+supabase/
+n8n/
 Dockerfile
 Procfile
-n8n/
+*.py
+requirements*.txt
