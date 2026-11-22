@@ -189,7 +189,8 @@ export default async function handler(req, res) {
     let syncResult = { sync_triggered: false };
 
     if (triggerSync) {
-      const webhookUrl = process.env.N8N_SYNC_WEBHOOK_URL;
+      const webhookUrl = process.env.N8N_SYNC_WEBHOOK_URL || process.env.NBN_SYNC_WEBHOOK_URL;
+      const webhookSecret = process.env.N8N_SYNC_SECRET || process.env.NBN_SYNC_SECRET;
       if (!webhookUrl) {
         syncResult = {
           sync_triggered: false,
@@ -198,8 +199,8 @@ export default async function handler(req, res) {
       } else {
         try {
           const syncHeaders = { "Content-Type": "application/json" };
-          if (process.env.N8N_SYNC_SECRET) {
-            syncHeaders["x-sync-secret"] = process.env.N8N_SYNC_SECRET;
+          if (webhookSecret) {
+            syncHeaders["x-sync-secret"] = webhookSecret;
           }
 
           const controller = new AbortController();
