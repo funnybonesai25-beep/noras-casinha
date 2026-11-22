@@ -16,10 +16,7 @@
       "name": "Every 3 Minutes",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [
-        220,
-        300
-      ]
+      "position": [220, 300]
     },
     {
       "parameters": {
@@ -32,16 +29,13 @@
       "name": "Webhook Trigger",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [
-        220,
-        500
-      ],
+      "position": [220, 500],
       "webhookId": "trigger-ota-sync"
     },
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.SUPABASE_URL }}/rest/v1/ota_feed_settings?id=eq.1&select=*",
+        "url": "={{ ($env.SUPABASE_URL || 'https://lpcpsnhgvziydhgvjnlb.supabase.co').replace(/\\/$/, '') }}/rest/v1/ota_feed_settings?id=eq.1&select=*",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -63,30 +57,22 @@
       "name": "Fetch Feed Settings",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        480,
-        400
-      ],
+      "position": [480, 400],
       "continueOnFail": true
     },
     {
       "parameters": {
-        "mode": "raw",
-        "jsonOutput": "={{ (() => {\n  const data = Array.isArray($json) ? $json[0] : ($json.data ? $json.data[0] : $json);\n  return JSON.stringify({\n    supabase_url: $env.SUPABASE_URL || '',\n    supabase_key: $env.SUPABASE_KEY || '',\n    airbnb_3bhk_url: data?.airbnb_3bhk_url || '',\n    airbnb_2bhk_url: data?.airbnb_2bhk_url || '',\n    airbnb_1bhk_url: data?.airbnb_1bhk_url || '',\n    agoda_3bhk_url: data?.agoda_3bhk_url || '',\n    wandrtravel_2bhk_url: data?.wandrtravel_2bhk_url || ''\n  });\n})() }}",
-        "options": {}
+        "jsCode": "// Extract feed settings row from Supabase response\nconst inputData = $input.first()?.json;\nlet row = {};\nif (Array.isArray(inputData)) {\n  row = inputData[0] || {};\n} else if (inputData && !inputData.error) {\n  row = inputData;\n}\n\nconst supabaseUrl = ($env.SUPABASE_URL || 'https://lpcpsnhgvziydhgvjnlb.supabase.co').replace(/\\/$/, '');\nconst supabaseKey = $env.SUPABASE_KEY || '';\n\nreturn [{\n  json: {\n    supabase_url: supabaseUrl,\n    supabase_key: supabaseKey,\n    airbnb_3bhk_url: row.airbnb_3bhk_url || '',\n    airbnb_2bhk_url: row.airbnb_2bhk_url || '',\n    airbnb_1bhk_url: row.airbnb_1bhk_url || '',\n    agoda_3bhk_url: row.agoda_3bhk_url || '',\n    wandrtravel_2bhk_url: row.wandrtravel_2bhk_url || ''\n  }\n}];"
       },
       "id": "node-set-variables",
       "name": "Set Feed URLs",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        700,
-        400
-      ]
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 400]
     },
     {
       "parameters": {
-        "url": "={{ $json.airbnb_3bhk_url }}",
+        "url": "={{ $('Set Feed URLs').first().json.airbnb_3bhk_url || $('Set Feed URLs').first().json.supabase_url }}",
         "options": {
           "timeout": 15000,
           "response": {
@@ -100,16 +86,13 @@
       "name": "Fetch Airbnb 3 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        920,
-        400
-      ],
+      "position": [920, 400],
       "continueOnFail": true,
       "executeOnce": true
     },
     {
       "parameters": {
-        "url": "={{ $('Set Feed URLs').first().json.airbnb_2bhk_url }}",
+        "url": "={{ $('Set Feed URLs').first().json.airbnb_2bhk_url || $('Set Feed URLs').first().json.supabase_url }}",
         "options": {
           "timeout": 15000,
           "response": {
@@ -123,16 +106,13 @@
       "name": "Fetch Airbnb 2 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        1120,
-        400
-      ],
+      "position": [1120, 400],
       "continueOnFail": true,
       "executeOnce": true
     },
     {
       "parameters": {
-        "url": "={{ $('Set Feed URLs').first().json.airbnb_1bhk_url }}",
+        "url": "={{ $('Set Feed URLs').first().json.airbnb_1bhk_url || $('Set Feed URLs').first().json.supabase_url }}",
         "options": {
           "timeout": 15000,
           "response": {
@@ -146,16 +126,13 @@
       "name": "Fetch Airbnb 1 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        1320,
-        400
-      ],
+      "position": [1320, 400],
       "continueOnFail": true,
       "executeOnce": true
     },
     {
       "parameters": {
-        "url": "={{ $('Set Feed URLs').first().json.agoda_3bhk_url }}",
+        "url": "={{ $('Set Feed URLs').first().json.agoda_3bhk_url || $('Set Feed URLs').first().json.supabase_url }}",
         "options": {
           "timeout": 15000,
           "response": {
@@ -169,16 +146,13 @@
       "name": "Fetch Agoda 3 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        1520,
-        400
-      ],
+      "position": [1520, 400],
       "continueOnFail": true,
       "executeOnce": true
     },
     {
       "parameters": {
-        "url": "={{ $('Set Feed URLs').first().json.wandrtravel_2bhk_url }}",
+        "url": "={{ $('Set Feed URLs').first().json.wandrtravel_2bhk_url || $('Set Feed URLs').first().json.supabase_url }}",
         "options": {
           "timeout": 15000,
           "response": {
@@ -192,10 +166,7 @@
       "name": "Fetch WandrTravel 2 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        1720,
-        400
-      ],
+      "position": [1720, 400],
       "continueOnFail": true,
       "executeOnce": true
     },
@@ -207,10 +178,7 @@
       "name": "Parse iCal Events",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        1940,
-        400
-      ]
+      "position": [1940, 400]
     },
     {
       "parameters": {
@@ -246,10 +214,7 @@
       "name": "Upsert to Supabase",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        2160,
-        400
-      ]
+      "position": [2160, 400]
     },
     {
       "parameters": {
@@ -285,10 +250,7 @@
       "name": "Update Sync Telemetry",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        2380,
-        400
-      ],
+      "position": [2380, 400],
       "continueOnFail": true
     },
     {
@@ -301,10 +263,7 @@
       "name": "Webhook Response",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [
-        2600,
-        500
-      ]
+      "position": [2600, 500]
     }
   ],
   "connections": {
