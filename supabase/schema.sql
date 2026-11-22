@@ -358,9 +358,12 @@ INSERT INTO ota_feed_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
 
 ALTER TABLE ota_feed_settings ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Service role full access on ota_feed_settings"
+DROP POLICY IF EXISTS "Service role full access on ota_feed_settings" ON ota_feed_settings;
+DROP POLICY IF EXISTS "Allow API access on ota_feed_settings" ON ota_feed_settings;
+
+CREATE POLICY "Allow API access on ota_feed_settings"
   ON ota_feed_settings FOR ALL
-  TO service_role
+  TO anon, authenticated, service_role
   USING (true)
   WITH CHECK (true);
 

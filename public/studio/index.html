@@ -3346,7 +3346,7 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
         if (resp.status === 401) {
           result.style.display = "inline";
           result.style.color = "var(--accent-danger)";
-          result.textContent = "⛔ Authentication failed.";
+          result.textContent = `❌ ${data.error || "Authentication failed."}`;
           return;
         }
 
