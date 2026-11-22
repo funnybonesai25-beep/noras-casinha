@@ -4,11 +4,6 @@
   "buildCommand": "node build.js",
   "outputDirectory": "public",
   "cleanUrls": true,
-  "functions": {
-    "api/**/*.js": {
-      "runtime": "nodejs20.x"
-    }
-  },
   "rewrites": [
     {
       "source": "/ical/:unit",
