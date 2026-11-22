@@ -212,11 +212,41 @@ export default async function handler(req, res) {
           const webhookResp = await fetch(webhookUrl, {
             method: "POST",
             headers: syncHeaders,
-            body: JSON.stringify({ triggered_by: auth.email, timestamp: new Date().toISOString() }),
+            body: JSON.stringify({
+              triggered_by: auth.email,
+              timestamp: new Date().toISOString(),
+              ...upsertData
+            }),
             signal: controller.signal
           });
 
           clearTimeout(timeout);
+
+          let syncCount = 0;
+          let syncStatus = "success";
+
+          if (webhookResp.ok) {
+            try {
+              const wData = await webhookResp.json();
+              if (typeof wData.bookings_synced === "number") syncCount = wData.bookings_synced;
+              if (wData.status) syncStatus = wData.status;
+            } catch (e) {}
+
+            // Write sync telemetry directly to Supabase so admin status cards update in real time
+            try {
+              await fetch(`${supabaseUrl}/rest/v1/ota_feed_settings?id=eq.1`, {
+                method: "PATCH",
+                headers,
+                body: JSON.stringify({
+                  last_synced_at: new Date().toISOString(),
+                  last_sync_status: syncStatus,
+                  last_sync_count: syncCount
+                })
+              });
+            } catch (e) {
+              console.warn("Failed to patch ota_feed_settings telemetry:", e);
+            }
+          }
 
           syncResult = {
             sync_triggered: true,

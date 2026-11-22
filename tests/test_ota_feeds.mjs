@@ -217,7 +217,7 @@ await runTest("POST with trigger_sync: true saves and calls n8n webhook", async 
     assert.strictEqual(res.body.saved, true);
     assert.strictEqual(res.body.sync_triggered, true);
     assert.strictEqual(res.body.webhook_status, 200);
-    assert.strictEqual(fetchCalls.length, 2);
+    assert.strictEqual(fetchCalls.length, 3); // 1. upsert, 2. webhook, 3. telemetry patch
   } finally {
     global.fetch = originalFetch;
     delete process.env.N8N_SYNC_WEBHOOK_URL;

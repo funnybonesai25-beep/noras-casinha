@@ -1413,7 +1413,7 @@
           <h2>OTA Calendar Feed Sync</h2>
           <p>Manage iCal feed URLs for Airbnb, Agoda, and WandrTravel. Changes are stored in Supabase and picked up automatically by the n8n sync engine.</p>
         </div>
-        <button id="btnRefreshSyncStatus" class="btn btn-outline" onclick="loadOtaSyncStatus()">
+        <button id="btnRefreshSyncStatus" class="btn btn-outline" onclick="loadOtaSyncStatus(true)">
           <span>🔄</span> Refresh Status
         </button>
       </div>
@@ -3250,10 +3250,10 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
       return null;
     }
 
-    async function loadOtaSyncStatus() {
+    async function loadOtaSyncStatus(isManual = false) {
       const authHeaders = getAdminAuthHeaders();
       if (!authHeaders) {
-        showToast("Please sign in first to view OTA sync status.");
+        if (isManual) showToast("Please sign in first to view OTA sync status.");
         return;
       }
 
@@ -3297,11 +3297,16 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
         const statusMap = {
           "never_synced": "⬜ Never Synced",
           "success": "✅ Success",
+          "sync_complete": "✅ Success",
           "error": "❌ Error",
           "running": "🔄 Running"
         };
         syncStatus.textContent = statusMap[data.last_sync_status] || data.last_sync_status || "—";
         syncCount.textContent = data.last_sync_count != null ? `${data.last_sync_count} Bookings` : "—";
+
+        if (isManual) {
+          showToast("Sync status updated from Supabase.");
+        }
 
       } catch (err) {
         console.error("[OTA Sync] Load error:", err);
@@ -3380,7 +3385,8 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
         }
 
         // Refresh status after save
-        setTimeout(loadOtaSyncStatus, 1500);
+        loadOtaSyncStatus();
+        setTimeout(loadOtaSyncStatus, 2500);
 
       } catch (err) {
         spinner.style.display = "none";
