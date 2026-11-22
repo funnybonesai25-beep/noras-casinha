@@ -5,6 +5,7 @@
 import assert from "node:assert";
 
 // Mock environment variables
+process.env.NODE_ENV = "test";
 process.env.ADMIN_PASSKEY = "norasgoa2026";
 process.env.SUPABASE_URL = "https://mock.supabase.co";
 process.env.SUPABASE_KEY = "mock-service-role-key";

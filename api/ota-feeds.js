@@ -189,7 +189,10 @@ export default async function handler(req, res) {
     let syncResult = { sync_triggered: false };
 
     if (triggerSync) {
-      const webhookUrl = process.env.N8N_SYNC_WEBHOOK_URL || process.env.NBN_SYNC_WEBHOOK_URL;
+      const defaultWebhook = process.env.NODE_ENV === "test"
+        ? ""
+        : "https://n8n.srv1210682.hstgr.cloud/webhook/trigger-ota-sync";
+      const webhookUrl = process.env.N8N_SYNC_WEBHOOK_URL || process.env.NBN_SYNC_WEBHOOK_URL || defaultWebhook;
       const webhookSecret = process.env.N8N_SYNC_SECRET || process.env.NBN_SYNC_SECRET;
       if (!webhookUrl) {
         syncResult = {
