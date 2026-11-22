@@ -23,119 +23,209 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "httpMethod": "POST",
+        "path": "trigger-ota-sync",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        500
+      ],
+      "webhookId": "trigger-ota-sync"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/ota_feed_settings?id=eq.1&select=*",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
             {
-              "name": "supabase_url",
-              "value": "={{ $env.SUPABASE_URL || 'https://your-project.supabase.co' }}"
+              "name": "apikey",
+              "value": "={{ $env.SUPABASE_KEY }}"
             },
             {
-              "name": "supabase_key",
-              "value": "={{ $env.SUPABASE_KEY || 'your-service-role-key' }}"
-            },
-            {
-              "name": "airbnb_3bhk_url",
-              "value": "={{ $env.AIRBNB_3BHK_ICAL_URL || '' }}"
-            },
-            {
-              "name": "agoda_3bhk_url",
-              "value": "={{ $env.AGODA_3BHK_ICAL_URL || '' }}"
-            },
-            {
-              "name": "wandrtravel_2bhk_url",
-              "value": "={{ $env.WANDRTRAVEL_2BHK_ICAL_URL || '' }}"
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SUPABASE_KEY }}"
             }
           ]
         },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "node-fetch-feed-settings",
+      "name": "Fetch Feed Settings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        400
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ (() => {\n  const data = Array.isArray($json) ? $json[0] : ($json.data ? $json.data[0] : $json);\n  return JSON.stringify({\n    supabase_url: $env.SUPABASE_URL || '',\n    supabase_key: $env.SUPABASE_KEY || '',\n    airbnb_3bhk_url: data?.airbnb_3bhk_url || '',\n    airbnb_2bhk_url: data?.airbnb_2bhk_url || '',\n    airbnb_1bhk_url: data?.airbnb_1bhk_url || '',\n    agoda_3bhk_url: data?.agoda_3bhk_url || '',\n    wandrtravel_2bhk_url: data?.wandrtravel_2bhk_url || ''\n  });\n})() }}",
         "options": {}
       },
-      "id": "node-set-credentials",
-      "name": "Set Environment Variables",
+      "id": "node-set-variables",
+      "name": "Set Feed URLs",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.2,
+      "typeVersion": 3.4,
       "position": [
-        440,
-        300
+        700,
+        400
       ]
     },
     {
       "parameters": {
         "url": "={{ $json.airbnb_3bhk_url }}",
         "options": {
-          "timeout": 10000
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
         }
       },
-      "id": "node-fetch-airbnb",
+      "id": "node-fetch-airbnb-3bhk",
       "name": "Fetch Airbnb 3 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        680,
-        180
+        920,
+        400
       ],
-      "continueOnFail": true
+      "continueOnFail": true,
+      "executeOnce": true
     },
     {
       "parameters": {
-        "url": "={{ $('Set Environment Variables').item.json.agoda_3bhk_url }}",
+        "url": "={{ $('Set Feed URLs').first().json.airbnb_2bhk_url }}",
         "options": {
-          "timeout": 10000
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
         }
       },
-      "id": "node-fetch-agoda",
+      "id": "node-fetch-airbnb-2bhk",
+      "name": "Fetch Airbnb 2 BHK",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        400
+      ],
+      "continueOnFail": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Set Feed URLs').first().json.airbnb_1bhk_url }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "node-fetch-airbnb-1bhk",
+      "name": "Fetch Airbnb 1 BHK",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        400
+      ],
+      "continueOnFail": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Set Feed URLs').first().json.agoda_3bhk_url }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "node-fetch-agoda-3bhk",
       "name": "Fetch Agoda 3 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        680,
-        340
+        1520,
+        400
       ],
-      "continueOnFail": true
+      "continueOnFail": true,
+      "executeOnce": true
     },
     {
       "parameters": {
-        "url": "={{ $('Set Environment Variables').item.json.wandrtravel_2bhk_url }}",
+        "url": "={{ $('Set Feed URLs').first().json.wandrtravel_2bhk_url }}",
         "options": {
-          "timeout": 10000
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
         }
       },
-      "id": "node-fetch-wandrtravel",
+      "id": "node-fetch-wandrtravel-2bhk",
       "name": "Fetch WandrTravel 2 BHK",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        680,
-        500
+        1720,
+        400
       ],
-      "continueOnFail": true
+      "continueOnFail": true,
+      "executeOnce": true
     },
     {
       "parameters": {
-        "jsCode": "// ==========================================================================\n// PARSE RFC 5545 iCAL FEEDS INTO STRUCTURED BOOKING RECORDS\n// ==========================================================================\nfunction parseIcsText(icsText, unit, source) {\n  if (!icsText || typeof icsText !== 'string' || !icsText.includes('BEGIN:VEVENT')) {\n    return [];\n  }\n\n  const bookings = [];\n  const eventBlocks = icsText.split('BEGIN:VEVENT');\n\n  for (let i = 1; i < eventBlocks.length; i++) {\n    const block = eventBlocks[i].split('END:VEVENT')[0];\n    let uid = null;\n    let dtstart = null;\n    let dtend = null;\n    let summary = 'OTA Reservation';\n\n    const lines = block.split(/\\r?\\n/);\n    for (const line of lines) {\n      if (line.startsWith('UID:')) uid = line.substring(4).trim();\n      if (line.startsWith('SUMMARY:')) summary = line.substring(8).trim();\n      if (line.startsWith('DTSTART')) {\n        const parts = line.split(':');\n        if (parts.length > 1) dtstart = parts[1].trim().slice(0, 8);\n      }\n      if (line.startsWith('DTEND')) {\n        const parts = line.split(':');\n        if (parts.length > 1) dtend = parts[1].trim().slice(0, 8);\n      }\n    }\n\n    if (uid && dtstart && dtend) {\n      const checkIn = `${dtstart.slice(0, 4)}-${dtstart.slice(4, 6)}-${dtstart.slice(6, 8)}`;\n      const checkOut = `${dtend.slice(0, 4)}-${dtend.slice(4, 6)}-${dtend.slice(6, 8)}`;\n      \n      bookings.push({\n        unit: unit,\n        check_in: checkIn,\n        check_out: checkOut,\n        guest_name: `${source.toUpperCase()} Guest`,\n        source: source,\n        external_uid: uid,\n        status: 'confirmed',\n        notes: summary\n      });\n    }\n  }\n\n  return bookings;\n}\n\nconst allParsed = [];\n\ntry {\n  const airbnbRaw = $('Fetch Airbnb 3 BHK').first()?.json?.data || $('Fetch Airbnb 3 BHK').first()?.json || '';\n  if (typeof airbnbRaw === 'string') {\n    allParsed.push(...parseIcsText(airbnbRaw, 'full_3bhk', 'airbnb'));\n  }\n} catch (e) {}\n\ntry {\n  const agodaRaw = $('Fetch Agoda 3 BHK').first()?.json?.data || $('Fetch Agoda 3 BHK').first()?.json || '';\n  if (typeof agodaRaw === 'string') {\n    allParsed.push(...parseIcsText(agodaRaw, 'full_3bhk', 'agoda'));\n  }\n} catch (e) {}\n\ntry {\n  const wandrRaw = $('Fetch WandrTravel 2 BHK').first()?.json?.data || $('Fetch WandrTravel 2 BHK').first()?.json || '';\n  if (typeof wandrRaw === 'string') {\n    allParsed.push(...parseIcsText(wandrRaw, 'wing_2bhk', 'wandrtravel'));\n  }\n} catch (e) {}\n\n// Return formatted items for Supabase batch upsert\nif (allParsed.length === 0) {\n  return [];\n}\n\nreturn allParsed.map(b => ({ json: b }));"
+        "jsCode": "// ==========================================================================\n// ROBUST RFC 5545 iCAL PARSER — Unfolds multi-line fields per RFC 5545 §3.1\n// ==========================================================================\nfunction parseIcsText(icsText, unit, source) {\n  if (!icsText || typeof icsText !== 'string' || !icsText.includes('BEGIN:VEVENT')) {\n    return [];\n  }\n\n  // RFC 5545 line unfolding: lines starting with space/tab are continuations\n  const unfolded = icsText.replace(/\\r?\\n[ \\t]/g, '');\n\n  const bookings = [];\n  const eventBlocks = unfolded.split('BEGIN:VEVENT');\n\n  for (let i = 1; i < eventBlocks.length; i++) {\n    const block = eventBlocks[i].split('END:VEVENT')[0];\n    let uid = null;\n    let dtstart = null;\n    let dtend = null;\n    let summary = 'OTA Reservation';\n\n    const lines = block.split(/\\r?\\n/);\n    for (const line of lines) {\n      if (line.startsWith('UID:')) uid = line.substring(4).trim();\n      if (line.startsWith('SUMMARY:')) summary = line.substring(8).trim();\n      if (line.startsWith('DTSTART')) {\n        const parts = line.split(':');\n        if (parts.length > 1) dtstart = parts[parts.length - 1].trim().slice(0, 8);\n      }\n      if (line.startsWith('DTEND')) {\n        const parts = line.split(':');\n        if (parts.length > 1) dtend = parts[parts.length - 1].trim().slice(0, 8);\n      }\n    }\n\n    if (uid && dtstart && dtend) {\n      const checkIn = `${dtstart.slice(0, 4)}-${dtstart.slice(4, 6)}-${dtstart.slice(6, 8)}`;\n      const checkOut = `${dtend.slice(0, 4)}-${dtend.slice(4, 6)}-${dtend.slice(6, 8)}`;\n\n      bookings.push({\n        unit: unit,\n        check_in: checkIn,\n        check_out: checkOut,\n        guest_name: `${source.toUpperCase()} Guest`,\n        source: source,\n        external_uid: `${source}_${uid}`,\n        status: 'confirmed',\n        notes: summary\n      });\n    }\n  }\n\n  return bookings;\n}\n\n// Feed config: [nodeName, unit, source]\nconst feeds = [\n  ['Fetch Airbnb 3 BHK',       'full_3bhk',  'airbnb'],\n  ['Fetch Airbnb 2 BHK',       'wing_2bhk',  'airbnb'],\n  ['Fetch Airbnb 1 BHK',       'wing_1bhk',  'airbnb'],\n  ['Fetch Agoda 3 BHK',        'full_3bhk',  'agoda'],\n  ['Fetch WandrTravel 2 BHK',  'wing_2bhk',  'wandrtravel']\n];\n\nconst allParsed = [];\n\nfor (const [nodeName, unit, source] of feeds) {\n  try {\n    const nodeData = $(nodeName).first();\n    const raw = nodeData?.json?.data || nodeData?.json || '';\n    if (typeof raw === 'string' && raw.length > 0) {\n      allParsed.push(...parseIcsText(raw, unit, source));\n    }\n  } catch (e) {\n    // Node had no data or was skipped (empty URL) — continue\n  }\n}\n\n// If no bookings, return empty array so Supabase node is skipped cleanly\nif (allParsed.length === 0) {\n  return [];\n}\n\nreturn allParsed.map(b => ({ json: b }));"
       },
       "id": "node-parse-ical",
       "name": "Parse iCal Events",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        940,
-        340
+        1940,
+        400
       ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $('Set Environment Variables').first().json.supabase_url.replace(/\\/$/, '') }}/rest/v1/bookings?on_conflict=external_uid",
+        "url": "={{ $('Set Feed URLs').first().json.supabase_url.replace(/\\/$/, '') }}/rest/v1/bookings?on_conflict=external_uid",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "apikey",
-              "value": "={{ $('Set Environment Variables').first().json.supabase_key }}"
+              "value": "={{ $('Set Feed URLs').first().json.supabase_key }}"
             },
             {
               "name": "Authorization",
-              "value": "=Bearer {{ $('Set Environment Variables').first().json.supabase_key }}"
+              "value": "=Bearer {{ $('Set Feed URLs').first().json.supabase_key }}"
             },
             {
               "name": "Prefer",
@@ -157,8 +247,63 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1180,
-        340
+        2160,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Set Feed URLs').first().json.supabase_url.replace(/\\/$/, '') }}/rest/v1/ota_feed_settings?id=eq.1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $('Set Feed URLs').first().json.supabase_key }}"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Set Feed URLs').first().json.supabase_key }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Prefer",
+              "value": "return=minimal"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ last_synced_at: new Date().toISOString(), last_sync_status: 'success', last_sync_count: $('Parse iCal Events').all().length }) }}",
+        "options": {}
+      },
+      "id": "node-sync-telemetry",
+      "name": "Update Sync Telemetry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2380,
+        400
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'sync_complete', bookings_synced: $('Parse iCal Events').all().length, timestamp: new Date().toISOString() }) }}",
+        "options": {}
+      },
+      "id": "node-webhook-response",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2600,
+        500
       ]
     }
   ],
@@ -167,28 +312,40 @@
       "main": [
         [
           {
-            "node": "Set Environment Variables",
+            "node": "Fetch Feed Settings",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Set Environment Variables": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Feed Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Feed Settings": {
+      "main": [
+        [
+          {
+            "node": "Set Feed URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Feed URLs": {
       "main": [
         [
           {
             "node": "Fetch Airbnb 3 BHK",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Fetch Agoda 3 BHK",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Fetch WandrTravel 2 BHK",
             "type": "main",
             "index": 0
           }
@@ -199,7 +356,29 @@
       "main": [
         [
           {
-            "node": "Parse iCal Events",
+            "node": "Fetch Airbnb 2 BHK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Airbnb 2 BHK": {
+      "main": [
+        [
+          {
+            "node": "Fetch Airbnb 1 BHK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Airbnb 1 BHK": {
+      "main": [
+        [
+          {
+            "node": "Fetch Agoda 3 BHK",
             "type": "main",
             "index": 0
           }
@@ -210,7 +389,7 @@
       "main": [
         [
           {
-            "node": "Parse iCal Events",
+            "node": "Fetch WandrTravel 2 BHK",
             "type": "main",
             "index": 0
           }
@@ -238,10 +417,31 @@
           }
         ]
       ]
+    },
+    "Upsert to Supabase": {
+      "main": [
+        [
+          {
+            "node": "Update Sync Telemetry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sync Telemetry": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
     "executionOrder": "v1"
   }
 }
-

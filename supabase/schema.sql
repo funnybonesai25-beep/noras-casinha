@@ -339,3 +339,28 @@ WITH CHECK (
   auth.jwt() ->> 'email' IN (SELECT email FROM admin_whitelist)
 );
 
+-- 9. OTA FEED SETTINGS TABLE (Single-Row Config for n8n Dynamic URL Lookup)
+CREATE TABLE IF NOT EXISTS ota_feed_settings (
+  id                  INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  airbnb_3bhk_url     TEXT DEFAULT '',
+  airbnb_2bhk_url     TEXT DEFAULT '',
+  airbnb_1bhk_url     TEXT DEFAULT '',
+  agoda_3bhk_url      TEXT DEFAULT '',
+  wandrtravel_2bhk_url TEXT DEFAULT '',
+  last_synced_at      TIMESTAMPTZ,
+  last_sync_status    TEXT DEFAULT 'never_synced',
+  last_sync_count     INTEGER DEFAULT 0,
+  updated_by          TEXT,
+  updated_at          TIMESTAMPTZ DEFAULT NOW()
+);
+
+INSERT INTO ota_feed_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+ALTER TABLE ota_feed_settings ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Service role full access on ota_feed_settings"
+  ON ota_feed_settings FOR ALL
+  TO service_role
+  USING (true)
+  WITH CHECK (true);
+

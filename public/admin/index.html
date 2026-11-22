@@ -1260,6 +1260,9 @@
       <button class="nav-tab-btn" data-target="view-manifest">
         <span>📄</span> Code Sync & JSON
       </button>
+      <button class="nav-tab-btn" data-target="view-ota-sync">
+        <span>📡</span> OTA Calendar Sync
+      </button>
     </nav>
 
     <div class="top-actions">
@@ -1398,6 +1401,97 @@
       </div>
       <div class="bay-container">
         <pre id="manifestCodeBlock" style="font-family: monospace; font-size: 0.82rem; color: #E6DDD5; overflow-x: auto; max-height: 500px;"></pre>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 5: OTA CALENDAR SYNC — Feed URL Manager & Sync Trigger
+         ========================================================================= -->
+    <section id="view-ota-sync" class="view-panel">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2>OTA Calendar Feed Sync</h2>
+          <p>Manage iCal feed URLs for Airbnb, Agoda, and WandrTravel. Changes are stored in Supabase and picked up automatically by the n8n sync engine.</p>
+        </div>
+        <button id="btnRefreshSyncStatus" class="btn btn-outline" onclick="loadOtaSyncStatus()">
+          <span>🔄</span> Refresh Status
+        </button>
+      </div>
+
+      <!-- Sync Status Bar -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+        <div class="metric-card accent-cyan">
+          <div class="metric-title">Last Synced</div>
+          <div class="metric-value" id="otaLastSynced" style="font-size: 1.1rem;">—</div>
+        </div>
+        <div class="metric-card accent-green">
+          <div class="metric-title">Sync Status</div>
+          <div class="metric-value" id="otaSyncStatus" style="font-size: 1.1rem;">—</div>
+        </div>
+        <div class="metric-card accent-gold">
+          <div class="metric-title">Bookings Synced</div>
+          <div class="metric-value" id="otaSyncCount" style="font-size: 1.1rem;">—</div>
+        </div>
+      </div>
+
+      <!-- Feed URL Inputs -->
+      <div class="bay-container" style="padding: 1.5rem;">
+        <div style="display: grid; gap: 1.25rem;">
+
+          <div>
+            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
+              Airbnb Full 3 BHK (.ics)
+            </label>
+            <input type="url" id="otaAirbnb3bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." 
+              style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
+          </div>
+
+          <div>
+            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
+              Airbnb 2 BHK Wing (.ics)
+            </label>
+            <input type="url" id="otaAirbnb2bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." 
+              style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
+          </div>
+
+          <div>
+            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
+              Airbnb 1 BHK Wing (.ics)
+            </label>
+            <input type="url" id="otaAirbnb1bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." 
+              style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
+          </div>
+
+          <div>
+            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
+              Agoda 3 BHK (.ics)
+            </label>
+            <input type="url" id="otaAgoda3bhk" placeholder="https://ycs.agoda.com/en-us/calendar/ical/..." 
+              style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
+          </div>
+
+          <div>
+            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
+              WandrTravel 2 BHK (.ics)
+            </label>
+            <input type="url" id="otaWandrtravel2bhk" placeholder="https://www.wandrtravel.com/ical/..." 
+              style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; align-items: center;">
+          <button id="btnSaveLinksOnly" class="btn btn-outline" onclick="saveOtaFeeds(false)" style="font-size: 0.88rem;">
+            <span>💾</span> Save Links Only
+          </button>
+          <button id="btnSaveAndSync" class="btn btn-primary" onclick="saveOtaFeeds(true)" style="font-size: 0.88rem;">
+            <span>🚀</span> Save & Sync Now
+          </button>
+          <span id="otaActionSpinner" style="display: none; color: var(--terracotta); font-size: 0.85rem;">
+            ⏳ Processing...
+          </span>
+          <span id="otaActionResult" style="display: none; font-size: 0.85rem;"></span>
+        </div>
       </div>
     </section>
 
@@ -3117,6 +3211,11 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
         btn.classList.add("active");
         const target = btn.getAttribute("data-target");
         document.getElementById(target).classList.add("active");
+
+        // Auto-load OTA sync status when switching to that tab
+        if (target === "view-ota-sync") {
+          loadOtaSyncStatus();
+        }
       });
     });
 
@@ -3132,6 +3231,164 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
         alert(`✅ Pre-deploy Guardrail Passed:\n\n• ${active.length} / ${MAX_TOTAL_SLOTS} active gallery slots verified\n• 3:2 Native aspect ratio locked\n• 0 duplicate conflicts\n• Smart visual attributes synchronized\n• Dual-wing linear spine integrity preserved (3 Balconies)`);
       }, 500);
     });
+
+    // =========================================================================
+    // 13. OTA CALENDAR SYNC — Feed URL Manager & n8n Trigger
+    // =========================================================================
+    function getAdminAuthHeaders() {
+      try {
+        const saved = sessionStorage.getItem(AUTH_STORAGE_KEY) || localStorage.getItem(AUTH_STORAGE_KEY);
+        if (saved) {
+          const data = JSON.parse(saved);
+          return {
+            "x-admin-email": data.email || "",
+            "x-admin-passkey": MASTER_PASSKEY
+          };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function loadOtaSyncStatus() {
+      const authHeaders = getAdminAuthHeaders();
+      if (!authHeaders) {
+        showToast("Please sign in first to view OTA sync status.");
+        return;
+      }
+
+      try {
+        const resp = await fetch("/api/ota-feeds", {
+          method: "GET",
+          headers: { ...authHeaders }
+        });
+
+        if (resp.status === 401) {
+          showToast("⛔ Authentication failed. Please sign out and sign back in.");
+          return;
+        }
+
+        if (!resp.ok) {
+          showToast("Failed to load OTA feed settings.");
+          return;
+        }
+
+        const data = await resp.json();
+
+        // Populate URL fields
+        document.getElementById("otaAirbnb3bhk").value = data.airbnb_3bhk_url || "";
+        document.getElementById("otaAirbnb2bhk").value = data.airbnb_2bhk_url || "";
+        document.getElementById("otaAirbnb1bhk").value = data.airbnb_1bhk_url || "";
+        document.getElementById("otaAgoda3bhk").value = data.agoda_3bhk_url || "";
+        document.getElementById("otaWandrtravel2bhk").value = data.wandrtravel_2bhk_url || "";
+
+        // Populate sync status bar
+        const lastSynced = document.getElementById("otaLastSynced");
+        const syncStatus = document.getElementById("otaSyncStatus");
+        const syncCount = document.getElementById("otaSyncCount");
+
+        if (data.last_synced_at) {
+          const d = new Date(data.last_synced_at);
+          lastSynced.textContent = d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+        } else {
+          lastSynced.textContent = "Never";
+        }
+
+        const statusMap = {
+          "never_synced": "⬜ Never Synced",
+          "success": "✅ Success",
+          "error": "❌ Error",
+          "running": "🔄 Running"
+        };
+        syncStatus.textContent = statusMap[data.last_sync_status] || data.last_sync_status || "—";
+        syncCount.textContent = data.last_sync_count != null ? `${data.last_sync_count} Bookings` : "—";
+
+      } catch (err) {
+        console.error("[OTA Sync] Load error:", err);
+        showToast("Error loading OTA sync status: " + err.message);
+      }
+    }
+
+    async function saveOtaFeeds(triggerSync) {
+      const authHeaders = getAdminAuthHeaders();
+      if (!authHeaders) {
+        showToast("Please sign in first to manage OTA feeds.");
+        return;
+      }
+
+      const spinner = document.getElementById("otaActionSpinner");
+      const result = document.getElementById("otaActionResult");
+      spinner.style.display = "inline";
+      result.style.display = "none";
+
+      const payload = {
+        airbnb_3bhk_url: document.getElementById("otaAirbnb3bhk").value.trim(),
+        airbnb_2bhk_url: document.getElementById("otaAirbnb2bhk").value.trim(),
+        airbnb_1bhk_url: document.getElementById("otaAirbnb1bhk").value.trim(),
+        agoda_3bhk_url: document.getElementById("otaAgoda3bhk").value.trim(),
+        wandrtravel_2bhk_url: document.getElementById("otaWandrtravel2bhk").value.trim(),
+        trigger_sync: triggerSync
+      };
+
+      try {
+        const resp = await fetch("/api/ota-feeds", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeaders
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await resp.json();
+        spinner.style.display = "none";
+
+        if (resp.status === 401) {
+          result.style.display = "inline";
+          result.style.color = "var(--accent-danger)";
+          result.textContent = "⛔ Authentication failed.";
+          return;
+        }
+
+        if (resp.status === 400) {
+          result.style.display = "inline";
+          result.style.color = "var(--accent-danger)";
+          result.textContent = `❌ ${data.error}: ${(data.details || []).join(", ")}`;
+          return;
+        }
+
+        if (!resp.ok) {
+          result.style.display = "inline";
+          result.style.color = "var(--accent-danger)";
+          result.textContent = `❌ Error: ${data.error || "Unknown"}`;
+          return;
+        }
+
+        // Success
+        result.style.display = "inline";
+        result.style.color = "#6EE7B7";
+
+        if (data.sync_triggered) {
+          result.textContent = `✅ Saved & sync triggered (webhook status: ${data.webhook_status})`;
+          showToast("OTA feeds saved and sync triggered successfully!");
+        } else if (data.warning) {
+          result.textContent = `✅ Saved — ${data.warning}`;
+          showToast("OTA feeds saved. Webhook not configured yet.");
+        } else {
+          result.textContent = "✅ Feed links saved successfully!";
+          showToast("OTA feed links saved to Supabase.");
+        }
+
+        // Refresh status after save
+        setTimeout(loadOtaSyncStatus, 1500);
+
+      } catch (err) {
+        spinner.style.display = "none";
+        result.style.display = "inline";
+        result.style.color = "var(--accent-danger)";
+        result.textContent = `❌ Network error: ${err.message}`;
+        console.error("[OTA Sync] Save error:", err);
+      }
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toastMessage");

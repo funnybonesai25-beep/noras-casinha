@@ -147,3 +147,62 @@ python -m unittest tests/test_ical_sync.py
 # Verify photo inventory aspect ratio and integrity
 python scripts/verify_and_align_photos.py
 ```
+
+---
+
+## 5. OTA Calendar Sync — Admin Portal Setup
+
+### New Environment Variables (Vercel)
+Add these to your Vercel project **Settings → Environment Variables**:
+
+| Variable | Required | Description |
+|---|---|---|
+| `ADMIN_PASSKEY` | ✅ Yes | Admin API authentication passkey (default: `norasgoa2026`) |
+| `N8N_SYNC_WEBHOOK_URL` | Optional | n8n webhook URL for "Save & Sync Now" (e.g. `https://n8n.srv1210682.hstgr.cloud/webhook/trigger-ota-sync`) |
+| `N8N_SYNC_SECRET` | Optional | Shared secret sent as `x-sync-secret` header to n8n webhook |
+
+### Database Migration
+Run this SQL in Supabase SQL Editor (or paste `supabase/migrations/002_ota_feed_settings.sql`):
+```sql
+CREATE TABLE IF NOT EXISTS ota_feed_settings (
+  id                  INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  airbnb_3bhk_url     TEXT DEFAULT '',
+  airbnb_2bhk_url     TEXT DEFAULT '',
+  airbnb_1bhk_url     TEXT DEFAULT '',
+  agoda_3bhk_url      TEXT DEFAULT '',
+  wandrtravel_2bhk_url TEXT DEFAULT '',
+  last_synced_at      TIMESTAMPTZ,
+  last_sync_status    TEXT DEFAULT 'never_synced',
+  last_sync_count     INTEGER DEFAULT 0,
+  updated_by          TEXT,
+  updated_at          TIMESTAMPTZ DEFAULT NOW()
+);
+
+INSERT INTO ota_feed_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+ALTER TABLE ota_feed_settings ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Service role full access on ota_feed_settings"
+  ON ota_feed_settings FOR ALL
+  TO service_role
+  USING (true)
+  WITH CHECK (true);
+```
+
+### n8n Workflow Upgrade
+1. In n8n, delete or deactivate the old "180s OTA Calendar Sync Engine" workflow.
+2. Import the updated `n8n/noras_casinha_ota_sync.json`.
+3. The new workflow:
+   - Fetches iCal URLs dynamically from Supabase `ota_feed_settings` (no more hardcoded env vars for URLs)
+   - Chains all 5 feeds sequentially (fixes parallel fan-in bug)
+   - Supports both `scheduleTrigger` (every 3 min) AND instant `webhook` trigger
+   - Writes sync telemetry back to `ota_feed_settings`
+4. Set `SUPABASE_URL` and `SUPABASE_KEY` as n8n environment variables (Settings → Variables).
+5. Activate the workflow.
+
+### Admin Portal 5th Tab
+Navigate to `/admin` or `/studio` and click the **📡 OTA Calendar Sync** tab to:
+- Enter/update iCal URLs for all 5 feeds
+- Click **Save Links Only** to persist URLs without triggering sync
+- Click **Save & Sync Now** to persist URLs AND trigger the n8n webhook immediately
+- View real-time sync status (last synced time, status, booking count)
