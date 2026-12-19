@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /photo-test
+
+Sitemap: https://noras-casinha.vercel.app/sitemap.xml

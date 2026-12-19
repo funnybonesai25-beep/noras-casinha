@@ -18,6 +18,7 @@ Exit codes:
   1 — one or more checks failed (safe to abort deploy)
 """
 
+import re
 import os
 import sys
 import hashlib
@@ -139,6 +140,8 @@ def run_checks(fix_mode: bool = False) -> int:
     photos = sorted(
         p for p in IMAGES_DIR.iterdir()
         if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+        # skip the generated screen-size copies (name-960.webp etc.); only originals are checked
+        and not re.search(r"-\d{3,4}\.webp$", p.name)
     )
 
     # ── CHECK 2: Aspect ratio & minimum resolution ───────────────────────────
