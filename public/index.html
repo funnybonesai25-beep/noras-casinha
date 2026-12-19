@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nora's Casinha · 3 BHK Holiday Home in Candolim, Goa</title>
-  <meta name="description" content="Nora's Casinha — a 3 BHK holiday home in Candolim, North Goa with three AC suites, two kitchens and three balconies. Book the whole floor (up to 9 guests) or a private 2 BHK / 1 BHK wing. Save 10% when you book direct on WhatsApp." />
+  <meta name="description" content="Nora's Casinha — a 3 BHK holiday home in Candolim, North Goa with three AC suites, two kitchens, three balconies and access to the society pool. Book the whole floor (up to 9 guests) or a private 2 BHK / 1 BHK wing. Save 10% when you book direct on WhatsApp." />
   <link rel="canonical" href="https://noras-casinha.vercel.app/" />
   <meta name="theme-color" content="#F7F3EB" />
   <link rel="icon" type="image/png" href="/assets/logos/logo_transparent.png" />
   <link rel="apple-touch-icon" href="/assets/logos/logo_transparent.png" />
   <meta property="og:site_name" content="Nora's Casinha" />
   <meta property="og:title" content="Nora's Casinha · 3 BHK Holiday Home in Candolim, Goa" />
-  <meta property="og:description" content="Three AC suites, two kitchens, three balconies. Book the whole floor or a private wing — 10% off when you book direct." />
+  <meta property="og:description" content="Three AC suites, two kitchens, three balconies and a society pool. Book the whole floor or a private wing — 10% off when you book direct." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="https://noras-casinha.vercel.app/" />
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="The living room at Nora's Casinha, Candolim" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/images/living_2bhk_evening_hero-960.webp 960w, assets/images/living_2bhk_evening_hero-1600.webp 1600w, assets/images/living_2bhk_evening_hero-1920.webp 1920w" imagesizes="(max-width: 768px) 100vw, 1140px" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Nora's Casinha", "description": "Nora's Casinha — a 3 BHK holiday home in Candolim, North Goa with three AC suites, two kitchens and three balconies. Book the whole floor (up to 9 guests) or a private 2 BHK / 1 BHK wing. Save 10% when you book direct on WhatsApp.", "url": "https://noras-casinha.vercel.app/", "image": ["https://noras-casinha.vercel.app/assets/og-cover.jpg"], "telephone": "+91-94752-33731", "email": "noracasinha@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Candolim", "addressRegion": "Goa", "addressCountry": "IN"}, "checkinTime": "14:00", "checkoutTime": "11:00", "numberOfRooms": 3, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parking", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Power backup", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Balcony", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Housekeeping", "value": true}, {"@type": "LocationFeatureSpecification", "name": "TV", "value": true}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Nora's Casinha", "description": "Nora's Casinha — a 3 BHK holiday home in Candolim, North Goa with three AC suites, two kitchens, three balconies and access to the society pool. Book the whole floor (up to 9 guests) or a private 2 BHK / 1 BHK wing. Save 10% when you book direct on WhatsApp.", "url": "https://noras-casinha.vercel.app/", "image": ["https://noras-casinha.vercel.app/assets/og-cover.jpg"], "telephone": "+91-94752-33731", "email": "noracasinha@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Candolim", "addressRegion": "Goa", "addressCountry": "IN"}, "checkinTime": "14:00", "checkoutTime": "11:00", "numberOfRooms": 3, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parking", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Power backup", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Balcony", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Housekeeping", "value": true}, {"@type": "LocationFeatureSpecification", "name": "TV", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Shared swimming pool", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Self check-in", "value": true}]}</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2244,6 +2244,43 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
+
+    /* Guest reviews — one scrolling row */
+    .reviews-section { max-width: 1180px; margin: 0 auto 2.5rem; padding: 0 1.25rem; }
+    .reviews-head { text-align: center; margin-bottom: 1.1rem; }
+    .reviews-head h2 { font-size: 2.1rem; margin: 0 0 .25rem; color: var(--text-primary); }
+    .reviews-head p { margin: 0; font-size: .85rem; color: var(--text-muted); }
+    .reviews-section, .reviews-track { background: none !important; box-shadow: none !important; }
+    .reviews-carousel { position: relative; display: flex; align-items: center; gap: .6rem; }
+    .reviews-track { flex: 1; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .3rem .2rem 1rem; scrollbar-width: none; }
+    .reviews-track::-webkit-scrollbar { display: none; }
+    .review-card { flex: 0 0 calc((100% - 2rem) / 3); scroll-snap-align: start; margin: 0; background: var(--bg-elevated); color: var(--text-on-paper); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.1rem 1.15rem 1rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: .55rem; }
+    .review-stars { color: #D9A21B; letter-spacing: .12em; font-size: .9rem; }
+    .review-card blockquote { margin: 0; font-size: .95rem; line-height: 1.55; flex: 1; }
+    .review-card figcaption { font-size: .8rem; color: var(--text-on-paper-muted); }
+    .reviews-arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-soft); }
+    .reviews-arrow:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+    .reviews-arrow:focus-visible { outline: 3px solid #C26D43; outline-offset: 2px; }
+    @media (max-width: 960px) { .review-card { flex-basis: calc((100% - 1rem) / 2); } }
+    @media (max-width: 640px) {
+      .reviews-arrow { display: none; }
+      .reviews-track { margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; scroll-padding-left: 1.25rem; }
+      .review-card { flex-basis: 84%; }
+      .reviews-head h2 { font-size: 1.7rem; }
+    }
+
+    /* Amenities: centre the last row */
+    .amenities-icon-grid { display: flex !important; flex-wrap: wrap; justify-content: center; }
+    .amenities-icon-grid > .amenity-icon-item { flex: 0 0 calc((100% - 3rem) / 3); }
+    @media (max-width: 768px) { .amenities-icon-grid > .amenity-icon-item { flex-basis: calc((100% - 1rem) / 3); } }
+
+    /* Pool & complex photo pair (inside Amenities) */
+    .complex-strip { display: flex; gap: 1rem; justify-content: center; max-width: 760px; margin: 2rem auto .5rem; }
+    .complex-strip figure { margin: 0; flex: 1 1 0; max-width: 380px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.08); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+    .complex-strip { align-items: flex-start; }
+    .complex-strip img { display: block; width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 16 / 9 !important; object-fit: cover !important; position: static !important; }
+    .complex-strip figcaption { padding: .5rem .75rem; font-size: .8rem; font-weight: 700; color: #fff; text-align: center; letter-spacing: .02em; }
+    @media (max-width: 640px) { .complex-strip { gap: .6rem; margin-top: 1.5rem; } .complex-strip figcaption { font-size: .72rem; padding: .4rem .5rem; } }
   </style>
 </head>
 
@@ -2322,6 +2359,8 @@
         <span>•</span>
         <span><strong>2 Modular Kitchens &amp; Twin 6-Seat Dining</strong></span>
         <span>•</span>
+        <span><strong>Society Swimming Pool</strong></span>
+        <span>•</span>
         <span><strong>Direct WhatsApp Concierge: +91 9475233731</strong></span>
       </div>
 
@@ -2330,6 +2369,7 @@
         <span class="spec-chip">👥 Up to 9 Guests</span>
         <span class="spec-chip">🛏️ 3 King Suites</span>
         <span class="spec-chip">🌿 3 Balconies</span>
+        <span class="spec-chip">🏊 Pool Access</span>
         <span class="spec-chip">🍳 2 Kitchens</span>
         <span class="spec-chip" style="background: rgba(37, 211, 102, 0.15); color: #128C7E;">🏷️ 10% Off Direct</span>
       </div>
@@ -2951,6 +2991,58 @@
             <div class="amenity-icon-label">Housekeeping</div>
             <div class="amenity-icon-sub">Fresh Linen &amp; Caretaker Support</div>
           </div>
+
+          <div class="amenity-icon-item">
+            <svg viewBox="0 0 64 64">
+              <path d="M6 44c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3" /><path d="M6 52c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3" /><path d="M22 40V14a5 5 0 0 1 10 0M42 40V14a5 5 0 0 0-10 0M22 22h20M22 31h20" />
+            </svg>
+            <div class="amenity-icon-label">Swimming Pool</div>
+            <div class="amenity-icon-sub">Shared Society Pool</div>
+          </div>
+
+          <div class="amenity-icon-item">
+            <svg viewBox="0 0 64 64">
+              <path d="M10 54V28l22-16 22 16v26" /><path d="M24 54V38h16v16" /><path d="M4 54h56" />
+            </svg>
+            <div class="amenity-icon-label">Gated Complex</div>
+            <div class="amenity-icon-sub">Supermarket &amp; Wine Shops at the Gate</div>
+          </div>
+
+          <div class="amenity-icon-item">
+            <svg viewBox="0 0 64 64">
+              <circle cx="16" cy="44" r="8" /><circle cx="48" cy="44" r="8" /><path d="M16 44l10-18h12l10 18M26 26l-4-8h-6M38 26h8" />
+            </svg>
+            <div class="amenity-icon-label">Bike &amp; Car Rental</div>
+            <div class="amenity-icon-sub">Available Inside the Complex</div>
+          </div>
+
+          <div class="amenity-icon-item">
+            <svg viewBox="0 0 64 64">
+              <rect x="14" y="26" width="36" height="28" rx="4" /><path d="M22 26v-8a10 10 0 0 1 20 0v8" /><circle cx="32" cy="40" r="4" /><path d="M32 44v4" />
+            </svg>
+            <div class="amenity-icon-label">Self Check-in</div>
+            <div class="amenity-icon-sub">Lock Box for Late Arrivals</div>
+          </div>
+
+          <div class="amenity-icon-item">
+            <svg viewBox="0 0 64 64">
+              <path d="M10 22h34l-4 22H16L10 22z" /><path d="M10 22l-3-8H2" /><circle cx="20" cy="52" r="3" /><circle cx="38" cy="52" r="3" /><path d="M48 30h10M50 38h8" />
+            </svg>
+            <div class="amenity-icon-label">Food &amp; Grocery Delivery</div>
+            <div class="amenity-icon-sub">Swiggy, Zomato, Zepto &amp; Instamart</div>
+          </div>
+        </div>
+
+        <!-- Pool & complex photos (smaller phone photos, kept at a size where they stay sharp) -->
+        <div class="complex-strip">
+          <figure>
+            <img src="assets/complex/society-pool.webp" width="1080" height="608" loading="lazy" decoding="async" alt="The society swimming pool, surrounded by palms and the residential blocks" />
+            <figcaption>Society pool</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/complex/complex-aerial.webp" width="588" height="322" loading="lazy" decoding="async" alt="Aerial view of the gated complex with the pool and lawns" />
+            <figcaption>The gated complex</figcaption>
+          </figure>
         </div>
 
         <!-- Featured Line-Art Callout Banner Inside Amenities Poster -->
@@ -3025,8 +3117,7 @@
 
         <div class="rule-item">
           <div class="rule-heading">Check-In &amp; Check-Out Timings</div>
-          <div class="rule-text">Check-in: <strong>2:00 PM</strong> · Check-out: <strong>11:00 AM</strong> (Early
-            check-in or late check-out subject to availability).</div>
+          <div class="rule-text">Check-in: <strong>2:00 PM</strong> · Check-out: <strong>11:00 AM</strong> (Early check-in or late check-out subject to availability.) Arriving late? Self check-in with a lock box at any hour.</div>
         </div>
 
         <div class="rule-item">
@@ -3058,6 +3149,52 @@
       </div>
     </div>
 
+  </section>
+
+  <!-- ========================================================================
+       GUEST REVIEWS (quotes from real Airbnb reviews)
+       ======================================================================== -->
+  <section class="reviews-section" aria-labelledby="reviewsTitle">
+    <div class="reviews-head">
+      <h2 class="serif-display" id="reviewsTitle">What guests say</h2>
+      <p>Recent 5-star stays · reviews from Airbnb</p>
+    </div>
+    <div class="reviews-carousel">
+      <button type="button" class="reviews-arrow prev" aria-label="Previous review" onclick="scrollReviews(-1)">‹</button>
+    <div class="reviews-track" tabindex="0" aria-label="Guest reviews, scroll sideways for more">
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“They kindly accommodated our early check-in and, understanding that we were travelling with a young child, graciously allowed us to check out later than the usual time.”</blockquote>
+          <figcaption><strong>Vaibhav</strong> · Oct 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Smooth check-in and check-out, convenient covered parking, and a spacious balcony that was the highlight of our stay.”</blockquote>
+          <figcaption><strong>Amrita</strong> · Sep 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“We prefer our own kadak chai twice a day… there was no tea pot/chai patila. When informed, the host quickly arranged a new patila and had it delivered.”</blockquote>
+          <figcaption><strong>Shary</strong> · Nov 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The apartment was spacious, clean, comfortable, and perfect for our group. The location in Candolim was excellent.”</blockquote>
+          <figcaption><strong>Sahasransu</strong> · Sep 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Easy to locate with assigned car parking availability. Stay was clean and had all amenities mentioned.”</blockquote>
+          <figcaption><strong>Pranay</strong> · Nov 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The property was clean, comfortable, and well maintained. The host was friendly, responsive, and very helpful throughout our stay.”</blockquote>
+          <figcaption><strong>Aakshita</strong> · Sep 2026</figcaption>
+        </figure>
+    </div>
+      <button type="button" class="reviews-arrow next" aria-label="Next review" onclick="scrollReviews(1)">›</button>
+    </div>
   </section>
 
   <!-- ========================================================================
@@ -4099,6 +4236,32 @@
       });
     }
 
+
+    // Guest reviews: arrows + gentle auto-advance (pauses on hover/touch/focus; off for reduced motion)
+    function scrollReviews(dir) {
+      const track = document.querySelector(".reviews-track");
+      if (!track) return;
+      const card = track.querySelector(".review-card");
+      const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (dir > 0 && atEnd) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth });
+      else track.scrollBy({ left: dir * step });
+    }
+    (function initReviewsAutoplay() {
+      const track = document.querySelector(".reviews-track");
+      if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let paused = false;
+      const pause = () => { paused = true; };
+      const resume = () => { paused = false; };
+      ["mouseenter", "focusin", "touchstart"].forEach(e => track.addEventListener(e, pause, { passive: true }));
+      ["mouseleave", "focusout"].forEach(e => track.addEventListener(e, resume));
+      track.addEventListener("touchend", () => setTimeout(resume, 8000), { passive: true });
+      let visible = false;
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0.4 }).observe(track);
+      setInterval(() => { if (visible && !paused && !document.hidden) scrollReviews(1); }, 6000);
+    })();
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       document.getElementById("toastMessage").textContent = msg;
@@ -4137,6 +4300,12 @@
         } else {
           img.addEventListener("load", applyAlignment, { once: true });
           img.addEventListener("error", () => {
+            // First retry the same room's original photo; only then fall back to a generic one.
+            if (img.hasAttribute("srcset") && PHOTO_BANK[key]) {
+              img.removeAttribute("srcset");
+              img.src = PHOTO_BANK[key];
+              return;
+            }
             console.warn("[PhotoGuardrail] Fallback triggered for:", key);
             if (PHOTO_BANK["living_2bhk_daylight_wide"]) {
               img.removeAttribute("srcset");
