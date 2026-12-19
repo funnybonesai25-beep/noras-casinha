@@ -2277,7 +2277,8 @@
     /* Pool & complex photo pair (inside Amenities) */
     .complex-strip { display: flex; gap: 1rem; justify-content: center; max-width: 760px; margin: 2rem auto .5rem; }
     .complex-strip figure { margin: 0; flex: 1 1 0; max-width: 380px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.08); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
-    .complex-strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .complex-strip { align-items: flex-start; }
+    .complex-strip img { display: block; width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 16 / 9 !important; object-fit: cover !important; position: static !important; }
     .complex-strip figcaption { padding: .5rem .75rem; font-size: .8rem; font-weight: 700; color: #fff; text-align: center; letter-spacing: .02em; }
     @media (max-width: 640px) { .complex-strip { gap: .6rem; margin-top: 1.5rem; } .complex-strip figcaption { font-size: .72rem; padding: .4rem .5rem; } }
   </style>
