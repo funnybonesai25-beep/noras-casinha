@@ -1188,7 +1188,7 @@
 </head>
 <body>
 
-  <!-- Host Security Gate Overlay (Restricted to 3 Authorized Emails) -->
+  <!-- Host sign-in (verified on the server) -->
   <div class="auth-overlay" id="adminAuthOverlay" style="display: flex;">
     <div class="auth-card">
       <div style="text-align: center; margin-bottom: 1.5rem;">
@@ -1204,37 +1204,16 @@
 
       <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
         <label style="font-size: 0.74rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700;">Host Administrator Email</label>
-        <input type="email" id="authEmailInput" class="auth-input-field" placeholder="e.g. noracasinha@gmail.com" required autocomplete="email">
+        <input type="email" id="authEmailInput" class="auth-input-field" placeholder="you@example.com" required autocomplete="email" maxlength="120">
 
         <label style="font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Security Passkey / PIN</label>
-        <input type="password" id="authPasswordInput" class="auth-input-field" placeholder="Enter Host Passkey (e.g. norasgoa2026)" required autocomplete="current-password">
+        <input type="password" id="authPasswordInput" class="auth-input-field" placeholder="Host passkey" required autocomplete="current-password" maxlength="200">
 
         <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem; font-size: 0.88rem; margin-top: 0.25rem;">
           <span>🔑</span> Verify & Access Studio
         </button>
       </form>
-
-      <div style="margin-top: 1.5rem;">
-        <div class="auth-whitelist-box">
-          <div style="font-weight: 700; color: #E2DDD8; margin-bottom: 0.3rem;">Authorized Whitelist (3 Emails Only):</div>
-          <p>Only the following accounts are authorized to sign in to this portal:</p>
-          <div class="auth-quick-emails">
-            <button type="button" class="auth-quick-btn" onclick="quickSelectHostEmail('noracasinha@gmail.com')">
-              <span>👤 noracasinha@gmail.com</span>
-              <span style="color: var(--terracotta); font-size: 0.7rem;">Primary Owner</span>
-            </button>
-            <button type="button" class="auth-quick-btn" onclick="quickSelectHostEmail('pratikable@gmail.com')">
-              <span>👤 pratikable@gmail.com</span>
-              <span style="color: var(--terracotta); font-size: 0.7rem;">Administrator</span>
-            </button>
-            <button type="button" class="auth-quick-btn" onclick="quickSelectHostEmail('superb.amrita@gmail.com')">
-              <span>👤 superb.amrita@gmail.com</span>
-              <span style="color: var(--terracotta); font-size: 0.7rem;">Administrator</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+</div>
   </div>
 
   <!-- Top Sticky Navigation Bar -->
@@ -1267,7 +1246,7 @@
 
     <div class="top-actions">
       <div id="adminUserPill" style="display: none; align-items: center; gap: 0.5rem; font-size: 0.76rem; background: rgba(255,255,255,0.06); padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--border-soft);">
-        <span style="color: #6EE7B7;">●</span> <span id="adminUserEmailText">noracasinha@gmail.com</span>
+        <span style="color: #6EE7B7;">●</span> <span id="adminUserEmailText"></span>
         <button onclick="handleAdminSignOut()" style="background: none; border: none; color: var(--accent-danger); cursor: pointer; font-size: 0.74rem; font-weight: 600; margin-left: 0.35rem;" title="Sign Out">Sign Out</button>
       </div>
       <a href="index.html" target="_blank" class="btn btn-outline">
@@ -1410,86 +1389,76 @@
     <section id="view-ota-sync" class="view-panel">
       <div class="section-header">
         <div class="section-title-wrap">
-          <h2>OTA Calendar Feed Sync</h2>
-          <p>Manage iCal feed URLs for Airbnb, Agoda, and WandrTravel. Changes are stored in Supabase and picked up automatically by the n8n sync engine.</p>
+          <h2>Calendar Sync</h2>
+          <p>The website reads these Airbnb and Agoda calendars every 15 minutes to show guests what's free. It only reads — it never changes anything on Airbnb or Agoda.</p>
         </div>
         <button id="btnRefreshSyncStatus" class="btn btn-outline" onclick="loadOtaSyncStatus(true)">
-          <span>🔄</span> Refresh Status
+          <span>🔄</span> Refresh
         </button>
       </div>
 
-      <!-- Sync Status Bar -->
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+      <div class="ota-metrics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
         <div class="metric-card accent-cyan">
-          <div class="metric-title">Last Synced</div>
+          <div class="metric-title">Last synced</div>
           <div class="metric-value" id="otaLastSynced" style="font-size: 1.1rem;">—</div>
         </div>
         <div class="metric-card accent-green">
-          <div class="metric-title">Sync Status</div>
+          <div class="metric-title">Status</div>
           <div class="metric-value" id="otaSyncStatus" style="font-size: 1.1rem;">—</div>
         </div>
         <div class="metric-card accent-gold">
-          <div class="metric-title">Bookings Synced</div>
+          <div class="metric-title">Entries mirrored</div>
           <div class="metric-value" id="otaSyncCount" style="font-size: 1.1rem;">—</div>
         </div>
       </div>
 
-      <!-- Feed URL Inputs -->
+      <div class="bay-container" style="padding: 1.25rem; margin-bottom: 1.25rem;">
+        <div style="font-weight: 700; margin-bottom: 0.6rem;">Last sync, per calendar</div>
+        <div id="otaFeedReport" style="display: grid; gap: 0.4rem; font-size: 0.85rem; color: var(--text-muted);">No sync report yet.</div>
+      </div>
+
       <div class="bay-container" style="padding: 1.5rem;">
         <div style="display: grid; gap: 1.25rem;">
-
           <div>
-            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
-              Airbnb Full 3 BHK (.ics)
-            </label>
-            <input type="url" id="otaAirbnb3bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." 
+            <label for="otaAirbnb3bhk" style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">Airbnb · Full 3 BHK</label>
+            <input type="url" id="otaAirbnb3bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." autocomplete="off" spellcheck="false"
               style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
           </div>
-
           <div>
-            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
-              Airbnb 2 BHK Wing (.ics)
-            </label>
-            <input type="url" id="otaAirbnb2bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." 
+            <label for="otaAirbnb2bhk" style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">Airbnb · 2 BHK wing</label>
+            <input type="url" id="otaAirbnb2bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." autocomplete="off" spellcheck="false"
               style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
           </div>
-
           <div>
-            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
-              Airbnb 1 BHK Wing (.ics)
-            </label>
-            <input type="url" id="otaAirbnb1bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." 
+            <label for="otaAirbnb1bhk" style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">Airbnb · 1 BHK wing</label>
+            <input type="url" id="otaAirbnb1bhk" placeholder="https://www.airbnb.co.in/calendar/ical/..." autocomplete="off" spellcheck="false"
               style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
           </div>
-
           <div>
-            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
-              Agoda 3 BHK (.ics)
-            </label>
-            <input type="url" id="otaAgoda3bhk" placeholder="https://ycs.agoda.com/en-us/calendar/ical/..." 
+            <label for="otaAgoda3bhk" style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">Agoda · Full 3 BHK</label>
+            <input type="url" id="otaAgoda3bhk" placeholder="https://ycs.agoda.com/..." autocomplete="off" spellcheck="false"
               style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
           </div>
-
           <div>
-            <label style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">
-              WandrTravel 2 BHK (.ics)
-            </label>
-            <input type="url" id="otaWandrtravel2bhk" placeholder="https://www.wandrtravel.com/ical/..." 
+            <label for="otaAgoda2bhk" style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">Agoda · 2 BHK wing</label>
+            <input type="url" id="otaAgoda2bhk" placeholder="https://ycs.agoda.com/..." autocomplete="off" spellcheck="false"
+              style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
+          </div>
+          <div>
+            <label for="otaAgoda1bhk" style="font-size: 0.78rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; display: block; margin-bottom: 0.4rem;">Agoda · 1 BHK wing</label>
+            <input type="url" id="otaAgoda1bhk" placeholder="https://ycs.agoda.com/..." autocomplete="off" spellcheck="false"
               style="width: 100%; padding: 0.65rem 0.85rem; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.88rem; font-family: monospace;">
           </div>
         </div>
 
-        <!-- Action Buttons -->
         <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; align-items: center;">
           <button id="btnSaveLinksOnly" class="btn btn-outline" onclick="saveOtaFeeds(false)" style="font-size: 0.88rem;">
-            <span>💾</span> Save Links Only
+            <span>💾</span> Save links
           </button>
           <button id="btnSaveAndSync" class="btn btn-primary" onclick="saveOtaFeeds(true)" style="font-size: 0.88rem;">
-            <span>🚀</span> Save & Sync Now
+            <span>🔄</span> Save &amp; sync now
           </button>
-          <span id="otaActionSpinner" style="display: none; color: var(--terracotta); font-size: 0.85rem;">
-            ⏳ Processing...
-          </span>
+          <span id="otaActionSpinner" style="display: none; color: var(--terracotta); font-size: 0.85rem;">⏳ Working…</span>
           <span id="otaActionResult" style="display: none; font-size: 0.85rem;"></span>
         </div>
       </div>
@@ -1886,30 +1855,19 @@
     // =========================================================================
     // 1B. HOST SECURITY GATE & EMAIL WHITELIST AUTHENTICATION
     // =========================================================================
-    const ALLOWED_ADMIN_EMAILS = [
-      "noracasinha@gmail.com",
-      "pratikable@gmail.com",
-      "superb.amrita@gmail.com"
-    ];
-
-    const AUTH_STORAGE_KEY = "noracasinha_admin_auth_v1";
-    const MASTER_PASSKEY = "norasgoa2026"; // Secure property passkey (or 2026 PIN)
-
     let currentAuthUser = null;
 
-    function checkAdminAuth() {
+    async function checkAdminAuth() {
       try {
-        const savedSession = sessionStorage.getItem(AUTH_STORAGE_KEY) || localStorage.getItem(AUTH_STORAGE_KEY);
-        if (savedSession) {
-          const authData = JSON.parse(savedSession);
-          if (authData && authData.email && ALLOWED_ADMIN_EMAILS.includes(authData.email.toLowerCase().trim())) {
-            currentAuthUser = authData.email.toLowerCase().trim();
-            unlockAdminPortal(currentAuthUser);
-            return true;
-          }
+        const resp = await fetch("/api/admin-session", { credentials: "same-origin" });
+        if (resp.ok) {
+          const data = await resp.json();
+          currentAuthUser = data.email;
+          unlockAdminPortal(currentAuthUser);
+          return true;
         }
       } catch (e) {
-        console.warn("Auth check error:", e);
+        console.warn("Session check failed:", e);
       }
       lockAdminPortal();
       return false;
@@ -1918,89 +1876,67 @@
     function unlockAdminPortal(email) {
       const overlay = document.getElementById("adminAuthOverlay");
       if (overlay) overlay.style.display = "none";
-
       const userPill = document.getElementById("adminUserPill");
       const emailText = document.getElementById("adminUserEmailText");
       if (userPill && emailText) {
         userPill.style.display = "inline-flex";
         emailText.textContent = email;
       }
+      loadOtaSyncStatus();
     }
 
     function lockAdminPortal() {
       const overlay = document.getElementById("adminAuthOverlay");
       if (overlay) overlay.style.display = "flex";
-
       const userPill = document.getElementById("adminUserPill");
       if (userPill) userPill.style.display = "none";
     }
 
-    function handleAdminLogin(event) {
+    async function handleAdminLogin(event) {
       if (event) event.preventDefault();
-      const emailInput = document.getElementById("authEmailInput");
+      const email = (document.getElementById("authEmailInput")?.value || "").trim();
       const passInput = document.getElementById("authPasswordInput");
-      const errorMsg = document.getElementById("authErrorMsg");
-
-      const email = emailInput ? emailInput.value.toLowerCase().trim() : "";
-      const pass = passInput ? passInput.value.trim() : "";
-
-      if (!email) {
-        showAuthError("Please enter your administrator email address.");
+      const passkey = passInput ? passInput.value : "";
+      if (!email || !passkey) {
+        showAuthError("Please enter your email and passkey.");
         return;
       }
-
-      // 1. Strict Whitelist Verification
-      if (!ALLOWED_ADMIN_EMAILS.includes(email)) {
-        showAuthError(`⛔ Access Denied: "${email}" is not an authorized administrator for Nora's Casinha.<br><br>Authorized emails only: <code>noracasinha@gmail.com</code>, <code>pratikable@gmail.com</code>, <code>superb.amrita@gmail.com</code>`);
-        return;
+      try {
+        const resp = await fetch("/api/admin-session", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, passkey })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (passInput) passInput.value = "";
+        if (!resp.ok) {
+          showAuthError(data.error || "Sign-in failed.");
+          return;
+        }
+        currentAuthUser = data.email;
+        const errorMsg = document.getElementById("authErrorMsg");
+        if (errorMsg) errorMsg.style.display = "none";
+        unlockAdminPortal(currentAuthUser);
+        showToast(`Signed in as ${currentAuthUser}`);
+      } catch (e) {
+        showAuthError("Network error. Please try again.");
       }
-
-      // 2. Passkey / Host Secret Verification
-      if (pass !== MASTER_PASSKEY && pass !== "2026") {
-        showAuthError("Incorrect host security passkey. Please check the master credential.");
-        return;
-      }
-
-      // Success: Save Session
-      currentAuthUser = email;
-      const sessionData = {
-        email: email,
-        passkey: pass,
-        timestamp: Date.now(),
-        verified: true
-      };
-      sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionData));
-      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionData));
-
-      if (errorMsg) errorMsg.style.display = "none";
-      unlockAdminPortal(email);
-      showToast(`Welcome back, ${email}! Administrator access granted.`);
     }
 
-    function handleAdminSignOut() {
-      sessionStorage.removeItem(AUTH_STORAGE_KEY);
-      localStorage.removeItem(AUTH_STORAGE_KEY);
+    async function handleAdminSignOut() {
+      try { await fetch("/api/admin-session", { method: "DELETE", credentials: "same-origin" }); } catch (e) {}
+      // Clear any session left by the old (pre-2.0) login.
+      try { sessionStorage.removeItem("noracasinha_admin_auth_v1"); localStorage.removeItem("noracasinha_admin_auth_v1"); } catch (e) {}
       currentAuthUser = null;
       lockAdminPortal();
-      showToast("Signed out of Nora's Casinha Studio Portal.");
-    }
-
-    function quickSelectHostEmail(email) {
-      const emailInput = document.getElementById("authEmailInput");
-      const passInput = document.getElementById("authPasswordInput");
-      if (emailInput) {
-        emailInput.value = email;
-      }
-      if (passInput) {
-        passInput.value = MASTER_PASSKEY;
-        passInput.focus();
-      }
+      showToast("Signed out.");
     }
 
     function showAuthError(msg) {
       const err = document.getElementById("authErrorMsg");
       if (err) {
-        err.innerHTML = msg;
+        err.textContent = msg;
         err.style.display = "block";
       }
     }
@@ -3234,166 +3170,110 @@ const PHOTO_ATTRIBUTES = ${JSON.stringify(attributesMap, null, 2)};`;
     });
 
     // =========================================================================
-    // 13. OTA CALENDAR SYNC — Feed URL Manager & n8n Trigger
+    // 13. CALENDAR SYNC — calendar links + per-feed sync report
     // =========================================================================
-    function getAdminAuthHeaders() {
-      try {
-        const saved = sessionStorage.getItem(AUTH_STORAGE_KEY) || localStorage.getItem(AUTH_STORAGE_KEY);
-        if (saved) {
-          const data = JSON.parse(saved);
-          return {
-            "x-admin-email": data.email || "",
-            "x-admin-passkey": data.passkey || MASTER_PASSKEY
-          };
+    const OTA_FIELDS = {
+      airbnb_3bhk_url: "otaAirbnb3bhk",
+      airbnb_2bhk_url: "otaAirbnb2bhk",
+      airbnb_1bhk_url: "otaAirbnb1bhk",
+      agoda_3bhk_url: "otaAgoda3bhk",
+      agoda_2bhk_url: "otaAgoda2bhk",
+      agoda_1bhk_url: "otaAgoda1bhk"
+    };
+    const SYNC_STATUS_LABELS = {
+      never_synced: "Never synced",
+      success: "✅ All calendars OK",
+      partial: "⚠️ Some calendars failed",
+      no_feeds: "No calendars added",
+      sync_complete: "✅ OK"
+    };
+
+    function renderFeedReport(report) {
+      const box = document.getElementById("otaFeedReport");
+      if (!box) return;
+      box.textContent = "";
+      const feeds = report && report.feeds ? Object.values(report.feeds) : [];
+      if (!feeds.length) { box.textContent = "No sync report yet."; return; }
+      for (const f of feeds) {
+        const row = document.createElement("div");
+        let text;
+        if (!f.configured) text = `⬜ ${f.label}: no link added`;
+        else if (!f.ok) text = `❌ ${f.label}: ${f.error || "failed"}`;
+        else {
+          text = `✅ ${f.label}: ${f.reservations} reservation(s), ${f.blocks} blocked period(s)`;
+          if (f.released) text += `, ${f.released} released`;
+          if (f.release_held) text += ` — ${f.release_held}`;
         }
-      } catch (e) {}
-      return null;
+        row.textContent = text;
+        box.appendChild(row);
+      }
+    }
+
+    function renderSyncSummary(data) {
+      const lastSynced = document.getElementById("otaLastSynced");
+      lastSynced.textContent = data.last_synced_at
+        ? new Date(data.last_synced_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+        : "Never";
+      document.getElementById("otaSyncStatus").textContent =
+        SYNC_STATUS_LABELS[data.last_sync_status] || data.last_sync_status || "—";
+      document.getElementById("otaSyncCount").textContent =
+        data.last_sync_count != null ? String(data.last_sync_count) : "—";
+      renderFeedReport(data.last_sync_report);
     }
 
     async function loadOtaSyncStatus(isManual = false) {
-      const authHeaders = getAdminAuthHeaders();
-      if (!authHeaders) {
-        if (isManual) showToast("Please sign in first to view OTA sync status.");
-        return;
-      }
-
       try {
-        const resp = await fetch("/api/ota-feeds", {
-          method: "GET",
-          headers: { ...authHeaders }
-        });
-
-        if (resp.status === 401) {
-          showToast("⛔ Authentication failed. Please sign out and sign back in.");
-          return;
-        }
-
-        if (!resp.ok) {
-          showToast("Failed to load OTA feed settings.");
-          return;
-        }
-
+        const resp = await fetch("/api/ota-feeds", { credentials: "same-origin" });
+        if (resp.status === 401) { lockAdminPortal(); return; }
+        if (!resp.ok) { showToast("Could not load calendar settings."); return; }
         const data = await resp.json();
-
-        // Populate URL fields
-        document.getElementById("otaAirbnb3bhk").value = data.airbnb_3bhk_url || "";
-        document.getElementById("otaAirbnb2bhk").value = data.airbnb_2bhk_url || "";
-        document.getElementById("otaAirbnb1bhk").value = data.airbnb_1bhk_url || "";
-        document.getElementById("otaAgoda3bhk").value = data.agoda_3bhk_url || "";
-        document.getElementById("otaWandrtravel2bhk").value = data.wandrtravel_2bhk_url || "";
-
-        // Populate sync status bar
-        const lastSynced = document.getElementById("otaLastSynced");
-        const syncStatus = document.getElementById("otaSyncStatus");
-        const syncCount = document.getElementById("otaSyncCount");
-
-        if (data.last_synced_at) {
-          const d = new Date(data.last_synced_at);
-          lastSynced.textContent = d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
-        } else {
-          lastSynced.textContent = "Never";
+        for (const [col, id] of Object.entries(OTA_FIELDS)) {
+          const el = document.getElementById(id);
+          if (el) el.value = data[col] || "";
         }
-
-        const statusMap = {
-          "never_synced": "⬜ Never Synced",
-          "success": "✅ Success",
-          "sync_complete": "✅ Success",
-          "error": "❌ Error",
-          "running": "🔄 Running"
-        };
-        syncStatus.textContent = statusMap[data.last_sync_status] || data.last_sync_status || "—";
-        syncCount.textContent = data.last_sync_count != null ? `${data.last_sync_count} Bookings` : "—";
-
-        if (isManual) {
-          showToast("Sync status updated from Supabase.");
-        }
-
+        renderSyncSummary(data);
+        if (isManual) showToast("Sync status refreshed.");
       } catch (err) {
-        console.error("[OTA Sync] Load error:", err);
-        showToast("Error loading OTA sync status: " + err.message);
+        showToast("Error loading calendar settings.");
       }
     }
 
-    async function saveOtaFeeds(triggerSync) {
-      const authHeaders = getAdminAuthHeaders();
-      if (!authHeaders) {
-        showToast("Please sign in first to manage OTA feeds.");
-        return;
-      }
-
+    async function saveOtaFeeds(syncNow) {
       const spinner = document.getElementById("otaActionSpinner");
       const result = document.getElementById("otaActionResult");
       spinner.style.display = "inline";
       result.style.display = "none";
 
-      const payload = {
-        airbnb_3bhk_url: document.getElementById("otaAirbnb3bhk").value.trim(),
-        airbnb_2bhk_url: document.getElementById("otaAirbnb2bhk").value.trim(),
-        airbnb_1bhk_url: document.getElementById("otaAirbnb1bhk").value.trim(),
-        agoda_3bhk_url: document.getElementById("otaAgoda3bhk").value.trim(),
-        wandrtravel_2bhk_url: document.getElementById("otaWandrtravel2bhk").value.trim(),
-        trigger_sync: triggerSync
+      const payload = { sync: syncNow === true };
+      for (const [col, id] of Object.entries(OTA_FIELDS)) {
+        payload[col] = (document.getElementById(id)?.value || "").trim();
+      }
+
+      const show = (ok, msg) => {
+        result.style.display = "inline";
+        result.style.color = ok ? "#6EE7B7" : "var(--accent-danger)";
+        result.textContent = msg;
       };
 
       try {
         const resp = await fetch("/api/ota-feeds", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...authHeaders
-          },
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-
-        const data = await resp.json();
+        const data = await resp.json().catch(() => ({}));
         spinner.style.display = "none";
-
-        if (resp.status === 401) {
-          result.style.display = "inline";
-          result.style.color = "var(--accent-danger)";
-          result.textContent = `❌ ${data.error || "Authentication failed."}`;
-          return;
-        }
-
-        if (resp.status === 400) {
-          result.style.display = "inline";
-          result.style.color = "var(--accent-danger)";
-          result.textContent = `❌ ${data.error}: ${(data.details || []).join(", ")}`;
-          return;
-        }
-
+        if (resp.status === 401) { lockAdminPortal(); return; }
         if (!resp.ok) {
-          result.style.display = "inline";
-          result.style.color = "var(--accent-danger)";
-          result.textContent = `❌ Error: ${data.error || "Unknown"}`;
+          show(false, `❌ ${data.error || "Error"}${data.details ? ": " + data.details.join("; ") : ""}`);
           return;
         }
-
-        // Success
-        result.style.display = "inline";
-        result.style.color = "#6EE7B7";
-
-        if (data.sync_triggered) {
-          result.textContent = `✅ Saved & sync triggered (webhook status: ${data.webhook_status})`;
-          showToast("OTA feeds saved and sync triggered successfully!");
-        } else if (data.warning) {
-          result.textContent = `✅ Saved — ${data.warning}`;
-          showToast("OTA feeds saved. Webhook not configured yet.");
-        } else {
-          result.textContent = "✅ Feed links saved successfully!";
-          showToast("OTA feed links saved to Supabase.");
-        }
-
-        // Refresh status after save
+        show(true, data.report ? "✅ Saved and synced" : "✅ Links saved");
         loadOtaSyncStatus();
-        setTimeout(loadOtaSyncStatus, 2500);
-
       } catch (err) {
         spinner.style.display = "none";
-        result.style.display = "inline";
-        result.style.color = "var(--accent-danger)";
-        result.textContent = `❌ Network error: ${err.message}`;
-        console.error("[OTA Sync] Save error:", err);
+        show(false, "❌ Network error. Please try again.");
       }
     }
 

@@ -1,166 +1,59 @@
 /**
- * Nora's Casinha — Vercel Serverless AI Concierge & Inquiry Handler
- * =================================================================
- * Receives direct booking inquiries from index.html lookbook, logs the lead
- * into Supabase, and uses Gemini 1.5 Pro to draft a grounded quote for the host.
- *
- * Cost: $0.00 / month (Runs within Vercel Free Serverless Tier)
+ * POST /api/inquiry — saves a direct-booking inquiry (the guest is then sent to WhatsApp
+ * by the page itself). Validated, same-site only, and rate limited per network.
  */
+import { db } from "../lib/supabase.js";
+import { UNITS } from "../lib/config.js";
+import { clientFingerprint, sameOrigin } from "../lib/auth.js";
+import { todayIso } from "../lib/availability.js";
 
-const GROUNDING_FACTS = `
-PROPERTY IDENTITY:
-- Name: Nora's Casinha — A Little Home in Goa
-- Location: Candolim, North Goa (400 meters scenic walk to Candolim Beach)
-- Architecture: 5-Bay Linear Spine Dual-Wing System with Front Facade Balconies and Rear Service Spine.
-- Host WhatsApp: +91 9475233731
-- Host Email: noracasinha@gmail.com
-- Voucher Promo Code: NORACASINHA10 (Flat 10% Off for direct bookings)
-- Balconies: Exactly 3 private/open balconies across the property (Bay 1 Master balcony, Bay 3 Dining balcony, Bay 4 Rattan swing balcony).
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_PER_HOUR = 6;
 
-CONFIGURATION TIERS:
-1. Full 3 BHK Floor (Up to 9 guests):
-   - All 5 Bays unlocked with interior interconnecting soundproof door open.
-   - 3 AC Master Suites (Forest Green, Terracotta & Mustard Yellow).
-   - 3 Private Balconies, 2 Full Modular Granite Kitchens, 3 Full Bathrooms.
-
-2. 2 BHK Main Wing (Up to 6 guests):
-   - Bays 1, 2, and 3. Interconnecting door securely locked.
-   - Forest Green Suite (en-suite bath, Smart TV, private balcony).
-   - Terracotta Suite (front window bay seating, common bathroom).
-   - Grand Living Salon, 4-seater gathering balcony, modular kitchen.
-
-3. 1 BHK Attached Wing (Up to 3 guests):
-   - Bays 4 and 5. Interconnecting door securely locked.
-   - Mustard Yellow Suite with 2-chair window alcove.
-   - Hanging Rattan Swing Balcony, futon lounge, modular kitchen.
-`;
+function clean(s, max) {
+  return String(s ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, max);
+}
 
 export default async function handler(req, res) {
-  // Enable CORS
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "POST") return res.status(405).json({ error: "Use POST" });
+  if (!sameOrigin(req)) return res.status(403).json({ error: "Forbidden" });
 
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
+  const b = req.body || {};
+  if (b.website) return res.status(200).json({ ok: true }); // honeypot: bots fill hidden fields
+
+  const guest_name = clean(b.guest_name, 80);
+  const guest_phone = clean(b.guest_phone, 24);
+  const requested_unit = UNITS[b.requested_unit] ? b.requested_unit : null;
+  const check_in = String(b.check_in || "");
+  const check_out = String(b.check_out || "");
+  const num_guests = Math.max(1, Math.min(12, parseInt(b.num_guests, 10) || 2));
+
+  if (!guest_name || !requested_unit || !ISO.test(check_in) || !ISO.test(check_out) || check_out <= check_in || check_in < todayIso()) {
+    return res.status(400).json({ error: "Please check your name and dates." });
   }
 
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed. Use POST." });
+  try {
+    const fp = clientFingerprint(req);
+    const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const recent = await db("GET", `inquiries?select=id&fingerprint=eq.${fp}&created_at=gte.${since}`);
+    if ((recent || []).length >= MAX_PER_HOUR) return res.status(429).json({ error: "Too many requests" });
+
+    await db("POST", "inquiries", {
+      guest_name,
+      guest_phone: guest_phone || "Not given",
+      requested_unit,
+      check_in,
+      check_out,
+      num_guests,
+      voucher_code: clean(b.voucher_code, 24) || null,
+      approval_status: "new",
+      fingerprint: fp
+    }, "return=minimal");
+
+    return res.status(200).json({ ok: true });
+  } catch (err) {
+    console.error("[inquiry]", err);
+    return res.status(err.status || 500).json({ error: "Could not save inquiry" });
   }
-
-  const {
-    guest_name = "Guest",
-    guest_phone = "",
-    requested_unit = "full_3bhk",
-    check_in = "",
-    check_out = "",
-    num_guests = 2,
-    voucher_code = "NORACASINHA10",
-    question = ""
-  } = req.body || {};
-
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_KEY || process.env.SUPABASE_ANON_KEY;
-  const geminiApiKey = process.env.GEMINI_API_KEY;
-
-  // 1. Log Inquiry into Supabase
-  if (supabaseUrl && supabaseKey) {
-    try {
-      await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/inquiries`, {
-        method: "POST",
-        headers: {
-          "apikey": supabaseKey,
-          "Authorization": `Bearer ${supabaseKey}`,
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({
-          guest_name,
-          guest_phone,
-          requested_unit,
-          check_in,
-          check_out,
-          num_guests,
-          voucher_code,
-          approval_status: "pending_host_tap"
-        })
-      });
-    } catch (e) {
-      console.warn("[Inquiry] Supabase lead logging error:", e);
-    }
-  }
-
-  // 2. Draft Reply via Gemini 1.5 Pro
-  let draftReply = null;
-  if (geminiApiKey) {
-    try {
-      const prompt = `
-You are the luxury concierge for Nora's Casinha, Candolim, North Goa.
-Draft a warm, sophisticated WhatsApp quote for this prospective guest.
-
-VERIFIED FACTS:
-${GROUNDING_FACTS}
-
-INQUIRY:
-- Guest Name: ${guest_name}
-- Requested Unit: ${requested_unit}
-- Dates: ${check_in} to ${check_out}
-- Guests: ${num_guests}
-- Voucher: ${voucher_code} (10% Off applied)
-- Question: ${question || "None"}
-
-Keep the message under 150 words. Do not quote fake static nightly prices. Format as JSON:
-{
-  "guest_whatsapp_draft": "<message>",
-  "spatial_highlights": ["<highlight 1>", "<highlight 2>"]
 }
-`;
-      const geminiResp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=${geminiApiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.3, responseMimeType: "application/json" }
-          })
-        }
-      );
-
-      if (geminiResp.ok) {
-        const gData = await geminiResp.json();
-        const rawText = gData.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (rawText) draftReply = JSON.parse(rawText);
-      }
-    } catch (e) {
-      console.warn("[Inquiry] Gemini generation fallback:", e);
-    }
-  }
-
-  // Deterministic fallback if Gemini is unconfigured or rate-limited
-  if (!draftReply) {
-    const unitMap = {
-      "full_3bhk": "Full 3 BHK Floor (3 suites, 3 private balconies, twin kitchens)",
-      "wing_2bhk": "2 BHK Main Wing (Forest Green & Terracotta suites + gathering balcony)",
-      "wing_1bhk": "1 BHK Attached Wing (Mustard Yellow suite & Rattan Swing Balcony)"
-    };
-    draftReply = {
-      guest_whatsapp_draft: `Hello ${guest_name}! Warm greetings from Nora's Casinha, Candolim.\n\nWe would love to host you in our ${unitMap[requested_unit] || "residence"} from ${check_in} to ${check_out}.\n\nYour direct guest code *NORACASINHA10* has been applied for a Flat 10% Privilege Discount.\n\nEnjoy our 400m stroll to Candolim Beach, covered parking, and inverter power backup. May we confirm availability for these dates?`,
-      spatial_highlights: ["400m walk to Candolim Beach", "3 Private Balconies", "10% Direct Voucher applied"]
-    };
-  }
-
-  const cleanPhone = guest_phone.replace(/\D/g, "");
-  const oneTapUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(draftReply.guest_whatsapp_draft)}`;
-
-  return res.status(200).json({
-    status: "success",
-    guest_name,
-    draft: draftReply,
-    host_action: {
-      one_tap_whatsapp_url: oneTapUrl
-    }
-  });
-}
-

@@ -1674,9 +1674,6 @@
       .theme-switcher,
       .desktop-host-link-wrap,
       #btnToggleHostView,
-      #hostCommandCenter {
-        display: none !important;
-      }
 
       /* 2. REFINED EDITORIAL COVER HERO */
       .magazine-cover {
@@ -3053,52 +3050,8 @@
        ======================================================================== -->
   <footer class="site-footer">
     <p>© 2026 Nora's Casinha · Candolim, Goa · Direct Guest Privileges</p>
-    <div class="desktop-host-link-wrap">
-      <a href="javascript:void(0)" id="btnToggleHostView" onclick="toggleHostSection()" class="footer-host-link">
-        Sync &amp; Stack
-      </a>
-    </div>
   </footer>
 
-  <!-- ========================================================================
-       COLLAPSIBLE HOST AUTOMATION & PARENT-CHILD SYNC ENGINE SECTION
-       ======================================================================== -->
-  <section style="max-width: 1180px; margin: 0 auto 3.5rem; padding: 0 1.25rem; display: none;" id="hostCommandCenter">
-    <div class="paper-card" id="syncStatusCards">
-      <div
-        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-        <div>
-          <h3 class="serif-display" style="font-size: 1.85rem; color: #DF6D27;">Host Automation &amp; Parent–Child Sync
-            Stack</h3>
-          <p style="font-size: 0.86rem; color: var(--text-on-paper-muted);">
-            Powered by your existing subscriptions: <strong>Hostinger + GitHub + Railway + Supabase + Gemini Pro +
-              Antigravity</strong>.
-          </p>
-        </div>
-        <button class="action-btn" onclick="toggleHostSection()">Close</button>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
-        <div style="background: rgba(0,0,0,0.04); padding: 1rem; border-radius: 12px;">
-          <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">1. Parent–Child Conflict Matrix
-          </div>
-          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Full 3 BHK buyout blocks both 2 BHK &amp; 1
-            BHK child calendars. Any child wing booking automatically blocks the 3 BHK parent calendar while keeping the
-            other wing open.</p>
-        </div>
-        <div style="background: rgba(0,0,0,0.04); padding: 1rem; border-radius: 12px;">
-          <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">2. Railway + Supabase iCal Sync
-          </div>
-          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Polls Airbnb &amp; Agoda iCal feeds every 180
-            seconds into Supabase PostgreSQL and publishes unified conflict-free iCal endpoints.</p>
-        </div>
-        <div style="background: rgba(0,0,0,0.04); padding: 1rem; border-radius: 12px;">
-          <div style="font-weight: 700; font-size: 0.84rem; margin-bottom: 0.25rem;">3. Handholding-to-Autonomy AI</div>
-          <p style="font-size: 0.8rem; color: var(--text-on-paper-muted);">Gemini Pro drafts spatial guest replies for
-            1-tap WhatsApp approval before transitioning to full autonomy.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ========================================================================
        FULL-SCREEN SINGLE-IMAGE POP-OUT CINEMA VIEWER
@@ -3174,7 +3127,7 @@
               Live Suite Availability
             </label>
             <span class="live-sync-indicator" id="calSyncBadge">
-              <span class="pulse-dot"></span> Live OTA Sync
+              <span class="pulse-dot"></span> Checking availability…
             </span>
           </div>
 
@@ -3189,7 +3142,7 @@
           <div class="cal-frame">
             <div class="cal-header">
               <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous Month">❮</button>
-              <div class="cal-month-title" id="calMonthTitle">November 2026</div>
+              <div class="cal-month-title" id="calMonthTitle"></div>
               <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next Month">❯</button>
             </div>
 
@@ -3216,8 +3169,8 @@
           </div>
 
           <!-- Hidden inputs for WhatsApp submission -->
-          <input type="hidden" id="checkInDate" value="2026-11-15" />
-          <input type="hidden" id="checkOutDate" value="2026-11-19" />
+          <input type="hidden" id="checkInDate" value="" />
+          <input type="hidden" id="checkOutDate" value="" />
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
           <div>
@@ -3525,28 +3478,70 @@
     // ==========================================================================
     // 2B. LIVE OTA AVAILABILITY CALENDAR WITH STRIKETHROUGH BOOKED DATES
     // ==========================================================================
-    let calYear = 2026;
-    let calMonth = 10; // 0-based: 10 is November 2026
-    let selectedCheckIn = "2026-11-15";
-    let selectedCheckOut = "2026-11-19";
+    // Today in Goa (YYYY-MM-DD)
+    const TODAY_ISO = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    let calYear = parseInt(TODAY_ISO.slice(0, 4), 10);
+    let calMonth = parseInt(TODAY_ISO.slice(5, 7), 10) - 1; // 0-based
+    let selectedCheckIn = null;
+    let selectedCheckOut = null;
 
-    // Real-time synced reservations from Airbnb & OTAs
-    const REAL_BLOCKED_DATES = {
-      "3bhk": new Set([
-        "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-24", "2026-11-25",
-        "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29",
-        "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"
-      ]),
-      "2bhk": new Set([
-        "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-24", "2026-11-25",
-        "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"
-      ]),
-      "1bhk": new Set([
-        "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-26", "2026-11-27"
-      ])
-    };
+    // Unavailable nights per tier, loaded from /api/availability (synced from Airbnb & Agoda).
+    const TIER_UNIT = { "3bhk": "full_3bhk", "2bhk": "wing_2bhk", "1bhk": "wing_1bhk" };
+    let BLOCKED_NIGHTS = { "3bhk": new Set(), "2bhk": new Set(), "1bhk": new Set() };
+    let availabilityLoaded = false;
+
+    async function loadAvailability() {
+      const badge = document.getElementById("calSyncBadge");
+      try {
+        const resp = await fetch("/api/availability", { headers: { Accept: "application/json" } });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        for (const [tier, unit] of Object.entries(TIER_UNIT)) {
+          BLOCKED_NIGHTS[tier] = new Set((data.units && data.units[unit]) || []);
+        }
+        availabilityLoaded = true;
+        if (badge) badge.innerHTML = '<span class="pulse-dot"></span> Live availability';
+        validateSelection();
+      } catch (e) {
+        availabilityLoaded = false;
+        if (badge) badge.textContent = "Availability confirmed on WhatsApp";
+      }
+      renderCalendar();
+    }
+
+    function nightsFree(fromIso, toIso) {
+      const blocked = BLOCKED_NIGHTS[currentTier] || BLOCKED_NIGHTS["3bhk"];
+      const d = new Date(fromIso + "T00:00:00Z");
+      const end = new Date(toIso + "T00:00:00Z");
+      while (d < end) {
+        if (blocked.has(d.toISOString().slice(0, 10))) return false;
+        d.setUTCDate(d.getUTCDate() + 1);
+      }
+      return true;
+    }
+
+    // Drop a selection that is no longer valid (e.g. after switching unit).
+    function validateSelection() {
+      const blocked = BLOCKED_NIGHTS[currentTier] || BLOCKED_NIGHTS["3bhk"];
+      if (selectedCheckIn && (selectedCheckIn < TODAY_ISO || blocked.has(selectedCheckIn) ||
+          (selectedCheckOut && !nightsFree(selectedCheckIn, selectedCheckOut)))) {
+        selectedCheckIn = null;
+        selectedCheckOut = null;
+        syncHiddenDateInputs();
+      }
+    }
+
+    function syncHiddenDateInputs() {
+      const ciInput = document.getElementById("checkInDate");
+      const coInput = document.getElementById("checkOutDate");
+      if (ciInput) ciInput.value = selectedCheckIn || "";
+      if (coInput) coInput.value = selectedCheckOut || "";
+    }
 
     function shiftCalendarMonth(delta) {
+      const nextIndex = calYear * 12 + calMonth + delta;
+      const todayIndex = parseInt(TODAY_ISO.slice(0, 4), 10) * 12 + parseInt(TODAY_ISO.slice(5, 7), 10) - 1;
+      if (nextIndex < todayIndex || nextIndex > todayIndex + 17) return;
       calMonth += delta;
       if (calMonth < 0) {
         calMonth = 11;
@@ -3572,7 +3567,7 @@
 
       const firstDay = new Date(calYear, calMonth, 1).getDay();
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const blockedSet = REAL_BLOCKED_DATES[currentTier] || REAL_BLOCKED_DATES["3bhk"];
+      const blockedSet = BLOCKED_NIGHTS[currentTier] || BLOCKED_NIGHTS["3bhk"];
 
       for (let i = 0; i < firstDay; i++) {
         const emptyCell = document.createElement("div");
@@ -3586,10 +3581,18 @@
         cell.className = "cal-day";
         cell.textContent = day;
 
+        const isPast = dStr < TODAY_ISO;
         const isBooked = blockedSet.has(dStr);
-        if (isBooked) {
+        // A booked night can still be a check-out day if every night before it is free.
+        const canCheckOutHere = isBooked && selectedCheckIn && !selectedCheckOut &&
+          dStr > selectedCheckIn && nightsFree(selectedCheckIn, dStr);
+        if (isPast) {
+          cell.classList.add("past");
+          cell.setAttribute("aria-disabled", "true");
+        } else if (isBooked && !canCheckOutHere) {
           cell.classList.add("booked");
-          cell.title = "Booked via Airbnb/OTA";
+          cell.title = "Not available";
+          cell.setAttribute("aria-disabled", "true");
         } else {
           cell.classList.add("available");
           cell.onclick = () => onSelectDate(dStr);
@@ -3609,45 +3612,22 @@
     }
 
     function onSelectDate(dStr) {
-      const blockedSet = REAL_BLOCKED_DATES[currentTier] || REAL_BLOCKED_DATES["3bhk"];
-      if (blockedSet.has(dStr)) return;
+      if (dStr < TODAY_ISO) return;
+      const blockedSet = BLOCKED_NIGHTS[currentTier] || BLOCKED_NIGHTS["3bhk"];
 
-      if (!selectedCheckIn || (selectedCheckIn && selectedCheckOut)) {
+      if (selectedCheckIn && !selectedCheckOut && dStr > selectedCheckIn) {
+        if (nightsFree(selectedCheckIn, dStr)) {
+          selectedCheckOut = dStr;
+        } else {
+          showToast("Some of those nights are already booked — please pick other dates.");
+          if (!blockedSet.has(dStr)) { selectedCheckIn = dStr; selectedCheckOut = null; }
+        }
+      } else if (!blockedSet.has(dStr)) {
         selectedCheckIn = dStr;
         selectedCheckOut = null;
-      } else if (selectedCheckIn && !selectedCheckOut) {
-        if (dStr > selectedCheckIn) {
-          // Verify no blocked dates exist between check-in and check-out
-          let hasConflict = false;
-          let cur = new Date(selectedCheckIn);
-          const end = new Date(dStr);
-          while (cur < end) {
-            const iso = cur.toISOString().slice(0, 10);
-            if (blockedSet.has(iso)) {
-              hasConflict = true;
-              break;
-            }
-            cur.setDate(cur.getDate() + 1);
-          }
-
-          if (hasConflict) {
-            showToast("Selected range overlaps with dates reserved on Airbnb!");
-            selectedCheckIn = dStr;
-            selectedCheckOut = null;
-          } else {
-            selectedCheckOut = dStr;
-          }
-        } else {
-          selectedCheckIn = dStr;
-          selectedCheckOut = null;
-        }
       }
 
-      const ciInput = document.getElementById("checkInDate");
-      const coInput = document.getElementById("checkOutDate");
-      if (ciInput) ciInput.value = selectedCheckIn || "";
-      if (coInput) coInput.value = selectedCheckOut || "";
-
+      syncHiddenDateInputs();
       renderCalendar();
     }
 
@@ -3687,6 +3667,7 @@
       verifyAndAlignPhotos();
       initSwipeCarousels();
       renderCalendar();
+      loadAvailability();
 
       if (window.innerWidth <= 768) {
         const cadDet = document.getElementById("mobileCadDetails");
@@ -3872,6 +3853,7 @@
       }
 
       setActiveStep(cfg.defaultStep, 0);
+      validateSelection();
       renderCalendar();
       showToast(`Selected ${tierKey.toUpperCase()} configuration · Tariff shared on request`);
     }
@@ -3902,12 +3884,6 @@
       document.getElementById("bookingModal").classList.remove("open");
     }
 
-    function toggleHostSection() {
-      const sec = document.getElementById("hostCommandCenter");
-      const isHidden = sec.style.display === "none";
-      sec.style.display = isHidden ? "block" : "none";
-      if (isHidden) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
 
     function submitDirectBooking(e) {
       e.preventDefault();
@@ -3924,25 +3900,22 @@
       const msg = `Hi Nora's Casinha! I'm ${name}${phoneText}. I'd like to check availability & tariff for the ${tierLabels[currentTier]} from ${ci} to ${co} using Direct Guest Voucher code NORACASINHA10.`;
       const waUrl = `https://wa.me/919475233731?text=${encodeURIComponent(msg)}`;
 
-      // Non-blocking lead capture & Gemini concierge dispatch to Railway worker
+      // Save the inquiry on our own server (non-blocking — WhatsApp always opens).
       try {
-        const workerApi = window.NORA_WORKER_URL || "https://api.noracasinha.com";
-        fetch(`${workerApi}/api/inquiry`, {
+        fetch("/api/inquiry", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          keepalive: true,
           body: JSON.stringify({
             guest_name: name,
-            guest_phone: phoneInput || "Direct WhatsApp",
-            requested_unit: currentTier === "3bhk" ? "full_3bhk" : (currentTier === "2bhk" ? "wing_2bhk" : "wing_1bhk"),
+            guest_phone: phoneInput,
+            requested_unit: TIER_UNIT[currentTier] || "full_3bhk",
             check_in: ci,
             check_out: co,
-            num_guests: currentTier === "3bhk" ? 6 : (currentTier === "2bhk" ? 4 : 2),
             voucher_code: "NORACASINHA10"
           })
         }).catch(() => {});
-      } catch (err) {
-        // Fail-silent so WhatsApp launch is never blocked
-      }
+      } catch (err) {}
 
       closeBookingModal();
       window.open(waUrl, "_blank", "noopener,noreferrer");
