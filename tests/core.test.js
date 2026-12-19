@@ -47,7 +47,7 @@ test("classifies summaries", () => {
 test("flat rules: which units each entry closes", () => {
   assert.deepEqual(unitsClosedBy({ unit: "full_3bhk", kind: "reservation" }), ["full_3bhk", "wing_2bhk", "wing_1bhk"]);
   assert.deepEqual(unitsClosedBy({ unit: "full_3bhk", kind: "block" }), ["full_3bhk"]);
-  assert.deepEqual(unitsClosedBy({ unit: "wing_2bhk", kind: "block" }), ["wing_2bhk", "full_3bhk"]);
+  assert.deepEqual(unitsClosedBy({ unit: "wing_2bhk", kind: "block" }), ["wing_2bhk"]);
   assert.deepEqual(unitsClosedBy({ unit: "wing_1bhk", kind: "reservation" }), ["wing_1bhk", "full_3bhk"]);
 });
 
@@ -76,4 +76,16 @@ test("generated calendar round-trips through the parser", () => {
   assert.equal(events.length, 1);
   assert.equal(events[0].end, "2027-01-03");
   assert.match(ics, /X-WR-CALNAME:Test\\, Inc/);
+});
+
+test("wing blocks do not close the full flat (Airbnb 3 BHK open on 21-22 Dec)", () => {
+  const nights = blockedNights([
+    { unit: "wing_2bhk", kind: "block", check_in: "2026-12-19", check_out: "2027-01-10", status: "confirmed" },
+    { unit: "wing_1bhk", kind: "block", check_in: "2026-12-19", check_out: "2027-01-10", status: "confirmed" },
+    { unit: "full_3bhk", kind: "reservation", check_in: "2026-12-19", check_out: "2026-12-21", status: "confirmed" }
+  ], "2026-12-19", 30);
+  assert.equal(nights.full_3bhk.has("2026-12-21"), false);
+  assert.equal(nights.full_3bhk.has("2026-12-22"), false);
+  assert.equal(nights.full_3bhk.has("2026-12-20"), true);
+  assert.equal(nights.wing_2bhk.has("2026-12-21"), true);
 });

@@ -27,7 +27,7 @@ other directly, and the host still blocks Airbnb by hand for WhatsApp bookings.
 | Entry on…        | Reservation closes        | "Not available" block closes |
 |------------------|---------------------------|------------------------------|
 | Full 3 BHK       | 3 BHK + both wings        | 3 BHK only                   |
-| 2 BHK or 1 BHK   | that wing + 3 BHK         | that wing + 3 BHK            |
+| 2 BHK or 1 BHK   | that wing + 3 BHK         | that wing only               |
 
 Property-specific settings (units, feeds, allowed calendar hosts) live in `lib/config.js`.
 
