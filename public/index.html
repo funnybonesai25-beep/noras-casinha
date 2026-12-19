@@ -2273,6 +2273,13 @@
     .amenities-icon-grid { display: flex !important; flex-wrap: wrap; justify-content: center; }
     .amenities-icon-grid > .amenity-icon-item { flex: 0 0 calc((100% - 3rem) / 3); }
     @media (max-width: 768px) { .amenities-icon-grid > .amenity-icon-item { flex-basis: calc((100% - 1rem) / 3); } }
+
+    /* Pool & complex photo pair (inside Amenities) */
+    .complex-strip { display: flex; gap: 1rem; justify-content: center; max-width: 760px; margin: 2rem auto .5rem; }
+    .complex-strip figure { margin: 0; flex: 1 1 0; max-width: 380px; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.08); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+    .complex-strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .complex-strip figcaption { padding: .5rem .75rem; font-size: .8rem; font-weight: 700; color: #fff; text-align: center; letter-spacing: .02em; }
+    @media (max-width: 640px) { .complex-strip { gap: .6rem; margin-top: 1.5rem; } .complex-strip figcaption { font-size: .72rem; padding: .4rem .5rem; } }
   </style>
 </head>
 
@@ -3023,6 +3030,18 @@
             <div class="amenity-icon-label">Food &amp; Grocery Delivery</div>
             <div class="amenity-icon-sub">Swiggy, Zomato, Zepto &amp; Instamart</div>
           </div>
+        </div>
+
+        <!-- Pool & complex photos (smaller phone photos, kept at a size where they stay sharp) -->
+        <div class="complex-strip">
+          <figure>
+            <img src="assets/complex/society-pool.webp" width="1080" height="608" loading="lazy" decoding="async" alt="The society swimming pool, surrounded by palms and the residential blocks" />
+            <figcaption>Society pool</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/complex/complex-aerial.webp" width="588" height="322" loading="lazy" decoding="async" alt="Aerial view of the gated complex with the pool and lawns" />
+            <figcaption>The gated complex</figcaption>
+          </figure>
         </div>
 
         <!-- Featured Line-Art Callout Banner Inside Amenities Poster -->
