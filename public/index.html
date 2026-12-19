@@ -2268,6 +2268,11 @@
       .review-card { flex-basis: 84%; }
       .reviews-head h2 { font-size: 1.7rem; }
     }
+
+    /* Amenities: centre the last row */
+    .amenities-icon-grid { display: flex !important; flex-wrap: wrap; justify-content: center; }
+    .amenities-icon-grid > .amenity-icon-item { flex: 0 0 calc((100% - 3rem) / 3); }
+    @media (max-width: 768px) { .amenities-icon-grid > .amenity-icon-item { flex-basis: calc((100% - 1rem) / 3); } }
   </style>
 </head>
 
