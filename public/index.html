@@ -1,16 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dusk">
+<html lang="en" data-theme="linen">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nora's Casinha · Candolim, Goa — Luxury 3 BHK Lookbook & Interactive 5-Bay Tour</title>
-  <meta property="og:title" content="Nora's Casinha · Candolim, Goa — Luxury 3 BHK Lookbook & Interactive 5-Bay Tour" />
-  <meta property="og:description" content="Direct booking privileges, floor plans, and curated photo gallery for Nora's Casinha in Candolim, Goa. Save 10% direct with code NORACASINHA10." />
+  <title>Nora's Casinha · 3 BHK Holiday Home in Candolim, Goa</title>
+  <meta name="description" content="Nora's Casinha — a 3 BHK holiday home in Candolim, North Goa with three AC suites, two kitchens and three balconies. Book the whole floor (up to 9 guests) or a private 2 BHK / 1 BHK wing. Save 10% when you book direct on WhatsApp." />
+  <link rel="canonical" href="https://noras-casinha.vercel.app/" />
+  <meta name="theme-color" content="#F7F3EB" />
+  <link rel="icon" type="image/png" href="/assets/logos/logo_transparent.png" />
+  <link rel="apple-touch-icon" href="/assets/logos/logo_transparent.png" />
+  <meta property="og:site_name" content="Nora's Casinha" />
+  <meta property="og:title" content="Nora's Casinha · 3 BHK Holiday Home in Candolim, Goa" />
+  <meta property="og:description" content="Three AC suites, two kitchens, three balconies. Book the whole floor or a private wing — 10% off when you book direct." />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="https://noras-casinha.vercel.app/" />
-  <meta property="og:image" content="https://noras-casinha.vercel.app/assets/images/living_2bhk_evening_hero.jpg" />
+  <meta property="og:image" content="https://noras-casinha.vercel.app/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The living room at Nora's Casinha, Candolim" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="assets/images/living_2bhk_evening_hero-1024.webp" type="image/webp" fetchpriority="high" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Nora's Casinha", "description": "Nora's Casinha — a 3 BHK holiday home in Candolim, North Goa with three AC suites, two kitchens and three balconies. Book the whole floor (up to 9 guests) or a private 2 BHK / 1 BHK wing. Save 10% when you book direct on WhatsApp.", "url": "https://noras-casinha.vercel.app/", "image": ["https://noras-casinha.vercel.app/assets/og-cover.jpg"], "telephone": "+91-94752-33731", "email": "noracasinha@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Candolim", "addressRegion": "Goa", "addressCountry": "IN"}, "checkinTime": "14:00", "checkoutTime": "11:00", "numberOfRooms": 3, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parking", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Power backup", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Balcony", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Housekeeping", "value": true}, {"@type": "LocationFeatureSpecification", "name": "TV", "value": true}]}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1670,10 +1683,11 @@
       }
 
       .nav-controls,
-      .mobile-nav-cta,
       .theme-switcher,
       .desktop-host-link-wrap,
-      #btnToggleHostView,
+      #btnToggleHostView {
+        display: none !important;
+      }
 
       /* 2. REFINED EDITORIAL COVER HERO */
       .magazine-cover {
@@ -2145,6 +2159,85 @@
         transform: scale(0.96) !important;
       }
     }
+
+    /* ==========================================================================
+       2.0 POLISH — inquiry sheet, hero calls-to-action, compact phone header
+       ========================================================================== */
+    :root { --wa-green: #1F8F55; }
+    .cover-cta-row { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.35rem; }
+    .cover-cta-row .action-btn { min-height: 48px; padding: .8rem 1.6rem; font-size: .95rem; border-radius: 999px; }
+    .cover-cta-primary { background: var(--wa-green) !important; border-color: var(--wa-green) !important; color: #fff !important; }
+    .cover-cta-secondary { background: transparent !important; color: var(--accent-olive, #3F4E1E) !important; border: 1.5px solid currentColor !important; }
+    .cover-cta-note { margin: .7rem 0 0; font-size: .8rem; color: var(--text-on-paper-muted, #5A524C); letter-spacing: .01em; }
+    .action-btn:focus-visible, .cal-day:focus-visible, .footer-theme-btn:focus-visible, .inquiry-close:focus-visible { outline: 3px solid #C26D43; outline-offset: 2px; }
+
+    @media (min-width: 769px) {
+      /* Keep the headline and buttons on the first screen */
+      .cover-image-container { aspect-ratio: auto !important; height: min(58vh, 600px); }
+    }
+
+    .footer-theme { display: inline-flex; gap: .35rem; margin-top: .6rem; padding: .2rem; border-radius: 999px; border: 1px solid var(--border-subtle); }
+    .footer-theme-btn { font: inherit; font-size: .75rem; padding: .35rem .8rem; border-radius: 999px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
+    .footer-theme-btn.active { background: var(--accent-primary); color: #fff; }
+
+    /* Inquiry sheet */
+    .inquiry-panel { max-width: 560px !important; padding: 1.4rem 1.4rem 1.2rem !important; }
+    .inquiry-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+    .inquiry-pill { font-size: .66rem !important; padding: .26rem .7rem !important; }
+    .inquiry-title { font-size: 1.85rem; margin: .4rem 0 .2rem; line-height: 1.1; }
+    .inquiry-sub { margin: 0; font-size: .86rem; color: #5A524C; line-height: 1.45; }
+    .inquiry-close { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); background: #fff; color: #2B2623; font-size: 1rem; cursor: pointer; }
+    .inquiry-form { display: flex; flex-direction: column; gap: .8rem; }
+    .inq-field label { display: block; font-size: .78rem; font-weight: 700; color: #2B2623; margin-bottom: .3rem; }
+    .inq-field label em, .inq-dates-label em { font-weight: 500; font-style: normal; color: #7B7068; }
+    .inq-field input, .inq-field select, .inq-field textarea {
+      width: 100%; box-sizing: border-box; padding: .7rem .8rem; border-radius: 12px; border: 1px solid rgba(0,0,0,.2);
+      background: #fff; color: #2B2623; font: inherit; font-size: 16px; /* 16px stops iPhone zoom-on-focus */
+    }
+    .inq-field textarea { resize: vertical; min-height: 64px; }
+    .inq-field input:focus, .inq-field select:focus, .inq-field textarea:focus { outline: none; border-color: #C26D43; box-shadow: 0 0 0 3px rgba(194,109,67,.18); }
+    .inq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .inq-grid .inq-field:nth-child(2) input { max-width: 120px; }
+    .inq-hint { margin: -.35rem 0 0; font-size: .74rem; color: #7B7068; }
+    .inq-dates { border: 1px solid rgba(0,0,0,.14); border-radius: 14px; background: #FBF8F3; padding: 0 !important; }
+    .inq-dates > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .8rem .9rem; flex-wrap: wrap; }
+    .inq-dates > summary::-webkit-details-marker { display: none; }
+    .inq-dates > summary::after { content: "▾"; color: #C26D43; margin-left: auto; transition: transform .2s; }
+    .inq-dates[open] > summary::after { transform: rotate(180deg); }
+    .inq-dates-label { font-size: .8rem; font-weight: 700; color: #2B2623; }
+    .inq-dates-value { font-size: .82rem; color: #3F4E1E; }
+    .inq-dates-body { padding: 0 .75rem .8rem; }
+    .inq-cal-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .4rem; }
+    .cal-day.booked { cursor: pointer; }
+    .cal-day.booked.sel-start, .cal-day.booked.sel-end, .cal-day.booked.sel-range { text-decoration: line-through; }
+    .inq-booked-note { margin: .55rem 0 0; font-size: .8rem; background: #FFF4E5; color: #7A4A12; border-radius: 10px; padding: .55rem .7rem; }
+    .inq-link-btn { margin-top: .45rem; background: none; border: 0; color: #C26D43; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; padding: 0; }
+    .inq-error { margin: 0; font-size: .84rem; color: #A3321A; background: #FDECE8; border-radius: 10px; padding: .55rem .7rem; }
+    .inq-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .inquiry-submit { justify-content: center; gap: .5rem; min-height: 52px; font-size: 1rem !important; border-radius: 999px !important; background: var(--wa-green) !important; border-color: var(--wa-green) !important; color: #fff !important; }
+    .inq-privacy { margin: 0; font-size: .72rem; color: #8A8079; text-align: center; line-height: 1.45; }
+    .inq-privacy a { color: #3F4E1E; }
+
+    @media (max-width: 768px) {
+      /* Compact phone header: logo + WhatsApp on one row, unit switch below */
+      .top-nav { display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "brand cta" "tiers tiers"; gap: .45rem .6rem !important; padding: .45rem .8rem .55rem !important; }
+      .brand-cluster { grid-area: brand; justify-content: flex-start !important; }
+      .brand-logo-img { height: 38px !important; }
+      .tier-selector { grid-area: tiers; }
+      .mobile-nav-cta { grid-area: cta; display: inline-flex !important; align-items: center; gap: .35rem; align-self: center; padding: .5rem .9rem; border-radius: 999px; background: var(--wa-green); color: #fff !important; font-weight: 700; font-size: .8rem; text-decoration: none; }
+      .cover-cta-row { flex-direction: column; gap: .55rem; margin-top: 1.1rem; }
+      .cover-cta-row .action-btn { width: 100%; justify-content: center; }
+      .mobile-bar-btn { background: var(--wa-green) !important; }
+      .inquiry-panel { max-height: 92vh !important; }
+      .inquiry-title { font-size: 1.55rem; }
+    }
+    @media (max-width: 400px) {
+      .inq-grid { grid-template-columns: 1fr; }
+      .inq-grid .inq-field:nth-child(2) input { max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 
@@ -2175,25 +2268,26 @@
 
     <!-- Quick Mobile Action -->
     <a href="https://wa.me/919475233731?text=Hi%20Nora's%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code:%20NORACASINHA10)"
-      target="_blank" rel="noopener" class="mobile-nav-cta">
-      💬 10% Off
+      target="_blank" rel="noopener" class="mobile-nav-cta" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      WhatsApp
     </a>
 
     <div class="nav-controls">
       <div class="theme-switcher" aria-label="Lookbook Color Palette">
-        <button class="theme-btn active" id="theme-dusk" onclick="setTheme('dusk')"
+        <button class="theme-btn" id="theme-dusk" onclick="setTheme('dusk')"
           title="Warm Dusk Gallery Mat (Matches Reference PDF)">
           <span class="swatch-dot" style="background: #524842; border: 1px solid #D97941;"></span>
           Warm Dusk
         </button>
-        <button class="theme-btn" id="theme-linen" onclick="setTheme('linen')" title="Sunlit Goan Linen (Light Ivory)">
+        <button class="theme-btn active" id="theme-linen" onclick="setTheme('linen')" title="Sunlit Goan Linen (Light Ivory)">
           <span class="swatch-dot" style="background: #F7F3EB; border: 1px solid #3F4E1E;"></span>
           Sunlit Linen
         </button>
       </div>
 
       <button class="action-btn" onclick="openBookingModal()">
-        Inquire on WhatsApp
+        Ask on WhatsApp
       </button>
     </div>
   </header>
@@ -2233,6 +2327,12 @@
         <span class="spec-chip">🍳 2 Kitchens</span>
         <span class="spec-chip" style="background: rgba(37, 211, 102, 0.15); color: #128C7E;">🏷️ 10% Off Direct</span>
       </div>
+
+      <div class="cover-cta-row">
+        <button type="button" class="action-btn cover-cta-primary" onclick="openBookingModal()">Ask on WhatsApp</button>
+        <button type="button" class="action-btn outline cover-cta-secondary" onclick="openBookingModal(true)">See availability</button>
+      </div>
+      <p class="cover-cta-note">Dates optional · Personal reply · 10% off when you book direct</p>
     </div>
   </section>
 
@@ -3039,7 +3139,7 @@
           We look<br />forward to<br />hosting<br />you!
         </h2>
         <button class="action-btn" style="padding: 0.65rem 1.5rem; font-size: 0.86rem;" onclick="openBookingModal()">
-          Request Dates &amp; Tariff on WhatsApp
+          Ask on WhatsApp
         </button>
       </div>
     </div>
@@ -3050,6 +3150,10 @@
        ======================================================================== -->
   <footer class="site-footer">
     <p>© 2026 Nora's Casinha · Candolim, Goa · Direct Guest Privileges</p>
+    <div class="footer-theme" role="group" aria-label="Colour theme">
+      <button type="button" class="footer-theme-btn active" data-theme="linen" onclick="setTheme('linen')">Sunlit Linen</button>
+      <button type="button" class="footer-theme-btn" data-theme="dusk" onclick="setTheme('dusk')">Warm Dusk</button>
+    </div>
   </footer>
 
 
@@ -3081,115 +3185,92 @@
        MODAL: DIRECT WHATSAPP INQUIRY & VOUCHER DRAWER (NO STATIC PRICING)
        ======================================================================== -->
   <div class="modal-backdrop" id="bookingModal" onclick="if(event.target === this) closeBookingModal()">
-    <div class="modal-panel" style="max-width: 560px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+    <div class="modal-panel inquiry-panel" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+      <div class="inquiry-head">
         <div>
-          <span class="voucher-olive-pill" style="font-size: 0.66rem; padding: 0.24rem 0.65rem;">PROMO CODE:
-            NORACASINHA10 (FLAT 10% OFF)</span>
-          <h2 class="serif-display" style="font-size: 1.85rem; margin-top: 0.35rem;">Direct Availability &amp; Tariff
-            Inquiry</h2>
+          <span class="voucher-olive-pill inquiry-pill">Direct guests save 10% · NORACASINHA10</span>
+          <h2 class="serif-display inquiry-title" id="inquiryTitle">Ask about your stay</h2>
+          <p class="inquiry-sub">Dates are optional — tell us what you have in mind and we'll reply personally on WhatsApp.</p>
         </div>
-        <button class="action-btn outline" style="color: #2B2623; border-color: rgba(0,0,0,0.2);"
-          onclick="closeBookingModal()">&#10005;</button>
+        <button type="button" class="inquiry-close" onclick="closeBookingModal()" aria-label="Close">&#10005;</button>
       </div>
 
-      <div
-        style="display: flex; align-items: center; gap: 1rem; background: #F4EFE6; padding: 0.85rem 1rem; border-radius: 12px; margin-bottom: 1rem;">
-        <img id="modalQrImg" src="" alt="WhatsApp QR"
-          style="width: 78px; height: 78px; border-radius: 8px; background: #FFF; padding: 4px;" />
-        <div style="font-size: 0.82rem; color: #2B2623;">
-          <div style="font-weight: 700; color: #3F4E1E; margin-bottom: 0.2rem;">Scan QR or Message Us Directly</div>
-          <div>💬 WhatsApp: <a
-              href="https://wa.me/919475233731?text=Hi%20Nora%27s%20Casinha!%20I%20would%20like%20to%20inquire%20about%20a%20direct%20booking%20(Code%3A%20NORACASINHA10)"
-              target="_blank" style="color: #C86D3B; font-weight: 700; text-decoration: none;">+919475233731</a></div>
-          <div>✉️ Email: <a href="mailto:noracasinha@gmail.com"
-              style="color: #3F4E1E; font-weight: 700; text-decoration: none;">noracasinha@gmail.com</a></div>
-        </div>
-      </div>
-
-      <form id="bookingForm" onsubmit="submitDirectBooking(event)"
-        style="display: flex; flex-direction: column; gap: 0.8rem;">
-        <div>
-          <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Preferred Suite
-            Configuration</label>
-          <select id="modalTierSelect" onchange="selectTier(this.value)"
-            style="width: 100%; padding: 0.6rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22); background: #FFF; color: #2B2623; font-family: inherit;">
-            <option value="3bhk">Full 3-BHK Floor — All 5 Bays Unlocked (Up to 9 Guests)</option>
-            <option value="2bhk">2-BHK Main Wing — Forest Green &amp; Terracotta Suites (Up to 6 Guests)</option>
-            <option value="1bhk">1-BHK Attached Wing — Mustard Yellow Suite &amp; Swing Balcony (Up to 3 Guests)
-            </option>
+      <form id="bookingForm" onsubmit="submitDirectBooking(event)" novalidate class="inquiry-form">
+        <div class="inq-field">
+          <label for="modalTierSelect">Which space?</label>
+          <select id="modalTierSelect" onchange="selectTier(this.value)">
+            <option value="3bhk">Full 3 BHK floor · up to 9 guests</option>
+            <option value="2bhk">2 BHK wing · up to 6 guests</option>
+            <option value="1bhk">1 BHK wing · up to 3 guests</option>
           </select>
         </div>
-        <!-- Interactive Live Availability Calendar Section -->
-        <div class="calendar-widget-wrapper">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-            <label style="font-size: 0.8rem; font-weight: 700; color: #2B2623; margin: 0;">
-              Live Suite Availability
-            </label>
-            <span class="live-sync-indicator" id="calSyncBadge">
-              <span class="pulse-dot"></span> Checking availability…
-            </span>
+
+        <details class="calendar-widget-wrapper inq-dates" id="inqDates">
+          <summary>
+            <span class="inq-dates-label">Dates <em>(optional)</em></span>
+            <span class="inq-dates-value"><strong id="displayCheckIn">Any date</strong> → <strong id="displayCheckOut">Any date</strong></span>
+          </summary>
+          <div class="inq-dates-body">
+            <div class="inq-cal-top">
+              <div class="calendar-legend-bar">
+                <span class="cal-legend-item"><span class="legend-swatch swatch-available"></span> Open</span>
+                <span class="cal-legend-item"><span class="legend-swatch swatch-booked"></span> <del>Looks booked</del></span>
+                <span class="cal-legend-item"><span class="legend-swatch swatch-selected"></span> Your dates</span>
+              </div>
+              <span class="live-sync-indicator" id="calSyncBadge"><span class="pulse-dot"></span> Checking…</span>
+            </div>
+            <div class="cal-frame">
+              <div class="cal-header">
+                <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">❮</button>
+                <div class="cal-month-title" id="calMonthTitle"></div>
+                <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next month">❯</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="cal-days-grid" id="calDaysGrid"></div>
+            </div>
+            <p class="inq-booked-note" id="calBookedNote" hidden>Some of these nights look booked. Send anyway — we'll check and suggest options.</p>
+            <button type="button" class="inq-link-btn" id="calClearBtn" onclick="clearDates()" hidden>Clear dates</button>
           </div>
-
-          <!-- Strikethrough Legend -->
-          <div class="calendar-legend-bar">
-            <span class="cal-legend-item"><span class="legend-swatch swatch-available"></span> Open</span>
-            <span class="cal-legend-item"><span class="legend-swatch swatch-booked"></span> <del>Booked</del></span>
-            <span class="cal-legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
-          </div>
-
-          <!-- Calendar Frame -->
-          <div class="cal-frame">
-            <div class="cal-header">
-              <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous Month">❮</button>
-              <div class="cal-month-title" id="calMonthTitle"></div>
-              <button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next Month">❯</button>
-            </div>
-
-            <div class="cal-weekdays">
-              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-            </div>
-
-            <div class="cal-days-grid" id="calDaysGrid">
-              <!-- Dynamically populated with strikethrough dates -->
-            </div>
-          </div>
-
-          <!-- Selected Dates Bar -->
-          <div class="cal-selected-bar" id="calSelectedBar">
-            <div class="cal-sel-pill">
-              <span class="sel-label">CHECK-IN:</span>
-              <strong id="displayCheckIn">15 Nov 2026</strong>
-            </div>
-            <div class="cal-arrow">➔</div>
-            <div class="cal-sel-pill">
-              <span class="sel-label">CHECK-OUT:</span>
-              <strong id="displayCheckOut">19 Nov 2026</strong>
-            </div>
-          </div>
-
-          <!-- Hidden inputs for WhatsApp submission -->
           <input type="hidden" id="checkInDate" value="" />
           <input type="hidden" id="checkOutDate" value="" />
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">Your
-              Name</label>
-            <input type="text" id="guestName" placeholder="e.g., Aarav Mehta" required
-              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+        </details>
+
+        <div class="inq-grid">
+          <div class="inq-field">
+            <label for="guestName">Your name *</label>
+            <input type="text" id="guestName" autocomplete="name" placeholder="e.g. Aarav Mehta" maxlength="80" required />
           </div>
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">WhatsApp /
-              Phone</label>
-            <input type="tel" id="guestPhone" placeholder="WhatsApp / Phone (Optional)"
-              style="width: 100%; padding: 0.55rem; border-radius: 10px; border: 1px solid rgba(0,0,0,0.22);" />
+          <div class="inq-field">
+            <label for="guestCount">Guests</label>
+            <input type="number" id="guestCount" inputmode="numeric" min="1" max="12" value="2" />
+          </div>
+          <div class="inq-field">
+            <label for="guestPhone">WhatsApp / phone</label>
+            <input type="tel" id="guestPhone" autocomplete="tel" inputmode="tel" placeholder="+91 98xxx xxxxx" maxlength="24" />
+          </div>
+          <div class="inq-field">
+            <label for="guestEmail">Email</label>
+            <input type="email" id="guestEmail" autocomplete="email" placeholder="you@example.com" maxlength="120" />
           </div>
         </div>
-        <button type="submit" class="action-btn"
-          style="justify-content: center; padding: 0.78rem; font-size: 0.9rem; margin-top: 0.25rem; background: #3F4E1E;">
-          Send Inquiry on WhatsApp (+91 9475233731) &#8599;
+        <p class="inq-hint">Add at least a phone number or an email so we can reply.</p>
+
+        <div class="inq-field">
+          <label for="guestMessage">Anything we should know? <em>(optional)</em></label>
+          <textarea id="guestMessage" rows="2" maxlength="600" placeholder="Occasion, arrival time, flexible dates, pets…"></textarea>
+        </div>
+
+        <div class="inq-hp" aria-hidden="true"><label>Website<input type="text" id="inqWebsite" tabindex="-1" autocomplete="off" /></label></div>
+
+        <p class="inq-error" id="inqError" role="alert" hidden></p>
+
+        <button type="submit" class="action-btn inquiry-submit">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Send on WhatsApp
         </button>
+        <p class="inq-privacy">We save these details, with your approximate city, only to reply to you. Prefer email? <a href="mailto:noracasinha@gmail.com">noracasinha@gmail.com</a></p>
       </form>
     </div>
   </div>
@@ -3200,10 +3281,10 @@
   <div class="mobile-bottom-bar" id="mobileStickyCta">
     <div class="mobile-bar-info">
       <span class="mobile-bar-tier" id="mobileStickyTierLabel">Full 3 BHK · Up to 9</span>
-      <span class="mobile-bar-code">Code: <strong>NORACASINHA10</strong> (10% Off)</span>
+      <span class="mobile-bar-code">Dates optional · <strong>10% off</strong> direct</span>
     </div>
     <button class="mobile-bar-btn" type="button" onclick="openBookingModal()">
-      Check Dates
+      Ask on WhatsApp
     </button>
   </div>
 
@@ -3235,6 +3316,18 @@
       "logo_dusk": "assets/logos/logo_dusk.png",
       "whatsapp_qr": "assets/qr/whatsapp_qr.png"
     };
+
+
+    // High-quality WebP copies sized for each screen; full originals stay for full-screen view.
+    const PHOTO_WIDTHS = {"balcony_swing_lifestyle":[1024],"dining_kitchen_1bhk_wide":[960,1600,1920],"dining_kitchen_2bhk_closeup":[1024],"dining_kitchen_2bhk_openplan":[1024],"dining_kitchen_2bhk_wide":[1024],"green_suite_balcony_tv_axis":[960,1600,1920],"green_suite_ensuite_axis":[960,1600,1920],"interconnect_vista":[960,1600,1920],"living_2bhk_daylight_wide":[1024],"living_2bhk_evening_hero":[1024],"living_2bhk_reverse_interconnect":[1024],"living_2bhk_sofa_beanbags":[1024],"lounge_1bhk_futon":[960,1600,1920],"terra_suite_vestibule_bath":[960,1600,1920],"terra_suite_window_bay":[960,1600,1920],"yellow_suite_kitchen_door":[960,1600,1920],"yellow_suite_window_alcove":[960,1600,1920]};
+    function applyResponsivePhoto(img, path, sizes) {
+      if (!img) return;
+      const m = /assets\/images\/([a-z0-9_]+)\.jpg$/i.exec(path || "");
+      const list = m && PHOTO_WIDTHS[m[1]];
+      if (!list) { img.removeAttribute("srcset"); return; }
+      img.sizes = sizes || "(max-width: 768px) 100vw, 1140px";
+      img.srcset = list.map(w => `assets/images/${m[1]}-${w}.webp ${w}w`).join(", ");
+    }
 
     // ==========================================================================
     // 2. CURATED 6-CHAPTER ARCHITECTURAL WALKTHROUGH
@@ -3500,11 +3593,11 @@
           BLOCKED_NIGHTS[tier] = new Set((data.units && data.units[unit]) || []);
         }
         availabilityLoaded = true;
-        if (badge) badge.innerHTML = '<span class="pulse-dot"></span> Live availability';
+        if (badge) badge.innerHTML = '<span class="pulse-dot"></span> Synced with Airbnb';
         validateSelection();
       } catch (e) {
         availabilityLoaded = false;
-        if (badge) badge.textContent = "Availability confirmed on WhatsApp";
+        if (badge) badge.textContent = "We'll confirm on WhatsApp";
       }
       renderCalendar();
     }
@@ -3522,9 +3615,7 @@
 
     // Drop a selection that is no longer valid (e.g. after switching unit).
     function validateSelection() {
-      const blocked = BLOCKED_NIGHTS[currentTier] || BLOCKED_NIGHTS["3bhk"];
-      if (selectedCheckIn && (selectedCheckIn < TODAY_ISO || blocked.has(selectedCheckIn) ||
-          (selectedCheckOut && !nightsFree(selectedCheckIn, selectedCheckOut)))) {
+      if (selectedCheckIn && selectedCheckIn < TODAY_ISO) {
         selectedCheckIn = null;
         selectedCheckOut = null;
         syncHiddenDateInputs();
@@ -3581,21 +3672,17 @@
         cell.className = "cal-day";
         cell.textContent = day;
 
-        const isPast = dStr < TODAY_ISO;
-        const isBooked = blockedSet.has(dStr);
-        // A booked night can still be a check-out day if every night before it is free.
-        const canCheckOutHere = isBooked && selectedCheckIn && !selectedCheckOut &&
-          dStr > selectedCheckIn && nightsFree(selectedCheckIn, dStr);
-        if (isPast) {
+        if (dStr < TODAY_ISO) {
           cell.classList.add("past");
           cell.setAttribute("aria-disabled", "true");
-        } else if (isBooked && !canCheckOutHere) {
-          cell.classList.add("booked");
-          cell.title = "Not available";
-          cell.setAttribute("aria-disabled", "true");
         } else {
-          cell.classList.add("available");
+          // Booked nights stay visible but can still be asked about.
+          cell.classList.add(blockedSet.has(dStr) ? "booked" : "available");
+          if (blockedSet.has(dStr)) cell.title = "Looks booked — you can still ask";
+          cell.setAttribute("role", "button");
+          cell.tabIndex = 0;
           cell.onclick = () => onSelectDate(dStr);
+          cell.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelectDate(dStr); } };
 
           if (selectedCheckIn === dStr) {
             cell.classList.add("sel-start");
@@ -3613,29 +3700,36 @@
 
     function onSelectDate(dStr) {
       if (dStr < TODAY_ISO) return;
-      const blockedSet = BLOCKED_NIGHTS[currentTier] || BLOCKED_NIGHTS["3bhk"];
-
       if (selectedCheckIn && !selectedCheckOut && dStr > selectedCheckIn) {
-        if (nightsFree(selectedCheckIn, dStr)) {
-          selectedCheckOut = dStr;
-        } else {
-          showToast("Some of those nights are already booked — please pick other dates.");
-          if (!blockedSet.has(dStr)) { selectedCheckIn = dStr; selectedCheckOut = null; }
-        }
-      } else if (!blockedSet.has(dStr)) {
+        selectedCheckOut = dStr;
+      } else {
         selectedCheckIn = dStr;
         selectedCheckOut = null;
       }
-
       syncHiddenDateInputs();
       renderCalendar();
+    }
+
+    function clearDates() {
+      selectedCheckIn = null;
+      selectedCheckOut = null;
+      syncHiddenDateInputs();
+      renderCalendar();
+    }
+
+    function selectionLooksBooked() {
+      return Boolean(selectedCheckIn && selectedCheckOut && !nightsFree(selectedCheckIn, selectedCheckOut));
     }
 
     function updateSelectedDatesBar() {
       const inEl = document.getElementById("displayCheckIn");
       const outEl = document.getElementById("displayCheckOut");
-      if (inEl) inEl.textContent = selectedCheckIn ? formatDateNice(selectedCheckIn) : "Select on calendar";
-      if (outEl) outEl.textContent = selectedCheckOut ? formatDateNice(selectedCheckOut) : (selectedCheckIn ? "Tap check-out" : "Select on calendar");
+      if (inEl) inEl.textContent = selectedCheckIn ? formatDateNice(selectedCheckIn) : "Any date";
+      if (outEl) outEl.textContent = selectedCheckOut ? formatDateNice(selectedCheckOut) : (selectedCheckIn ? "Tap check-out" : "Any date");
+      const note = document.getElementById("calBookedNote");
+      if (note) note.hidden = !selectionLooksBooked();
+      const clearBtn = document.getElementById("calClearBtn");
+      if (clearBtn) clearBtn.hidden = !selectedCheckIn;
     }
 
     function formatDateNice(isoStr) {
@@ -3649,20 +3743,27 @@
     // 3. INITIALIZE LOOKBOOK IMAGES, LOGOS & WHATSAPP QR CODE
     // ==========================================================================
     function initApp() {
-      document.getElementById("coverHeroImg").src = PHOTO_BANK["living_2bhk_evening_hero"] || "";
+      const heroImg = document.getElementById("coverHeroImg");
+      applyResponsivePhoto(heroImg, PHOTO_BANK["living_2bhk_evening_hero"], "(max-width: 768px) 100vw, 1140px");
+      heroImg.src = PHOTO_BANK["living_2bhk_evening_hero"] || "";
+      heroImg.fetchPriority = "high";
       document.getElementById("coverLogoImg").src = PHOTO_BANK["logo_light"] || "";
       document.getElementById("closingLogoImg").src = PHOTO_BANK["logo_light"] || "";
       document.getElementById("voucherQrImg").src = PHOTO_BANK["whatsapp_qr"] || "";
-      document.getElementById("modalQrImg").src = PHOTO_BANK["whatsapp_qr"] || "";
       document.getElementById("amenitiesBackdrop").style.backgroundImage = `url(${PHOTO_BANK["dining_kitchen_2bhk_openplan"] || ""})`;
       document.getElementById("closingBackdrop").style.backgroundImage = `url(${PHOTO_BANK["balcony_swing_lifestyle"] || ""})`;
 
       document.querySelectorAll("img[data-photo-key]").forEach(img => {
         const k = img.getAttribute("data-photo-key");
-        if (PHOTO_BANK[k]) img.src = PHOTO_BANK[k];
+        if (PHOTO_BANK[k]) {
+          applyResponsivePhoto(img, PHOTO_BANK[k], "(max-width: 768px) 92vw, 720px");
+          img.src = PHOTO_BANK[k];
+        }
       });
 
-      updateThemeLogos("dusk");
+      let savedTheme = "linen";
+      try { savedTheme = localStorage.getItem("nc_theme") || "linen"; } catch (e) {}
+      setTheme(savedTheme === "dusk" ? "dusk" : "linen", true);
       setActiveStep(0, 0);
       verifyAndAlignPhotos();
       initSwipeCarousels();
@@ -3712,12 +3813,14 @@
       if (mainImg.src && mainImg.getAttribute("data-current-key") !== angObj.imgKey) {
         mainImg.classList.add("crossfading");
         setTimeout(() => {
+          applyResponsivePhoto(mainImg, nextSrc, "(max-width: 768px) 92vw, 760px");
           mainImg.src = nextSrc;
           mainImg.alt = angObj.fullTitle;
           mainImg.setAttribute("data-current-key", angObj.imgKey);
           mainImg.onload = () => mainImg.classList.remove("crossfading");
         }, 110);
       } else {
+        applyResponsivePhoto(mainImg, nextSrc, "(max-width: 768px) 92vw, 760px");
         mainImg.src = nextSrc;
         mainImg.alt = angObj.fullTitle;
         mainImg.setAttribute("data-current-key", angObj.imgKey);
@@ -3865,19 +3968,26 @@
       showToast("Copied promo code NORACASINHA10 (Flat 10% Off Direct Bookings)!");
     }
 
-    function setTheme(themeName) {
+    function setTheme(themeName, quiet) {
       document.documentElement.setAttribute("data-theme", themeName);
+      try { localStorage.setItem("nc_theme", themeName); } catch (e) {}
       ["dusk", "linen"].forEach(t => {
         const b = document.getElementById("theme-" + t);
         if (b) b.classList.toggle("active", t === themeName);
       });
       updateThemeLogos(themeName);
-      showToast(themeName === "dusk" ? "Warm Dusk Gallery Mat active" : "Sunlit Goan Linen active");
+      document.querySelectorAll(".footer-theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === themeName));
+      if (!quiet) showToast(themeName === "dusk" ? "Warm Dusk colours" : "Sunlit Linen colours");
     }
 
-    function openBookingModal() {
+    function openBookingModal(withDates) {
       document.getElementById("bookingModal").classList.add("open");
+      const sel = document.getElementById("modalTierSelect");
+      if (sel) sel.value = currentTier;
+      const d = document.getElementById("inqDates");
+      if (d && withDates) d.open = true;
       renderCalendar();
+      setTimeout(() => document.getElementById("guestName")?.focus({ preventScroll: true }), 50);
     }
 
     function closeBookingModal() {
@@ -3885,20 +3995,46 @@
     }
 
 
+    function inquirySource() {
+      try {
+        const q = new URLSearchParams(location.search);
+        const parts = ["utm_source", "utm_medium", "utm_campaign"].map(k => q.get(k)).filter(Boolean);
+        const saved = sessionStorage.getItem("nc_source");
+        if (parts.length) { const v = parts.join(" / "); sessionStorage.setItem("nc_source", v); return v; }
+        return saved || "";
+      } catch (e) { return ""; }
+    }
+
     function submitDirectBooking(e) {
       e.preventDefault();
-      const name = document.getElementById("guestName").value.trim();
-      const phoneInput = document.getElementById("guestPhone") ? document.getElementById("guestPhone").value.trim() : "";
-      const phoneText = phoneInput ? ` (${phoneInput})` : "";
-      const ci = document.getElementById("checkInDate").value;
-      const co = document.getElementById("checkOutDate").value;
-      if (!ci || !co) {
-        showToast("Please select your Check-In and Check-Out dates on the calendar first!");
-        return;
-      }
-      const tierLabels = { "3bhk": "Full 3-BHK Floor", "2bhk": "2-BHK Main Wing", "1bhk": "1-BHK Attached Wing" };
-      const msg = `Hi Nora's Casinha! I'm ${name}${phoneText}. I'd like to check availability & tariff for the ${tierLabels[currentTier]} from ${ci} to ${co} using Direct Guest Voucher code NORACASINHA10.`;
-      const waUrl = `https://wa.me/919475233731?text=${encodeURIComponent(msg)}`;
+      const val = id => (document.getElementById(id)?.value || "").trim();
+      const name = val("guestName");
+      const phone = val("guestPhone");
+      const email = val("guestEmail");
+      const guests = Math.max(1, Math.min(12, parseInt(val("guestCount"), 10) || 2));
+      const note = val("guestMessage");
+      const ci = val("checkInDate");
+      const co = val("checkOutDate");
+      const err = document.getElementById("inqError");
+      const showErr = (m) => { err.textContent = m; err.hidden = false; };
+
+      if (!name) return showErr("Please tell us your name.");
+      const phoneOk = phone.replace(/\D/g, "").length >= 7;
+      const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email);
+      if (!phoneOk && !emailOk) return showErr("Please add a phone number or an email so we can reply.");
+      if (ci && !co) return showErr("Please tap a check-out date too — or clear the dates.");
+      err.hidden = true;
+
+      const tierLabels = { "3bhk": "the full 3 BHK floor", "2bhk": "the 2 BHK wing", "1bhk": "the 1 BHK wing" };
+      const lines = [
+        `Hi Nora's Casinha! I'm ${name}.`,
+        `I'm interested in ${tierLabels[currentTier]} for ${guests} guest${guests > 1 ? "s" : ""}.`,
+        ci ? `Dates: ${formatDateNice(ci)} → ${formatDateNice(co)}${selectionLooksBooked() ? " (I see some nights look booked — happy to hear options)" : ""}.` : "My dates are flexible.",
+        note ? `Note: ${note}` : "",
+        email ? `Email: ${email}` : "",
+        "Direct guest code: NORACASINHA10"
+      ].filter(Boolean);
+      const waUrl = `https://wa.me/919475233731?text=${encodeURIComponent(lines.join("\n"))}`;
 
       // Save the inquiry on our own server (non-blocking — WhatsApp always opens).
       try {
@@ -3908,18 +4044,24 @@
           keepalive: true,
           body: JSON.stringify({
             guest_name: name,
-            guest_phone: phoneInput,
+            guest_phone: phone,
+            guest_email: email,
             requested_unit: TIER_UNIT[currentTier] || "full_3bhk",
-            check_in: ci,
-            check_out: co,
-            voucher_code: "NORACASINHA10"
+            check_in: ci || null,
+            check_out: co || null,
+            num_guests: guests,
+            message: note,
+            voucher_code: "NORACASINHA10",
+            source: inquirySource(),
+            referrer: document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : "",
+            website: val("inqWebsite")
           })
         }).catch(() => {});
-      } catch (err) {}
+      } catch (err2) {}
 
       closeBookingModal();
       window.open(waUrl, "_blank", "noopener,noreferrer");
-      showToast(`Opening WhatsApp chat with +91 9475233731 for ${name}!`);
+      showToast("Opening WhatsApp — just press Send.");
     }
 
     function initSwipeCarousels() {
@@ -3987,6 +4129,7 @@
           img.addEventListener("error", () => {
             console.warn("[PhotoGuardrail] Fallback triggered for:", key);
             if (PHOTO_BANK["living_2bhk_daylight_wide"]) {
+              img.removeAttribute("srcset");
               img.src = PHOTO_BANK["living_2bhk_daylight_wide"];
               img.classList.add("img-aligned-ready");
             }

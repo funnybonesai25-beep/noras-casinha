@@ -5,6 +5,7 @@
  */
 import { db } from "../lib/supabase.js";
 import { runSync } from "../lib/sync.js";
+import { processSyncAlerts } from "../lib/alerts.js";
 import { safeEqual, sessionEmail, sameOrigin } from "../lib/auth.js";
 
 export const config = { maxDuration: 60 };
@@ -24,6 +25,11 @@ export default async function handler(req, res) {
       dryRun: req.query?.dry === "1",
       triggeredBy: byCron ? "schedule" : admin
     });
+    try {
+      report.alerts = await processSyncAlerts(db, report);
+    } catch (e) {
+      console.error("[sync alerts]", e);
+    }
     return res.status(200).json(report);
   } catch (err) {
     console.error("[sync]", err);

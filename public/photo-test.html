@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Photo quality check · Nora's Casinha</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: #F7F3EB; color: #2B2623; }
+    header { padding: 1rem 1rem .5rem; max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 1.3rem; margin: 0 0 .3rem; }
+    p { margin: 0; color: #5A524C; font-size: .9rem; }
+    .pair { max-width: 1200px; margin: 1rem auto 2rem; padding: 0 1rem; display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+    figure { margin: 0; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+    img { width: 100%; height: auto; display: block; }
+    figcaption { padding: .55rem .75rem; font-size: .82rem; display: flex; justify-content: space-between; }
+    .tag { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Photo quality check</h1>
+    <p>Each pair shows the same photo: left/top is your original file, right/bottom is the faster version the site sends to phones. Open on your phone and zoom in.</p>
+  </header>
+  <section class="pair" data-name="terra_suite_window_bay"></section>
+  <section class="pair" data-name="green_suite_balcony_tv_axis"></section>
+  <section class="pair" data-name="yellow_suite_window_alcove"></section>
+  <section class="pair" data-name="living_2bhk_evening_hero" data-webp="1024"></section>
+  <script>
+    document.querySelectorAll(".pair").forEach(async (sec) => {
+      const n = sec.dataset.name, w = sec.dataset.webp || "1600";
+      const items = [["Original JPG", `assets/images/${n}.jpg`], [`Fast WebP (${w}px)`, `assets/images/${n}-${w}.webp`]];
+      for (const [label, src] of items) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img"); img.src = src; img.alt = label; img.loading = "lazy";
+        const cap = document.createElement("figcaption");
+        const a = document.createElement("span"); a.className = "tag"; a.textContent = label;
+        const b = document.createElement("span"); b.textContent = "…";
+        cap.append(a, b); fig.append(img, cap); sec.append(fig);
+        try { const r = await fetch(src, { method: "HEAD" }); const kb = Math.round((+r.headers.get("content-length") || 0) / 1024); b.textContent = kb ? `${kb} KB` : ""; } catch (e) { b.textContent = ""; }
+      }
+    });
+  </script>
+</body>
+</html>

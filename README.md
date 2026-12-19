@@ -10,8 +10,9 @@ Hosts  ──► public/admin/      (sign-in, calendar links, sync status)
 
 Vercel functions (api/)
   availability.js   public: unavailable nights per unit (dates only)
-  inquiry.js        saves a direct inquiry (guest is sent on to WhatsApp)
-  sync.js           reads Airbnb + Agoda calendars → Supabase (every 15 min via pg_cron)
+  inquiry.js        saves an inquiry (name + phone or email; dates optional) and emails the hosts
+  sync.js           reads Airbnb + Agoda calendars → Supabase (every 15 min via pg_cron);
+                    emails the hosts if a calendar fails for an hour, and when it recovers
   ota-feeds.js      admin: calendar links + last sync report
   admin-session.js  admin sign-in / sign-out (server-verified, HttpOnly cookie)
   ical.js           /ical/<unit>.ics outgoing availability (not used by any OTA today)
@@ -36,6 +37,13 @@ Property-specific settings (units, feeds, allowed calendar hosts) live in `lib/c
 1. Run `supabase/migrations/002_*.sql` and `003_*.sql` (in order) in the Supabase SQL editor.
 2. Set the Vercel environment variables listed in `.env.example`.
 3. Schedule the sync in Supabase (see `supabase/migrations/004_schedule_sync.sql`).
+
+## Photos
+
+`public/assets/images/*.jpg` are the originals (used for full-screen view). After adding or
+replacing a photo, run `python3 scripts/make_webp.py public/assets/images` to create the
+fast WebP copies, and add the key to `PHOTO_WIDTHS` (printed by the script) if it is new.
+Compare quality at `/photo-test`.
 
 ## Tests
 

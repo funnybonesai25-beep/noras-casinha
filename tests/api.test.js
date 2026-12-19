@@ -95,20 +95,56 @@ test("calendar link settings need a session and only accept Airbnb/Agoda links",
   assert.equal(good.statusCode, 200);
 });
 
-test("inquiry validates input, ignores bots, and saves to our own database", async () => {
-  const bad = mockRes();
-  await inquiryHandler(req({ method: "POST", body: { guest_name: "A", requested_unit: "full_3bhk", check_in: "2020-01-01", check_out: "2020-01-03" } }), bad);
-  assert.equal(bad.statusCode, 400);
+test("inquiry needs a name and a phone or email; dates are optional", async () => {
+  const noContact = mockRes();
+  await inquiryHandler(req({ method: "POST", body: { guest_name: "Asha", requested_unit: "full_3bhk" } }), noContact);
+  assert.equal(noContact.statusCode, 400);
+  assert.match(noContact.body.error, /phone number or an email/);
+
+  const badDates = mockRes();
+  await inquiryHandler(req({ method: "POST", body: { guest_name: "A", guest_phone: "9840313449", check_in: "2020-01-01", check_out: "2020-01-03" } }), badDates);
+  assert.equal(badDates.statusCode, 400);
 
   const bot = mockRes();
   await inquiryHandler(req({ method: "POST", body: { website: "spam" } }), bot);
   assert.equal(bot.statusCode, 200);
   assert.equal(dbCalls.length, 0);
+});
 
+test("inquiry with email only and flexible dates is saved with approximate location", async () => {
   const ok = mockRes();
-  await inquiryHandler(req({ method: "POST", body: { guest_name: "Asha <b>", guest_phone: "+91 98", requested_unit: "wing_2bhk", check_in: "2099-01-01", check_out: "2099-01-04" } }), ok);
+  await inquiryHandler(req({
+    method: "POST",
+    headers: { host: "site.test", "x-vercel-ip-city": "Mumbai", "x-vercel-ip-country-region": "MH", "x-vercel-ip-country": "IN", "user-agent": "Mozilla/5.0 (iPhone)" },
+    body: { guest_name: "Asha <b>", guest_email: "Asha@Example.com", requested_unit: "wing_2bhk", num_guests: 4, message: "Anniversary trip", source: "instagram / story" }
+  }), ok);
   assert.equal(ok.statusCode, 200);
-  const insert = dbCalls.find((c) => c.method === "POST");
-  assert.ok(insert.url.startsWith("https://mock.supabase.co/rest/v1/inquiries"));
-  assert.equal(JSON.parse(insert.body).guest_name, "Asha b");
+  const insert = dbCalls.find((c) => c.method === "POST" && c.url.includes("/inquiries"));
+  const row = JSON.parse(insert.body);
+  assert.equal(row.guest_name, "Asha b");
+  assert.equal(row.guest_email, "asha@example.com");
+  assert.equal(row.guest_phone, null);
+  assert.equal(row.check_in, null);
+  assert.equal(row.dates_flexible, true);
+  assert.equal(row.city, "Mumbai");
+  assert.equal(row.country, "IN");
+  assert.equal(row.device, "mobile");
+  assert.equal(row.num_guests, 4);
+});
+
+test("inquiry emails every alert recipient separately when email is set up", async () => {
+  process.env.RESEND_API_KEY = "re_test";
+  process.env.ALERT_EMAILS = "host1@example.com, host2@example.com";
+  const sent = [];
+  globalThis.fetch = async (url, opts = {}) => {
+    if (url.startsWith("https://api.resend.com")) { sent.push(JSON.parse(opts.body)); return { ok: true, status: 200, text: async () => "{}" }; }
+    return { ok: true, status: 200, text: async () => (url.includes("/inquiries") && opts.method === "POST" ? '[{"id":"x1"}]' : "[]") };
+  };
+  const res = mockRes();
+  await inquiryHandler(req({ method: "POST", body: { guest_name: "Ravi", guest_phone: "98403 13449", requested_unit: "full_3bhk", check_in: "2099-01-01", check_out: "2099-01-03" } }), res);
+  delete process.env.RESEND_API_KEY; delete process.env.ALERT_EMAILS;
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(sent.map((m) => m.to[0]), ["host1@example.com", "host2@example.com"]);
+  assert.match(sent[0].subject, /Ravi/);
+  assert.match(sent[0].html, /wa\.me\/919840313449/);
 });

@@ -7,6 +7,7 @@ import { db } from "../lib/supabase.js";
 import { sessionEmail, sameOrigin } from "../lib/auth.js";
 import { FEED_COLUMNS, ALLOWED_FEED_HOSTS } from "../lib/config.js";
 import { runSync } from "../lib/sync.js";
+import { processSyncAlerts } from "../lib/alerts.js";
 
 export const config = { maxDuration: 60 };
 
@@ -49,7 +50,10 @@ export default async function handler(req, res) {
       await db("POST", "ota_feed_settings?on_conflict=id", update, "resolution=merge-duplicates,return=minimal");
 
       let report = null;
-      if (body.sync === true) report = await runSync(db, { triggeredBy: email });
+      if (body.sync === true) {
+        report = await runSync(db, { triggeredBy: email });
+        try { await processSyncAlerts(db, report); } catch (e) { console.error("[sync alerts]", e); }
+      }
       return res.status(200).json({ saved: true, report });
     }
 
