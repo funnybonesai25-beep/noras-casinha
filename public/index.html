@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="The living room at Nora's Casinha, Candolim" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="image" href="assets/images/living_2bhk_evening_hero-1024.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/images/living_2bhk_evening_hero-960.webp 960w, assets/images/living_2bhk_evening_hero-1600.webp 1600w, assets/images/living_2bhk_evening_hero-1920.webp 1920w" imagesizes="(max-width: 768px) 100vw, 1140px" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Nora's Casinha", "description": "Nora's Casinha — a 3 BHK holiday home in Candolim, North Goa with three AC suites, two kitchens and three balconies. Book the whole floor (up to 9 guests) or a private 2 BHK / 1 BHK wing. Save 10% when you book direct on WhatsApp.", "url": "https://noras-casinha.vercel.app/", "image": ["https://noras-casinha.vercel.app/assets/og-cover.jpg"], "telephone": "+91-94752-33731", "email": "noracasinha@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Candolim", "addressRegion": "Goa", "addressCountry": "IN"}, "checkinTime": "14:00", "checkoutTime": "11:00", "numberOfRooms": 3, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parking", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Power backup", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Balcony", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Housekeeping", "value": true}, {"@type": "LocationFeatureSpecification", "name": "TV", "value": true}]}</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2221,6 +2221,7 @@
     .inq-privacy a { color: #3F4E1E; }
     .inq-avail-note { font-size: .74rem; color: #7A4A12; background: #FFF4E5; border-radius: 999px; padding: .2rem .6rem; }
     .map-link-btn { display: inline-flex; align-items: center; gap: .4rem; margin: .2rem 0 1rem; padding: .55rem 1rem; border-radius: 999px; border: 1.5px solid var(--accent-olive, #3F4E1E); color: var(--accent-olive, #3F4E1E); font-weight: 700; font-size: .85rem; text-decoration: none; }
+    .nearby-note { margin: .9rem 0 0; font-size: .74rem; color: var(--text-muted, #7B7068); }
     .map-link-btn:hover { background: rgba(63, 78, 30, .08); }
 
     @media (max-width: 768px) {
@@ -2986,34 +2987,33 @@
 
         <div class="nearby-group">
           <div class="nearby-category">Beach</div>
-          <div class="nearby-line">Candolim Beach — 5 to 8 mins drive</div>
-          <div class="nearby-line">Sinquerim &amp; Calangute Beach — 10 mins drive</div>
+          <div class="nearby-line">Candolim–Dando beach (nearest stretch) — ~1.2 km · 15 min walk or 4 min drive</div>
+          <div class="nearby-line">Candolim Beach main entrance — ~2 km · 6 min drive</div>
+          <div class="nearby-line">Sinquerim Beach — ~2 km · 6 min drive</div>
+          <div class="nearby-line">Calangute Beach — ~6.5 km · 15–20 min drive</div>
         </div>
-
         <div class="nearby-group">
           <div class="nearby-category">Restaurants &amp; Cafes</div>
-          <div class="nearby-line">House of Lloyd — 2 mins drive</div>
-          <div class="nearby-line">Calamari Bathe &amp; Binge — 6 mins drive</div>
-          <div class="nearby-line">Fisherman's Wharf (Sinquerim) — 8 mins drive</div>
+          <div class="nearby-line">Calamari Bathe &amp; Binge, on Dando beach — ~1.2 km · 4 min drive</div>
+          <div class="nearby-line">House of Lloyd — ~2.7 km · 8 min drive</div>
+          <div class="nearby-line">Fisherman's Wharf, Calangute — ~4.5 km · 12–15 min drive</div>
         </div>
-
         <div class="nearby-group">
           <div class="nearby-category">Landmarks &amp; Culture</div>
-          <div class="nearby-line">Museum of Goa (MOG) — 4 mins drive</div>
-          <div class="nearby-line">Aguada Fort &amp; Jail Museum — 12 mins drive</div>
+          <div class="nearby-line">Museum of Goa (MOG) — ~3.7 km · 10 min drive</div>
+          <div class="nearby-line">Aguada Fort &amp; Lighthouse — ~3.5 km · 10–12 min drive</div>
         </div>
-
         <div class="nearby-group">
           <div class="nearby-category">Supermarkets &amp; Essentials</div>
-          <div class="nearby-line">Newton's Supermarket — 6 mins drive</div>
-          <div class="nearby-line">Delfino's Hymart — 7 mins drive</div>
+          <div class="nearby-line">Delfino's Hymart — ~1.2 km · 4 min drive</div>
+          <div class="nearby-line">Newton's Supermarket — ~1.5 km · 5 min drive</div>
         </div>
-
         <div class="nearby-group" style="margin-bottom: 0;">
           <div class="nearby-category">Casinos &amp; Nightlife</div>
-          <div class="nearby-line">Phoenix Casino Goa — 3 mins drive</div>
-          <div class="nearby-line">Deltin Royale / Panjim Jetty — 15 mins drive</div>
+          <div class="nearby-line">Phoenix Casino (Hilton Goa) — ~3 km · 8–10 min drive</div>
+          <div class="nearby-line">Deltin Royale, Panaji jetty — across the river · 25–30 min drive</div>
         </div>
+        <p class="nearby-note">Approximate road distances from the flat; times vary with traffic.</p>
       </div>
     </div>
 
@@ -3329,7 +3329,7 @@
 
 
     // High-quality WebP copies sized for each screen; full originals stay for full-screen view.
-    const PHOTO_WIDTHS = {"balcony_swing_lifestyle":[1024],"dining_kitchen_1bhk_wide":[960,1600,1920],"dining_kitchen_2bhk_closeup":[1024],"dining_kitchen_2bhk_openplan":[1024],"dining_kitchen_2bhk_wide":[1024],"green_suite_balcony_tv_axis":[960,1600,1920],"green_suite_ensuite_axis":[960,1600,1920],"interconnect_vista":[960,1600,1920],"living_2bhk_daylight_wide":[1024],"living_2bhk_evening_hero":[1024],"living_2bhk_reverse_interconnect":[1024],"living_2bhk_sofa_beanbags":[1024],"lounge_1bhk_futon":[960,1600,1920],"terra_suite_vestibule_bath":[960,1600,1920],"terra_suite_window_bay":[960,1600,1920],"yellow_suite_kitchen_door":[960,1600,1920],"yellow_suite_window_alcove":[960,1600,1920]};
+    const PHOTO_WIDTHS = {"balcony_swing_lifestyle":[1024],"dining_kitchen_1bhk_wide":[960,1600,1920],"dining_kitchen_2bhk_closeup":[1024],"dining_kitchen_2bhk_openplan":[1024],"dining_kitchen_2bhk_wide":[1024],"green_suite_balcony_tv_axis":[960,1600,1920],"green_suite_ensuite_axis":[960,1600,1920],"interconnect_vista":[960,1600,1920],"living_2bhk_daylight_wide":[960,1600,1920],"living_2bhk_evening_hero":[960,1600,1920],"living_2bhk_reverse_interconnect":[1024],"living_2bhk_sofa_beanbags":[1024],"lounge_1bhk_futon":[960,1600,1920],"terra_suite_vestibule_bath":[960,1600,1920],"terra_suite_window_bay":[960,1600,1920],"yellow_suite_kitchen_door":[960,1600,1920],"yellow_suite_window_alcove":[960,1600,1920]};
     function applyResponsivePhoto(img, path, sizes) {
       if (!img) return;
       const m = /assets\/images\/([a-z0-9_]+)\.jpg$/i.exec(path || "");
