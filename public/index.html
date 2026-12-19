@@ -2244,6 +2244,22 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
+
+    /* Guest reviews */
+    .reviews-section { max-width: 1140px; margin: 0 auto 2.5rem; padding: 0 1.25rem; }
+    .reviews-head { text-align: center; margin-bottom: 1.1rem; }
+    .reviews-head h2 { font-size: 2.1rem; margin: 0 0 .25rem; color: var(--text-primary); }
+    .reviews-head p { margin: 0; font-size: .85rem; color: var(--text-muted); }
+    .reviews-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .review-card { margin: 0; background: var(--bg-elevated); color: var(--text-on-paper); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.1rem 1.15rem 1rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: .55rem; }
+    .review-stars { color: #D9A21B; letter-spacing: .12em; font-size: .9rem; }
+    .review-card blockquote { margin: 0; font-size: .95rem; line-height: 1.55; flex: 1; }
+    .review-card figcaption { font-size: .8rem; color: var(--text-on-paper-muted); }
+    @media (max-width: 860px) {
+      .reviews-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .6rem; margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; scrollbar-width: thin; }
+      .review-card { flex: 0 0 82%; scroll-snap-align: center; }
+      .reviews-head h2 { font-size: 1.7rem; }
+    }
   </style>
 </head>
 
@@ -3058,6 +3074,48 @@
       </div>
     </div>
 
+  </section>
+
+  <!-- ========================================================================
+       GUEST REVIEWS (quotes from real Airbnb reviews)
+       ======================================================================== -->
+  <section class="reviews-section" aria-labelledby="reviewsTitle">
+    <div class="reviews-head">
+      <h2 class="serif-display" id="reviewsTitle">What guests say</h2>
+      <p>Recent 5-star stays · reviews from Airbnb</p>
+    </div>
+    <div class="reviews-track" tabindex="0" aria-label="Guest reviews, scroll sideways for more">
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“They kindly accommodated our early check-in and, understanding that we were travelling with a young child, graciously allowed us to check out later than the usual time.”</blockquote>
+          <figcaption><strong>Vaibhav</strong> · Oct 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Smooth check-in and check-out, convenient covered parking, and a spacious balcony that was the highlight of our stay.”</blockquote>
+          <figcaption><strong>Amrita</strong> · Sep 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“We prefer our own kadak chai twice a day… there was no tea pot/chai patila. When informed, the host quickly arranged a new patila and had it delivered.”</blockquote>
+          <figcaption><strong>Shary</strong> · Nov 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The apartment was spacious, clean, comfortable, and perfect for our group. The location in Candolim was excellent.”</blockquote>
+          <figcaption><strong>Sahasransu</strong> · Sep 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Easy to locate with assigned car parking availability. Stay was clean and had all amenities mentioned.”</blockquote>
+          <figcaption><strong>Pranay</strong> · Nov 2026</figcaption>
+        </figure>
+        <figure class="review-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The property was clean, comfortable, and well maintained. The host was friendly, responsive, and very helpful throughout our stay.”</blockquote>
+          <figcaption><strong>Aakshita</strong> · Sep 2026</figcaption>
+        </figure>
+    </div>
   </section>
 
   <!-- ========================================================================
