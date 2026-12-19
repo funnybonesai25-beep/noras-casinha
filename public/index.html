@@ -4232,6 +4232,12 @@
         } else {
           img.addEventListener("load", applyAlignment, { once: true });
           img.addEventListener("error", () => {
+            // First retry the same room's original photo; only then fall back to a generic one.
+            if (img.hasAttribute("srcset") && PHOTO_BANK[key]) {
+              img.removeAttribute("srcset");
+              img.src = PHOTO_BANK[key];
+              return;
+            }
             console.warn("[PhotoGuardrail] Fallback triggered for:", key);
             if (PHOTO_BANK["living_2bhk_daylight_wide"]) {
               img.removeAttribute("srcset");
