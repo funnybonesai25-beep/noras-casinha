@@ -1,35 +1,24 @@
-name: Nora's Casinha — CI/CD Guardrails
+name: CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
 
 jobs:
-  verify:
-    name: Pre-Deploy Photo Guardrail & Calendar Unit Tests
+  test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests (calendar parsing, flat rules, sync safety, auth)
+        run: npm test
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
-
-      - name: Install Dependencies
+      - name: Photo guardrails (3:2 ratio, duplicates)
         run: |
-          python -m pip install --upgrade pip
-          pip install -r scripts/requirements-ci.txt -r worker/requirements.txt
-
-      - name: Verify 17-Slot Production Photo Guardrails (3:2 Native Aspect Ratio & Duplicates)
-        run: |
+          pip install -r scripts/requirements-ci.txt
           python scripts/verify_and_align_photos.py
-
-      - name: Run Calendar Sync, RFC 5545 iCal & Parent-Child Rule Tests
-        run: |
-          python -m unittest tests/test_ical_sync.py

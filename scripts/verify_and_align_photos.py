@@ -33,8 +33,8 @@ except ImportError:
 # ---------------------------------------------------------------------------
 # CONFIGURATION
 # ---------------------------------------------------------------------------
-IMAGES_DIR = Path(__file__).parent.parent / "assets" / "images"
-ARCHIVE_DIR = Path(__file__).parent.parent / "assets" / "images" / "archive"
+IMAGES_DIR = Path(__file__).parent.parent / "public" / "assets" / "images"
+ARCHIVE_DIR = Path(__file__).parent.parent / "public" / "assets" / "images" / "archive"
 
 TARGET_RATIO     = 3 / 2          # 1.500
 RATIO_TOLERANCE  = 0.03           # allow 1.470–1.530

@@ -1,4 +1,8 @@
 -- ==============================================================================
+-- HISTORICAL — the original schema. Do not re-run on its own: it re-creates open
+-- access policies that migration 003 removed. Current state = this file + 002 + 003.
+-- ==============================================================================
+-- ==============================================================================
 -- NORA'S CASINHA (CANDOLIM, NORTH GOA) — MASTER SUPABASE DATABASE SCHEMA
 -- ==============================================================================
 -- Architecture: 5-Bay Dual-Wing Linear Spine System

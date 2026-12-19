@@ -1,9 +1,0 @@
-worker/
-scripts/
-tests/
-supabase/
-n8n/
-Dockerfile
-Procfile
-*.py
-requirements*.txt
