@@ -2245,19 +2245,26 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
 
-    /* Guest reviews */
-    .reviews-section { max-width: 1140px; margin: 0 auto 2.5rem; padding: 0 1.25rem; }
+    /* Guest reviews — one scrolling row */
+    .reviews-section { max-width: 1180px; margin: 0 auto 2.5rem; padding: 0 1.25rem; }
     .reviews-head { text-align: center; margin-bottom: 1.1rem; }
     .reviews-head h2 { font-size: 2.1rem; margin: 0 0 .25rem; color: var(--text-primary); }
     .reviews-head p { margin: 0; font-size: .85rem; color: var(--text-muted); }
-    .reviews-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .review-card { margin: 0; background: var(--bg-elevated); color: var(--text-on-paper); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.1rem 1.15rem 1rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: .55rem; }
+    .reviews-carousel { position: relative; display: flex; align-items: center; gap: .6rem; }
+    .reviews-track { flex: 1; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .3rem .2rem 1rem; scrollbar-width: none; }
+    .reviews-track::-webkit-scrollbar { display: none; }
+    .review-card { flex: 0 0 calc((100% - 2rem) / 3); scroll-snap-align: start; margin: 0; background: var(--bg-elevated); color: var(--text-on-paper); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.1rem 1.15rem 1rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: .55rem; }
     .review-stars { color: #D9A21B; letter-spacing: .12em; font-size: .9rem; }
     .review-card blockquote { margin: 0; font-size: .95rem; line-height: 1.55; flex: 1; }
     .review-card figcaption { font-size: .8rem; color: var(--text-on-paper-muted); }
-    @media (max-width: 860px) {
-      .reviews-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .6rem; margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; scrollbar-width: thin; }
-      .review-card { flex: 0 0 82%; scroll-snap-align: center; }
+    .reviews-arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-soft); }
+    .reviews-arrow:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+    .reviews-arrow:focus-visible { outline: 3px solid #C26D43; outline-offset: 2px; }
+    @media (max-width: 960px) { .review-card { flex-basis: calc((100% - 1rem) / 2); } }
+    @media (max-width: 640px) {
+      .reviews-arrow { display: none; }
+      .reviews-track { margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; scroll-padding-left: 1.25rem; }
+      .review-card { flex-basis: 84%; }
       .reviews-head h2 { font-size: 1.7rem; }
     }
   </style>
@@ -3084,6 +3091,8 @@
       <h2 class="serif-display" id="reviewsTitle">What guests say</h2>
       <p>Recent 5-star stays · reviews from Airbnb</p>
     </div>
+    <div class="reviews-carousel">
+      <button type="button" class="reviews-arrow prev" aria-label="Previous review" onclick="scrollReviews(-1)">‹</button>
     <div class="reviews-track" tabindex="0" aria-label="Guest reviews, scroll sideways for more">
         <figure class="review-card">
           <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
@@ -3115,6 +3124,8 @@
           <blockquote>“The property was clean, comfortable, and well maintained. The host was friendly, responsive, and very helpful throughout our stay.”</blockquote>
           <figcaption><strong>Aakshita</strong> · Sep 2026</figcaption>
         </figure>
+    </div>
+      <button type="button" class="reviews-arrow next" aria-label="Next review" onclick="scrollReviews(1)">›</button>
     </div>
   </section>
 
@@ -4156,6 +4167,32 @@
         stack.addEventListener("scroll", updateCounter, { passive: true });
       });
     }
+
+
+    // Guest reviews: arrows + gentle auto-advance (pauses on hover/touch/focus; off for reduced motion)
+    function scrollReviews(dir) {
+      const track = document.querySelector(".reviews-track");
+      if (!track) return;
+      const card = track.querySelector(".review-card");
+      const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (dir > 0 && atEnd) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth });
+      else track.scrollBy({ left: dir * step });
+    }
+    (function initReviewsAutoplay() {
+      const track = document.querySelector(".reviews-track");
+      if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let paused = false;
+      const pause = () => { paused = true; };
+      const resume = () => { paused = false; };
+      ["mouseenter", "focusin", "touchstart"].forEach(e => track.addEventListener(e, pause, { passive: true }));
+      ["mouseleave", "focusout"].forEach(e => track.addEventListener(e, resume));
+      track.addEventListener("touchend", () => setTimeout(resume, 8000), { passive: true });
+      let visible = false;
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0.4 }).observe(track);
+      setInterval(() => { if (visible && !paused && !document.hidden) scrollReviews(1); }, 6000);
+    })();
 
     function showToast(msg) {
       const t = document.getElementById("toast");
